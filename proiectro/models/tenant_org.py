@@ -26,6 +26,11 @@ class TenantOrg:
         manager_avatar_url (None | str | Unset):
         managed_by_me (bool | Unset):  Default: False.
         tags (list[TenantOrgTagsItem] | Unset):
+        city (None | str | Unset):
+        projects_count (int | Unset):  Default: 0.
+        proposals_count (int | Unset):  Default: 0.
+        contacts_count (int | Unset):  Default: 0.
+        is_partner (bool | Unset):  Default: False.
     """
 
     id: str
@@ -35,6 +40,11 @@ class TenantOrg:
     manager_avatar_url: None | str | Unset = UNSET
     managed_by_me: bool | Unset = False
     tags: list[TenantOrgTagsItem] | Unset = UNSET
+    city: None | str | Unset = UNSET
+    projects_count: int | Unset = 0
+    proposals_count: int | Unset = 0
+    contacts_count: int | Unset = 0
+    is_partner: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -65,6 +75,20 @@ class TenantOrg:
                 tags_item = tags_item_data.to_dict()
                 tags.append(tags_item)
 
+        city: None | str | Unset
+        if isinstance(self.city, Unset):
+            city = UNSET
+        else:
+            city = self.city
+
+        projects_count = self.projects_count
+
+        proposals_count = self.proposals_count
+
+        contacts_count = self.contacts_count
+
+        is_partner = self.is_partner
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -82,6 +106,16 @@ class TenantOrg:
             field_dict["managed_by_me"] = managed_by_me
         if tags is not UNSET:
             field_dict["tags"] = tags
+        if city is not UNSET:
+            field_dict["city"] = city
+        if projects_count is not UNSET:
+            field_dict["projects_count"] = projects_count
+        if proposals_count is not UNSET:
+            field_dict["proposals_count"] = proposals_count
+        if contacts_count is not UNSET:
+            field_dict["contacts_count"] = contacts_count
+        if is_partner is not UNSET:
+            field_dict["is_partner"] = is_partner
 
         return field_dict
 
@@ -127,6 +161,23 @@ class TenantOrg:
 
                 tags.append(tags_item)
 
+        def _parse_city(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        city = _parse_city(d.pop("city", UNSET))
+
+        projects_count = d.pop("projects_count", UNSET)
+
+        proposals_count = d.pop("proposals_count", UNSET)
+
+        contacts_count = d.pop("contacts_count", UNSET)
+
+        is_partner = d.pop("is_partner", UNSET)
+
         tenant_org = cls(
             id=id,
             name=name,
@@ -135,6 +186,11 @@ class TenantOrg:
             manager_avatar_url=manager_avatar_url,
             managed_by_me=managed_by_me,
             tags=tags,
+            city=city,
+            projects_count=projects_count,
+            proposals_count=proposals_count,
+            contacts_count=contacts_count,
+            is_partner=is_partner,
         )
 
         tenant_org.additional_properties = d
