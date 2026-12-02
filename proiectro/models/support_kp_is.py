@@ -32,9 +32,9 @@ class SupportKPIs:
             internal_closed (int):
             external_closed (int):
             total_closed (int):
-            avg_resolution_hours (float | str):
-            avg_first_response_hours (float | str):
-            success_rate (float | str):
+            avg_resolution_hours (str):
+            avg_first_response_hours (str):
+            success_rate (str):
             success_status (str):
             period (str | Unset):  Default: 'YTD'.
             temporal_type (str | Unset):  Default: 'snapshot'.
@@ -61,9 +61,9 @@ class SupportKPIs:
     internal_closed: int
     external_closed: int
     total_closed: int
-    avg_resolution_hours: float | str
-    avg_first_response_hours: float | str
-    success_rate: float | str
+    avg_resolution_hours: str
+    avg_first_response_hours: str
+    success_rate: str
     success_status: str
     period: str | Unset = "YTD"
     temporal_type: str | Unset = "snapshot"
@@ -98,13 +98,10 @@ class SupportKPIs:
 
         total_closed = self.total_closed
 
-        avg_resolution_hours: float | str
         avg_resolution_hours = self.avg_resolution_hours
 
-        avg_first_response_hours: float | str
         avg_first_response_hours = self.avg_first_response_hours
 
-        success_rate: float | str
         success_rate = self.success_rate
 
         success_status = self.success_status
@@ -283,24 +280,11 @@ class SupportKPIs:
 
         total_closed = d.pop("total_closed")
 
-        def _parse_avg_resolution_hours(data: object) -> float | str:
-            return cast(float | str, data)
+        avg_resolution_hours = d.pop("avg_resolution_hours")
 
-        avg_resolution_hours = _parse_avg_resolution_hours(
-            d.pop("avg_resolution_hours")
-        )
+        avg_first_response_hours = d.pop("avg_first_response_hours")
 
-        def _parse_avg_first_response_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        avg_first_response_hours = _parse_avg_first_response_hours(
-            d.pop("avg_first_response_hours")
-        )
-
-        def _parse_success_rate(data: object) -> float | str:
-            return cast(float | str, data)
-
-        success_rate = _parse_success_rate(d.pop("success_rate"))
+        success_rate = d.pop("success_rate")
 
         success_status = d.pop("success_status")
 

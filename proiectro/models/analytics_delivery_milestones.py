@@ -27,7 +27,7 @@ class AnalyticsDeliveryMilestones:
     Attributes:
         total_team_members (int):
         total_remaining_hours (float):
-        avg_utilization (float | str):
+        avg_utilization (str):
         horizon_days (int):
         period (str | Unset):  Default: 'YTD'.
         temporal_type (str | Unset):  Default: 'snapshot'.
@@ -51,7 +51,7 @@ class AnalyticsDeliveryMilestones:
 
     total_team_members: int
     total_remaining_hours: float
-    avg_utilization: float | str
+    avg_utilization: str
     horizon_days: int
     period: str | Unset = "YTD"
     temporal_type: str | Unset = "snapshot"
@@ -78,7 +78,6 @@ class AnalyticsDeliveryMilestones:
 
         total_remaining_hours = self.total_remaining_hours
 
-        avg_utilization: float | str
         avg_utilization = self.avg_utilization
 
         horizon_days = self.horizon_days
@@ -260,10 +259,7 @@ class AnalyticsDeliveryMilestones:
 
         total_remaining_hours = d.pop("total_remaining_hours")
 
-        def _parse_avg_utilization(data: object) -> float | str:
-            return cast(float | str, data)
-
-        avg_utilization = _parse_avg_utilization(d.pop("avg_utilization"))
+        avg_utilization = d.pop("avg_utilization")
 
         horizon_days = d.pop("horizon_days")
 

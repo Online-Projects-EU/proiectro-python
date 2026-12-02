@@ -26,7 +26,7 @@ class OutputProductDetails:
         name (str):
         pricing_type (str):
         pricing_type_display (str):
-        pricing_value (float | str):
+        pricing_value (str):
         currency (str):
         currency_symbol (str):
         is_active (bool):
@@ -35,8 +35,8 @@ class OutputProductDetails:
         created_at (datetime.datetime):
         updated_at (datetime.datetime):
         times_sold (int):
-        won_proposals_percent (float | str):
-        lost_proposals_percent (float | str):
+        won_proposals_percent (str):
+        lost_proposals_percent (str):
         sales_time_series (list[ProductSalesTimeSeries]):
         description (None | str | Unset):
         internal_code (None | str | Unset):
@@ -47,7 +47,7 @@ class OutputProductDetails:
     name: str
     pricing_type: str
     pricing_type_display: str
-    pricing_value: float | str
+    pricing_value: str
     currency: str
     currency_symbol: str
     is_active: bool
@@ -56,8 +56,8 @@ class OutputProductDetails:
     created_at: datetime.datetime
     updated_at: datetime.datetime
     times_sold: int
-    won_proposals_percent: float | str
-    lost_proposals_percent: float | str
+    won_proposals_percent: str
+    lost_proposals_percent: str
     sales_time_series: list[ProductSalesTimeSeries]
     description: None | str | Unset = UNSET
     internal_code: None | str | Unset = UNSET
@@ -73,7 +73,6 @@ class OutputProductDetails:
 
         pricing_type_display = self.pricing_type_display
 
-        pricing_value: float | str
         pricing_value = self.pricing_value
 
         currency = self.currency
@@ -92,10 +91,8 @@ class OutputProductDetails:
 
         times_sold = self.times_sold
 
-        won_proposals_percent: float | str
         won_proposals_percent = self.won_proposals_percent
 
-        lost_proposals_percent: float | str
         lost_proposals_percent = self.lost_proposals_percent
 
         sales_time_series = []
@@ -165,10 +162,7 @@ class OutputProductDetails:
 
         pricing_type_display = d.pop("pricing_type_display")
 
-        def _parse_pricing_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        pricing_value = _parse_pricing_value(d.pop("pricing_value"))
+        pricing_value = d.pop("pricing_value")
 
         currency = d.pop("currency")
 
@@ -186,19 +180,9 @@ class OutputProductDetails:
 
         times_sold = d.pop("times_sold")
 
-        def _parse_won_proposals_percent(data: object) -> float | str:
-            return cast(float | str, data)
+        won_proposals_percent = d.pop("won_proposals_percent")
 
-        won_proposals_percent = _parse_won_proposals_percent(
-            d.pop("won_proposals_percent")
-        )
-
-        def _parse_lost_proposals_percent(data: object) -> float | str:
-            return cast(float | str, data)
-
-        lost_proposals_percent = _parse_lost_proposals_percent(
-            d.pop("lost_proposals_percent")
-        )
+        lost_proposals_percent = d.pop("lost_proposals_percent")
 
         sales_time_series = []
         _sales_time_series = d.pop("sales_time_series")

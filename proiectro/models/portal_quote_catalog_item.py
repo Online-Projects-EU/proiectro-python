@@ -21,7 +21,7 @@ class PortalQuoteCatalogItem:
         product_type (str):
         description_for_customer (str | Unset):  Default: ''.
         unit_of_measure (str | Unset):  Default: ''.
-        price (float | None | str | Unset):
+        price (None | str | Unset):
         currency (str | Unset):  Default: ''.
         image_url (None | str | Unset):
     """
@@ -31,7 +31,7 @@ class PortalQuoteCatalogItem:
     product_type: str
     description_for_customer: str | Unset = ""
     unit_of_measure: str | Unset = ""
-    price: float | None | str | Unset = UNSET
+    price: None | str | Unset = UNSET
     currency: str | Unset = ""
     image_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -47,7 +47,7 @@ class PortalQuoteCatalogItem:
 
         unit_of_measure = self.unit_of_measure
 
-        price: float | None | str | Unset
+        price: None | str | Unset
         if isinstance(self.price, Unset):
             price = UNSET
         else:
@@ -96,12 +96,12 @@ class PortalQuoteCatalogItem:
 
         unit_of_measure = d.pop("unit_of_measure", UNSET)
 
-        def _parse_price(data: object) -> float | None | str | Unset:
+        def _parse_price(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         price = _parse_price(d.pop("price", UNSET))
 

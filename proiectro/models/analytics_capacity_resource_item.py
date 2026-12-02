@@ -17,29 +17,26 @@ class AnalyticsCapacityResourceItem:
 
     Attributes:
         name (str):
-        total_hours (float | str):
-        allocated_hours (float | str):
-        available_hours (float | str):
+        total_hours (str):
+        allocated_hours (str):
+        available_hours (str):
         category (None | str | Unset):
     """
 
     name: str
-    total_hours: float | str
-    allocated_hours: float | str
-    available_hours: float | str
+    total_hours: str
+    allocated_hours: str
+    available_hours: str
     category: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        total_hours: float | str
         total_hours = self.total_hours
 
-        allocated_hours: float | str
         allocated_hours = self.allocated_hours
 
-        available_hours: float | str
         available_hours = self.available_hours
 
         category: None | str | Unset
@@ -68,20 +65,11 @@ class AnalyticsCapacityResourceItem:
         d = dict(src_dict)
         name = d.pop("name")
 
-        def _parse_total_hours(data: object) -> float | str:
-            return cast(float | str, data)
+        total_hours = d.pop("total_hours")
 
-        total_hours = _parse_total_hours(d.pop("total_hours"))
+        allocated_hours = d.pop("allocated_hours")
 
-        def _parse_allocated_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        allocated_hours = _parse_allocated_hours(d.pop("allocated_hours"))
-
-        def _parse_available_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        available_hours = _parse_available_hours(d.pop("available_hours"))
+        available_hours = d.pop("available_hours")
 
         def _parse_category(data: object) -> None | str | Unset:
             if data is None:

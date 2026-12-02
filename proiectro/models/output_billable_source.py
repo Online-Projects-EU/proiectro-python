@@ -22,13 +22,13 @@ class OutputBillableSource:
             external_id (str):
             label (str):
             reference_date (datetime.datetime | None | Unset):
-            suggested_amount (float | None | str | Unset):
+            suggested_amount (None | str | Unset):
     """
 
     external_id: str
     label: str
     reference_date: datetime.datetime | None | Unset = UNSET
-    suggested_amount: float | None | str | Unset = UNSET
+    suggested_amount: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,7 +44,7 @@ class OutputBillableSource:
         else:
             reference_date = self.reference_date
 
-        suggested_amount: float | None | str | Unset
+        suggested_amount: None | str | Unset
         if isinstance(self.suggested_amount, Unset):
             suggested_amount = UNSET
         else:
@@ -89,12 +89,12 @@ class OutputBillableSource:
 
         reference_date = _parse_reference_date(d.pop("reference_date", UNSET))
 
-        def _parse_suggested_amount(data: object) -> float | None | str | Unset:
+        def _parse_suggested_amount(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         suggested_amount = _parse_suggested_amount(d.pop("suggested_amount", UNSET))
 

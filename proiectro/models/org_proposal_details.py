@@ -28,16 +28,16 @@ class OrgProposalDetails:
         stage (str):
         stage_type (str):
         created_at (datetime.datetime):
-        internal_costs (float | str):
-        external_value (float | str):
+        internal_costs (str):
+        external_value (str):
         currency (str):
         currency_symbol (str):
         owner_name (str):
         pricing_strategy (str):
-        pricing_adjustment_percent (float | None | str | Unset):
-        pricing_adjustment_amount (float | None | str | Unset):
-        target_margin_percent (float | None | str | Unset):
-        minimum_margin_percent (float | None | str | Unset):
+        pricing_adjustment_percent (None | str | Unset):
+        pricing_adjustment_amount (None | str | Unset):
+        target_margin_percent (None | str | Unset):
+        minimum_margin_percent (None | str | Unset):
         customer_id (None | str | Unset):
         customer_name (None | str | Unset):
         owner_id (None | str | Unset):
@@ -64,16 +64,16 @@ class OrgProposalDetails:
     stage: str
     stage_type: str
     created_at: datetime.datetime
-    internal_costs: float | str
-    external_value: float | str
+    internal_costs: str
+    external_value: str
     currency: str
     currency_symbol: str
     owner_name: str
     pricing_strategy: str
-    pricing_adjustment_percent: float | None | str | Unset = UNSET
-    pricing_adjustment_amount: float | None | str | Unset = UNSET
-    target_margin_percent: float | None | str | Unset = UNSET
-    minimum_margin_percent: float | None | str | Unset = UNSET
+    pricing_adjustment_percent: None | str | Unset = UNSET
+    pricing_adjustment_amount: None | str | Unset = UNSET
+    target_margin_percent: None | str | Unset = UNSET
+    minimum_margin_percent: None | str | Unset = UNSET
     customer_id: None | str | Unset = UNSET
     customer_name: None | str | Unset = UNSET
     owner_id: None | str | Unset = UNSET
@@ -108,10 +108,8 @@ class OrgProposalDetails:
 
         created_at = self.created_at.isoformat()
 
-        internal_costs: float | str
         internal_costs = self.internal_costs
 
-        external_value: float | str
         external_value = self.external_value
 
         currency = self.currency
@@ -122,25 +120,25 @@ class OrgProposalDetails:
 
         pricing_strategy = self.pricing_strategy
 
-        pricing_adjustment_percent: float | None | str | Unset
+        pricing_adjustment_percent: None | str | Unset
         if isinstance(self.pricing_adjustment_percent, Unset):
             pricing_adjustment_percent = UNSET
         else:
             pricing_adjustment_percent = self.pricing_adjustment_percent
 
-        pricing_adjustment_amount: float | None | str | Unset
+        pricing_adjustment_amount: None | str | Unset
         if isinstance(self.pricing_adjustment_amount, Unset):
             pricing_adjustment_amount = UNSET
         else:
             pricing_adjustment_amount = self.pricing_adjustment_amount
 
-        target_margin_percent: float | None | str | Unset
+        target_margin_percent: None | str | Unset
         if isinstance(self.target_margin_percent, Unset):
             target_margin_percent = UNSET
         else:
             target_margin_percent = self.target_margin_percent
 
-        minimum_margin_percent: float | None | str | Unset
+        minimum_margin_percent: None | str | Unset
         if isinstance(self.minimum_margin_percent, Unset):
             minimum_margin_percent = UNSET
         else:
@@ -322,15 +320,9 @@ class OrgProposalDetails:
 
         created_at = isoparse(d.pop("created_at"))
 
-        def _parse_internal_costs(data: object) -> float | str:
-            return cast(float | str, data)
+        internal_costs = d.pop("internal_costs")
 
-        internal_costs = _parse_internal_costs(d.pop("internal_costs"))
-
-        def _parse_external_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        external_value = _parse_external_value(d.pop("external_value"))
+        external_value = d.pop("external_value")
 
         currency = d.pop("currency")
 
@@ -340,49 +332,45 @@ class OrgProposalDetails:
 
         pricing_strategy = d.pop("pricing_strategy")
 
-        def _parse_pricing_adjustment_percent(
-            data: object,
-        ) -> float | None | str | Unset:
+        def _parse_pricing_adjustment_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         pricing_adjustment_percent = _parse_pricing_adjustment_percent(
             d.pop("pricing_adjustment_percent", UNSET)
         )
 
-        def _parse_pricing_adjustment_amount(
-            data: object,
-        ) -> float | None | str | Unset:
+        def _parse_pricing_adjustment_amount(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         pricing_adjustment_amount = _parse_pricing_adjustment_amount(
             d.pop("pricing_adjustment_amount", UNSET)
         )
 
-        def _parse_target_margin_percent(data: object) -> float | None | str | Unset:
+        def _parse_target_margin_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         target_margin_percent = _parse_target_margin_percent(
             d.pop("target_margin_percent", UNSET)
         )
 
-        def _parse_minimum_margin_percent(data: object) -> float | None | str | Unset:
+        def _parse_minimum_margin_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         minimum_margin_percent = _parse_minimum_margin_percent(
             d.pop("minimum_margin_percent", UNSET)

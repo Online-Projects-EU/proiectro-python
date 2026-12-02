@@ -17,16 +17,20 @@ class KPIWonWithoutProjectStartSummary:
     Attributes:
         description (str | Unset):  Default: ''.
         count (str | Unset):  Default: '0'.
+        idle_days (str | Unset):  Default: '0'.
     """
 
     description: str | Unset = ""
     count: str | Unset = "0"
+    idle_days: str | Unset = "0"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         description = self.description
 
         count = self.count
+
+        idle_days = self.idle_days
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -35,6 +39,8 @@ class KPIWonWithoutProjectStartSummary:
             field_dict["description"] = description
         if count is not UNSET:
             field_dict["count"] = count
+        if idle_days is not UNSET:
+            field_dict["idleDays"] = idle_days
 
         return field_dict
 
@@ -45,9 +51,12 @@ class KPIWonWithoutProjectStartSummary:
 
         count = d.pop("count", UNSET)
 
+        idle_days = d.pop("idleDays", UNSET)
+
         kpi_won_without_project_start_summary = cls(
             description=description,
             count=count,
+            idle_days=idle_days,
         )
 
         kpi_won_without_project_start_summary.additional_properties = d

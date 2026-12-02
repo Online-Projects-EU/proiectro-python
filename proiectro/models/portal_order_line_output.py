@@ -19,8 +19,8 @@ class PortalOrderLineOutput:
         id (str):
         name (str):
         quantity (int):
-        unit_price (float | str):
-        total (float | str):
+        unit_price (str):
+        total (str):
         unit_of_measure (str | Unset):  Default: ''.
         status_name (None | str | Unset):
         status_type (None | str | Unset):
@@ -30,8 +30,8 @@ class PortalOrderLineOutput:
     id: str
     name: str
     quantity: int
-    unit_price: float | str
-    total: float | str
+    unit_price: str
+    total: str
     unit_of_measure: str | Unset = ""
     status_name: None | str | Unset = UNSET
     status_type: None | str | Unset = UNSET
@@ -45,10 +45,8 @@ class PortalOrderLineOutput:
 
         quantity = self.quantity
 
-        unit_price: float | str
         unit_price = self.unit_price
 
-        total: float | str
         total = self.total
 
         unit_of_measure = self.unit_of_measure
@@ -102,15 +100,9 @@ class PortalOrderLineOutput:
 
         quantity = d.pop("quantity")
 
-        def _parse_unit_price(data: object) -> float | str:
-            return cast(float | str, data)
+        unit_price = d.pop("unit_price")
 
-        unit_price = _parse_unit_price(d.pop("unit_price"))
-
-        def _parse_total(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total = _parse_total(d.pop("total"))
+        total = d.pop("total")
 
         unit_of_measure = d.pop("unit_of_measure", UNSET)
 

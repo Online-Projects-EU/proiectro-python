@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,13 +16,13 @@ class LabeledEntityStats:
         entity_name (str):
         labeled_count (int):
         total_count (int):
-        percentage (float | str):
+        percentage (str):
     """
 
     entity_name: str
     labeled_count: int
     total_count: int
-    percentage: float | str
+    percentage: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -32,7 +32,6 @@ class LabeledEntityStats:
 
         total_count = self.total_count
 
-        percentage: float | str
         percentage = self.percentage
 
         field_dict: dict[str, Any] = {}
@@ -57,10 +56,7 @@ class LabeledEntityStats:
 
         total_count = d.pop("total_count")
 
-        def _parse_percentage(data: object) -> float | str:
-            return cast(float | str, data)
-
-        percentage = _parse_percentage(d.pop("percentage"))
+        percentage = d.pop("percentage")
 
         labeled_entity_stats = cls(
             entity_name=entity_name,

@@ -19,18 +19,17 @@ class AnalyticsTopFormItem:
         name (str):
         form_id (str):
         count (int):
-        percent_of_total (float | str):
+        percent_of_total (str):
         prev_count (int | None | Unset):
-        change_pct (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
-            against.
+        change_pct (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare against.
     """
 
     name: str
     form_id: str
     count: int
-    percent_of_total: float | str
+    percent_of_total: str
     prev_count: int | None | Unset = UNSET
-    change_pct: float | None | str | Unset = UNSET
+    change_pct: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,7 +39,6 @@ class AnalyticsTopFormItem:
 
         count = self.count
 
-        percent_of_total: float | str
         percent_of_total = self.percent_of_total
 
         prev_count: int | None | Unset
@@ -49,7 +47,7 @@ class AnalyticsTopFormItem:
         else:
             prev_count = self.prev_count
 
-        change_pct: float | None | str | Unset
+        change_pct: None | str | Unset
         if isinstance(self.change_pct, Unset):
             change_pct = UNSET
         else:
@@ -81,10 +79,7 @@ class AnalyticsTopFormItem:
 
         count = d.pop("count")
 
-        def _parse_percent_of_total(data: object) -> float | str:
-            return cast(float | str, data)
-
-        percent_of_total = _parse_percent_of_total(d.pop("percent_of_total"))
+        percent_of_total = d.pop("percent_of_total")
 
         def _parse_prev_count(data: object) -> int | None | Unset:
             if data is None:
@@ -95,12 +90,12 @@ class AnalyticsTopFormItem:
 
         prev_count = _parse_prev_count(d.pop("prev_count", UNSET))
 
-        def _parse_change_pct(data: object) -> float | None | str | Unset:
+        def _parse_change_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         change_pct = _parse_change_pct(d.pop("change_pct", UNSET))
 

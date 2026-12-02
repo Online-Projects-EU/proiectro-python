@@ -22,10 +22,10 @@ class ProposalDetail:
         customer (str):
         customer_id (str):
         created_at (datetime.datetime):
-        internal_costs (float | str):
-        external_value (float | str):
-        margin (float | str):
-        margin_percent (float | str):
+        internal_costs (str):
+        external_value (str):
+        margin (str):
+        margin_percent (str):
         currency (str):
         currency_symbol (str):
         owner_name (str):
@@ -45,10 +45,10 @@ class ProposalDetail:
     customer: str
     customer_id: str
     created_at: datetime.datetime
-    internal_costs: float | str
-    external_value: float | str
-    margin: float | str
-    margin_percent: float | str
+    internal_costs: str
+    external_value: str
+    margin: str
+    margin_percent: str
     currency: str
     currency_symbol: str
     owner_name: str
@@ -74,16 +74,12 @@ class ProposalDetail:
 
         created_at = self.created_at.isoformat()
 
-        internal_costs: float | str
         internal_costs = self.internal_costs
 
-        external_value: float | str
         external_value = self.external_value
 
-        margin: float | str
         margin = self.margin
 
-        margin_percent: float | str
         margin_percent = self.margin_percent
 
         currency = self.currency
@@ -194,25 +190,13 @@ class ProposalDetail:
 
         created_at = isoparse(d.pop("created_at"))
 
-        def _parse_internal_costs(data: object) -> float | str:
-            return cast(float | str, data)
+        internal_costs = d.pop("internal_costs")
 
-        internal_costs = _parse_internal_costs(d.pop("internal_costs"))
+        external_value = d.pop("external_value")
 
-        def _parse_external_value(data: object) -> float | str:
-            return cast(float | str, data)
+        margin = d.pop("margin")
 
-        external_value = _parse_external_value(d.pop("external_value"))
-
-        def _parse_margin(data: object) -> float | str:
-            return cast(float | str, data)
-
-        margin = _parse_margin(d.pop("margin"))
-
-        def _parse_margin_percent(data: object) -> float | str:
-            return cast(float | str, data)
-
-        margin_percent = _parse_margin_percent(d.pop("margin_percent"))
+        margin_percent = d.pop("margin_percent")
 
         currency = d.pop("currency")
 

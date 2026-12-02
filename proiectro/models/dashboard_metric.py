@@ -17,19 +17,19 @@ class DashboardMetric:
 
     Attributes:
         label (str):
-        value (float | str):
+        value (str):
         trend (str):
         currency (str):
-        change_percent (float | None | str | Unset):
+        change_percent (None | str | Unset):
         current_period (None | str | Unset):
         comparison_period (None | str | Unset):
     """
 
     label: str
-    value: float | str
+    value: str
     trend: str
     currency: str
-    change_percent: float | None | str | Unset = UNSET
+    change_percent: None | str | Unset = UNSET
     current_period: None | str | Unset = UNSET
     comparison_period: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -37,14 +37,13 @@ class DashboardMetric:
     def to_dict(self) -> dict[str, Any]:
         label = self.label
 
-        value: float | str
         value = self.value
 
         trend = self.trend
 
         currency = self.currency
 
-        change_percent: float | None | str | Unset
+        change_percent: None | str | Unset
         if isinstance(self.change_percent, Unset):
             change_percent = UNSET
         else:
@@ -86,21 +85,18 @@ class DashboardMetric:
         d = dict(src_dict)
         label = d.pop("label")
 
-        def _parse_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        value = _parse_value(d.pop("value"))
+        value = d.pop("value")
 
         trend = d.pop("trend")
 
         currency = d.pop("currency")
 
-        def _parse_change_percent(data: object) -> float | None | str | Unset:
+        def _parse_change_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         change_percent = _parse_change_percent(d.pop("change_percent", UNSET))
 

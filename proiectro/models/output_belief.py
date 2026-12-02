@@ -42,15 +42,15 @@ class OutputBelief:
         field_name (str | Unset):  Default: ''.
         field_label (str | Unset):  Default: ''.
         option (str | Unset):  Default: ''.
-        threshold (float | None | str | Unset):
+        threshold (None | str | Unset):
         threshold_side (str | Unset):  Default: ''.
-        guess (float | None | str | Unset):
+        guess (None | str | Unset):
         guess_weight (int | None | Unset):
         guess_is_autonomous (bool | Unset):  Default: False.
-        bar (float | None | str | Unset):
+        bar (None | str | Unset):
         includes_history (bool | Unset):  Default: False.
         updated_at (datetime.datetime | None | Unset):
-        chance_above_bar (float | None | str | Unset):
+        chance_above_bar (None | str | Unset):
         verdict (str | Unset):  Default: ''.
     """
 
@@ -69,15 +69,15 @@ class OutputBelief:
     field_name: str | Unset = ""
     field_label: str | Unset = ""
     option: str | Unset = ""
-    threshold: float | None | str | Unset = UNSET
+    threshold: None | str | Unset = UNSET
     threshold_side: str | Unset = ""
-    guess: float | None | str | Unset = UNSET
+    guess: None | str | Unset = UNSET
     guess_weight: int | None | Unset = UNSET
     guess_is_autonomous: bool | Unset = False
-    bar: float | None | str | Unset = UNSET
+    bar: None | str | Unset = UNSET
     includes_history: bool | Unset = False
     updated_at: datetime.datetime | None | Unset = UNSET
-    chance_above_bar: float | None | str | Unset = UNSET
+    chance_above_bar: None | str | Unset = UNSET
     verdict: str | Unset = ""
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -120,7 +120,7 @@ class OutputBelief:
 
         option = self.option
 
-        threshold: float | None | str | Unset
+        threshold: None | str | Unset
         if isinstance(self.threshold, Unset):
             threshold = UNSET
         else:
@@ -128,7 +128,7 @@ class OutputBelief:
 
         threshold_side = self.threshold_side
 
-        guess: float | None | str | Unset
+        guess: None | str | Unset
         if isinstance(self.guess, Unset):
             guess = UNSET
         else:
@@ -142,7 +142,7 @@ class OutputBelief:
 
         guess_is_autonomous = self.guess_is_autonomous
 
-        bar: float | None | str | Unset
+        bar: None | str | Unset
         if isinstance(self.bar, Unset):
             bar = UNSET
         else:
@@ -158,7 +158,7 @@ class OutputBelief:
         else:
             updated_at = self.updated_at
 
-        chance_above_bar: float | None | str | Unset
+        chance_above_bar: None | str | Unset
         if isinstance(self.chance_above_bar, Unset):
             chance_above_bar = UNSET
         else:
@@ -265,23 +265,23 @@ class OutputBelief:
 
         option = d.pop("option", UNSET)
 
-        def _parse_threshold(data: object) -> float | None | str | Unset:
+        def _parse_threshold(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         threshold = _parse_threshold(d.pop("threshold", UNSET))
 
         threshold_side = d.pop("threshold_side", UNSET)
 
-        def _parse_guess(data: object) -> float | None | str | Unset:
+        def _parse_guess(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         guess = _parse_guess(d.pop("guess", UNSET))
 
@@ -296,12 +296,12 @@ class OutputBelief:
 
         guess_is_autonomous = d.pop("guess_is_autonomous", UNSET)
 
-        def _parse_bar(data: object) -> float | None | str | Unset:
+        def _parse_bar(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         bar = _parse_bar(d.pop("bar", UNSET))
 
@@ -324,12 +324,12 @@ class OutputBelief:
 
         updated_at = _parse_updated_at(d.pop("updated_at", UNSET))
 
-        def _parse_chance_above_bar(data: object) -> float | None | str | Unset:
+        def _parse_chance_above_bar(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         chance_above_bar = _parse_chance_above_bar(d.pop("chance_above_bar", UNSET))
 

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,17 +17,16 @@ class SalesSeriesPoint:
 
     Attributes:
         date (datetime.date):
-        value (float | str):
+        value (str):
     """
 
     date: datetime.date
-    value: float | str
+    value: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         date = self.date.isoformat()
 
-        value: float | str
         value = self.value
 
         field_dict: dict[str, Any] = {}
@@ -46,10 +45,7 @@ class SalesSeriesPoint:
         d = dict(src_dict)
         date = isoparse(d.pop("date")).date()
 
-        def _parse_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        value = _parse_value(d.pop("value"))
+        value = d.pop("value")
 
         sales_series_point = cls(
             date=date,

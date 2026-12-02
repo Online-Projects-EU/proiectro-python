@@ -24,8 +24,8 @@ class AnalyticsResourcesUtilization:
     """Equipment utilization over the selected period, with an optional previous-period compare.
 
     Attributes:
-        total_booked_hours (float | str):
-        total_available_hours (float | str):
+        total_booked_hours (str):
+        total_available_hours (str):
         period (str | Unset):  Default: 'YTD'.
         temporal_type (str | Unset):  Default: 'snapshot'.
         generated_at (datetime.datetime | None | Unset):
@@ -42,16 +42,16 @@ class AnalyticsResourcesUtilization:
         filter_category_label (None | str | Unset):
         filter_type (None | str | Unset):
         filter_type_label (None | str | Unset):
-        overall_utilization_rate (float | None | str | Unset):
-        previous_utilization_rate (float | None | str | Unset):
-        utilization_change_percent (float | None | str | Unset):
+        overall_utilization_rate (None | str | Unset):
+        previous_utilization_rate (None | str | Unset):
+        utilization_change_percent (None | str | Unset):
         utilization_trend (str | Unset):  Default: 'neutral'.
         utilization_by_resource (list[AnalyticsUtilizationItem] | Unset):
         utilization_by_category (list[AnalyticsUtilizationItem] | Unset):
     """
 
-    total_booked_hours: float | str
-    total_available_hours: float | str
+    total_booked_hours: str
+    total_available_hours: str
     period: str | Unset = "YTD"
     temporal_type: str | Unset = "snapshot"
     generated_at: datetime.datetime | None | Unset = UNSET
@@ -68,19 +68,17 @@ class AnalyticsResourcesUtilization:
     filter_category_label: None | str | Unset = UNSET
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
-    overall_utilization_rate: float | None | str | Unset = UNSET
-    previous_utilization_rate: float | None | str | Unset = UNSET
-    utilization_change_percent: float | None | str | Unset = UNSET
+    overall_utilization_rate: None | str | Unset = UNSET
+    previous_utilization_rate: None | str | Unset = UNSET
+    utilization_change_percent: None | str | Unset = UNSET
     utilization_trend: str | Unset = "neutral"
     utilization_by_resource: list[AnalyticsUtilizationItem] | Unset = UNSET
     utilization_by_category: list[AnalyticsUtilizationItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        total_booked_hours: float | str
         total_booked_hours = self.total_booked_hours
 
-        total_available_hours: float | str
         total_available_hours = self.total_available_hours
 
         period = self.period
@@ -185,19 +183,19 @@ class AnalyticsResourcesUtilization:
         else:
             filter_type_label = self.filter_type_label
 
-        overall_utilization_rate: float | None | str | Unset
+        overall_utilization_rate: None | str | Unset
         if isinstance(self.overall_utilization_rate, Unset):
             overall_utilization_rate = UNSET
         else:
             overall_utilization_rate = self.overall_utilization_rate
 
-        previous_utilization_rate: float | None | str | Unset
+        previous_utilization_rate: None | str | Unset
         if isinstance(self.previous_utilization_rate, Unset):
             previous_utilization_rate = UNSET
         else:
             previous_utilization_rate = self.previous_utilization_rate
 
-        utilization_change_percent: float | None | str | Unset
+        utilization_change_percent: None | str | Unset
         if isinstance(self.utilization_change_percent, Unset):
             utilization_change_percent = UNSET
         else:
@@ -285,18 +283,9 @@ class AnalyticsResourcesUtilization:
         from ..models.horizon_option import HorizonOption
 
         d = dict(src_dict)
+        total_booked_hours = d.pop("total_booked_hours")
 
-        def _parse_total_booked_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_booked_hours = _parse_total_booked_hours(d.pop("total_booked_hours"))
-
-        def _parse_total_available_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_available_hours = _parse_total_available_hours(
-            d.pop("total_available_hours")
-        )
+        total_available_hours = d.pop("total_available_hours")
 
         period = d.pop("period", UNSET)
 
@@ -470,38 +459,34 @@ class AnalyticsResourcesUtilization:
 
         filter_type_label = _parse_filter_type_label(d.pop("filter_type_label", UNSET))
 
-        def _parse_overall_utilization_rate(data: object) -> float | None | str | Unset:
+        def _parse_overall_utilization_rate(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         overall_utilization_rate = _parse_overall_utilization_rate(
             d.pop("overall_utilization_rate", UNSET)
         )
 
-        def _parse_previous_utilization_rate(
-            data: object,
-        ) -> float | None | str | Unset:
+        def _parse_previous_utilization_rate(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         previous_utilization_rate = _parse_previous_utilization_rate(
             d.pop("previous_utilization_rate", UNSET)
         )
 
-        def _parse_utilization_change_percent(
-            data: object,
-        ) -> float | None | str | Unset:
+        def _parse_utilization_change_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         utilization_change_percent = _parse_utilization_change_percent(
             d.pop("utilization_change_percent", UNSET)

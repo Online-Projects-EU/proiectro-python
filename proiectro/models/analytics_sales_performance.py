@@ -43,12 +43,12 @@ class AnalyticsSalesPerformance:
         filter_category_label (None | str | Unset):
         filter_type (None | str | Unset):
         filter_type_label (None | str | Unset):
-        total_revenue (float | None | str | Unset):
-        win_rate (float | None | str | Unset):
-        avg_deal_size (float | None | str | Unset):
-        prev_total_revenue (float | None | str | Unset):
-        revenue_change_pct (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-            compare against.
+        total_revenue (None | str | Unset):
+        win_rate (None | str | Unset):
+        avg_deal_size (None | str | Unset):
+        prev_total_revenue (None | str | Unset):
+        revenue_change_pct (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+            against.
         uncovered_currencies (list[str] | Unset):
         salespeople (list[AnalyticsPerformanceEntry] | Unset):
         customers (list[AnalyticsPerformanceEntry] | Unset):
@@ -74,11 +74,11 @@ class AnalyticsSalesPerformance:
     filter_category_label: None | str | Unset = UNSET
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
-    total_revenue: float | None | str | Unset = UNSET
-    win_rate: float | None | str | Unset = UNSET
-    avg_deal_size: float | None | str | Unset = UNSET
-    prev_total_revenue: float | None | str | Unset = UNSET
-    revenue_change_pct: float | None | str | Unset = UNSET
+    total_revenue: None | str | Unset = UNSET
+    win_rate: None | str | Unset = UNSET
+    avg_deal_size: None | str | Unset = UNSET
+    prev_total_revenue: None | str | Unset = UNSET
+    revenue_change_pct: None | str | Unset = UNSET
     uncovered_currencies: list[str] | Unset = UNSET
     salespeople: list[AnalyticsPerformanceEntry] | Unset = UNSET
     customers: list[AnalyticsPerformanceEntry] | Unset = UNSET
@@ -194,31 +194,31 @@ class AnalyticsSalesPerformance:
         else:
             filter_type_label = self.filter_type_label
 
-        total_revenue: float | None | str | Unset
+        total_revenue: None | str | Unset
         if isinstance(self.total_revenue, Unset):
             total_revenue = UNSET
         else:
             total_revenue = self.total_revenue
 
-        win_rate: float | None | str | Unset
+        win_rate: None | str | Unset
         if isinstance(self.win_rate, Unset):
             win_rate = UNSET
         else:
             win_rate = self.win_rate
 
-        avg_deal_size: float | None | str | Unset
+        avg_deal_size: None | str | Unset
         if isinstance(self.avg_deal_size, Unset):
             avg_deal_size = UNSET
         else:
             avg_deal_size = self.avg_deal_size
 
-        prev_total_revenue: float | None | str | Unset
+        prev_total_revenue: None | str | Unset
         if isinstance(self.prev_total_revenue, Unset):
             prev_total_revenue = UNSET
         else:
             prev_total_revenue = self.prev_total_revenue
 
-        revenue_change_pct: float | None | str | Unset
+        revenue_change_pct: None | str | Unset
         if isinstance(self.revenue_change_pct, Unset):
             revenue_change_pct = UNSET
         else:
@@ -496,50 +496,50 @@ class AnalyticsSalesPerformance:
 
         filter_type_label = _parse_filter_type_label(d.pop("filter_type_label", UNSET))
 
-        def _parse_total_revenue(data: object) -> float | None | str | Unset:
+        def _parse_total_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_revenue = _parse_total_revenue(d.pop("total_revenue", UNSET))
 
-        def _parse_win_rate(data: object) -> float | None | str | Unset:
+        def _parse_win_rate(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         win_rate = _parse_win_rate(d.pop("win_rate", UNSET))
 
-        def _parse_avg_deal_size(data: object) -> float | None | str | Unset:
+        def _parse_avg_deal_size(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         avg_deal_size = _parse_avg_deal_size(d.pop("avg_deal_size", UNSET))
 
-        def _parse_prev_total_revenue(data: object) -> float | None | str | Unset:
+        def _parse_prev_total_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         prev_total_revenue = _parse_prev_total_revenue(
             d.pop("prev_total_revenue", UNSET)
         )
 
-        def _parse_revenue_change_pct(data: object) -> float | None | str | Unset:
+        def _parse_revenue_change_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         revenue_change_pct = _parse_revenue_change_pct(
             d.pop("revenue_change_pct", UNSET)

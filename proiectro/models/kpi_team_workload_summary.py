@@ -20,6 +20,8 @@ class KPITeamWorkloadSummary:
         overloaded_count (str | Unset):  Default: '0'.
         total_active_items (str | Unset):  Default: '0'.
         avg_items_per_member (str | Unset):  Default: '0'.
+        overloaded_items (str | Unset):  Default: '0'.
+        status (str | Unset):  Default: 'clear'.
     """
 
     description: str | Unset = ""
@@ -27,6 +29,8 @@ class KPITeamWorkloadSummary:
     overloaded_count: str | Unset = "0"
     total_active_items: str | Unset = "0"
     avg_items_per_member: str | Unset = "0"
+    overloaded_items: str | Unset = "0"
+    status: str | Unset = "clear"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +43,10 @@ class KPITeamWorkloadSummary:
         total_active_items = self.total_active_items
 
         avg_items_per_member = self.avg_items_per_member
+
+        overloaded_items = self.overloaded_items
+
+        status = self.status
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,6 +61,10 @@ class KPITeamWorkloadSummary:
             field_dict["totalActiveItems"] = total_active_items
         if avg_items_per_member is not UNSET:
             field_dict["avgItemsPerMember"] = avg_items_per_member
+        if overloaded_items is not UNSET:
+            field_dict["overloadedItems"] = overloaded_items
+        if status is not UNSET:
+            field_dict["status"] = status
 
         return field_dict
 
@@ -69,12 +81,18 @@ class KPITeamWorkloadSummary:
 
         avg_items_per_member = d.pop("avgItemsPerMember", UNSET)
 
+        overloaded_items = d.pop("overloadedItems", UNSET)
+
+        status = d.pop("status", UNSET)
+
         kpi_team_workload_summary = cls(
             description=description,
             member_count=member_count,
             overloaded_count=overloaded_count,
             total_active_items=total_active_items,
             avg_items_per_member=avg_items_per_member,
+            overloaded_items=overloaded_items,
+            status=status,
         )
 
         kpi_team_workload_summary.additional_properties = d

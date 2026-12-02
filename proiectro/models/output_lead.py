@@ -40,6 +40,9 @@ class OutputLead:
         owner_avatar_url (None | str | Unset):
         lead_list_id (None | str | Unset):
         lead_list_name (None | str | Unset):
+        claimed_at (datetime.datetime | None | Unset):
+        first_list_id (None | str | Unset):
+        first_list_name (None | str | Unset):
         next_action_at (datetime.datetime | None | Unset):
         next_action_channel (str | Unset):  Default: ''.
         next_action_channel_label (str | Unset):  Default: ''.
@@ -76,6 +79,9 @@ class OutputLead:
     owner_avatar_url: None | str | Unset = UNSET
     lead_list_id: None | str | Unset = UNSET
     lead_list_name: None | str | Unset = UNSET
+    claimed_at: datetime.datetime | None | Unset = UNSET
+    first_list_id: None | str | Unset = UNSET
+    first_list_name: None | str | Unset = UNSET
     next_action_at: datetime.datetime | None | Unset = UNSET
     next_action_channel: str | Unset = ""
     next_action_channel_label: str | Unset = ""
@@ -156,6 +162,26 @@ class OutputLead:
             lead_list_name = UNSET
         else:
             lead_list_name = self.lead_list_name
+
+        claimed_at: None | str | Unset
+        if isinstance(self.claimed_at, Unset):
+            claimed_at = UNSET
+        elif isinstance(self.claimed_at, datetime.datetime):
+            claimed_at = self.claimed_at.isoformat()
+        else:
+            claimed_at = self.claimed_at
+
+        first_list_id: None | str | Unset
+        if isinstance(self.first_list_id, Unset):
+            first_list_id = UNSET
+        else:
+            first_list_id = self.first_list_id
+
+        first_list_name: None | str | Unset
+        if isinstance(self.first_list_name, Unset):
+            first_list_name = UNSET
+        else:
+            first_list_name = self.first_list_name
 
         next_action_at: None | str | Unset
         if isinstance(self.next_action_at, Unset):
@@ -267,6 +293,12 @@ class OutputLead:
             field_dict["lead_list_id"] = lead_list_id
         if lead_list_name is not UNSET:
             field_dict["lead_list_name"] = lead_list_name
+        if claimed_at is not UNSET:
+            field_dict["claimed_at"] = claimed_at
+        if first_list_id is not UNSET:
+            field_dict["first_list_id"] = first_list_id
+        if first_list_name is not UNSET:
+            field_dict["first_list_name"] = first_list_name
         if next_action_at is not UNSET:
             field_dict["next_action_at"] = next_action_at
         if next_action_channel is not UNSET:
@@ -384,6 +416,41 @@ class OutputLead:
             return cast(None | str | Unset, data)
 
         lead_list_name = _parse_lead_list_name(d.pop("lead_list_name", UNSET))
+
+        def _parse_claimed_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                claimed_at_type_0 = isoparse(data)
+
+                return claimed_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        claimed_at = _parse_claimed_at(d.pop("claimed_at", UNSET))
+
+        def _parse_first_list_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        first_list_id = _parse_first_list_id(d.pop("first_list_id", UNSET))
+
+        def _parse_first_list_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        first_list_name = _parse_first_list_name(d.pop("first_list_name", UNSET))
 
         def _parse_next_action_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -535,6 +602,9 @@ class OutputLead:
             owner_avatar_url=owner_avatar_url,
             lead_list_id=lead_list_id,
             lead_list_name=lead_list_name,
+            claimed_at=claimed_at,
+            first_list_id=first_list_id,
+            first_list_name=first_list_name,
             next_action_at=next_action_at,
             next_action_channel=next_action_channel,
             next_action_channel_label=next_action_channel_label,

@@ -20,6 +20,7 @@ class KPIOpenTicketsSummary:
         high_severity_count (str | Unset):  Default: '0'.
         unassigned_count (str | Unset):  Default: '0'.
         oldest_hours (str | Unset):  Default: '0'.
+        status (str | Unset):  Default: 'clear'.
     """
 
     description: str | Unset = ""
@@ -27,6 +28,7 @@ class KPIOpenTicketsSummary:
     high_severity_count: str | Unset = "0"
     unassigned_count: str | Unset = "0"
     oldest_hours: str | Unset = "0"
+    status: str | Unset = "clear"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +41,8 @@ class KPIOpenTicketsSummary:
         unassigned_count = self.unassigned_count
 
         oldest_hours = self.oldest_hours
+
+        status = self.status
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,6 +57,8 @@ class KPIOpenTicketsSummary:
             field_dict["unassignedCount"] = unassigned_count
         if oldest_hours is not UNSET:
             field_dict["oldestHours"] = oldest_hours
+        if status is not UNSET:
+            field_dict["status"] = status
 
         return field_dict
 
@@ -69,12 +75,15 @@ class KPIOpenTicketsSummary:
 
         oldest_hours = d.pop("oldestHours", UNSET)
 
+        status = d.pop("status", UNSET)
+
         kpi_open_tickets_summary = cls(
             description=description,
             count=count,
             high_severity_count=high_severity_count,
             unassigned_count=unassigned_count,
             oldest_hours=oldest_hours,
+            status=status,
         )
 
         kpi_open_tickets_summary.additional_properties = d

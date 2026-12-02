@@ -23,16 +23,16 @@ class OutputBeliefOverTime:
         id (str):
         statement (str):
         reading (str):
-        guess (float | None | str | Unset):
-        bar (float | None | str | Unset):
+        guess (None | str | Unset):
+        bar (None | str | Unset):
         points (list[BeliefOverTimePoint] | Unset):
     """
 
     id: str
     statement: str
     reading: str
-    guess: float | None | str | Unset = UNSET
-    bar: float | None | str | Unset = UNSET
+    guess: None | str | Unset = UNSET
+    bar: None | str | Unset = UNSET
     points: list[BeliefOverTimePoint] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -43,13 +43,13 @@ class OutputBeliefOverTime:
 
         reading = self.reading
 
-        guess: float | None | str | Unset
+        guess: None | str | Unset
         if isinstance(self.guess, Unset):
             guess = UNSET
         else:
             guess = self.guess
 
-        bar: float | None | str | Unset
+        bar: None | str | Unset
         if isinstance(self.bar, Unset):
             bar = UNSET
         else:
@@ -91,21 +91,21 @@ class OutputBeliefOverTime:
 
         reading = d.pop("reading")
 
-        def _parse_guess(data: object) -> float | None | str | Unset:
+        def _parse_guess(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         guess = _parse_guess(d.pop("guess", UNSET))
 
-        def _parse_bar(data: object) -> float | None | str | Unset:
+        def _parse_bar(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         bar = _parse_bar(d.pop("bar", UNSET))
 

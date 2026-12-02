@@ -18,7 +18,7 @@ class SalespersonSaleRow:
     """One won deal on the salesperson page.
 
     Attributes:
-        value (float | str):
+        value (str):
         currency (str):
         project_id (str):
         project_name (str):
@@ -30,7 +30,7 @@ class SalespersonSaleRow:
         lead_count (int | Unset):  Default: 0.
     """
 
-    value: float | str
+    value: str
     currency: str
     project_id: str
     project_name: str
@@ -43,7 +43,6 @@ class SalespersonSaleRow:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        value: float | str
         value = self.value
 
         currency = self.currency
@@ -114,11 +113,7 @@ class SalespersonSaleRow:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-
-        def _parse_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        value = _parse_value(d.pop("value"))
+        value = d.pop("value")
 
         currency = d.pop("currency")
 

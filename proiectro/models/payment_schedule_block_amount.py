@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,14 +17,14 @@ class PaymentScheduleBlockAmount:
         Attributes:
             currency (str):
             symbol (str):
-            total (float | str):
-            paid (float | str):
+            total (str):
+            paid (str):
     """
 
     currency: str
     symbol: str
-    total: float | str
-    paid: float | str
+    total: str
+    paid: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -32,10 +32,8 @@ class PaymentScheduleBlockAmount:
 
         symbol = self.symbol
 
-        total: float | str
         total = self.total
 
-        paid: float | str
         paid = self.paid
 
         field_dict: dict[str, Any] = {}
@@ -58,15 +56,9 @@ class PaymentScheduleBlockAmount:
 
         symbol = d.pop("symbol")
 
-        def _parse_total(data: object) -> float | str:
-            return cast(float | str, data)
+        total = d.pop("total")
 
-        total = _parse_total(d.pop("total"))
-
-        def _parse_paid(data: object) -> float | str:
-            return cast(float | str, data)
-
-        paid = _parse_paid(d.pop("paid"))
+        paid = d.pop("paid")
 
         payment_schedule_block_amount = cls(
             currency=currency,

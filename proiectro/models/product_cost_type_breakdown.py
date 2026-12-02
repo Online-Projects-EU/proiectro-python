@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,22 +15,20 @@ class ProductCostTypeBreakdown:
 
     Attributes:
         name (str):
-        amount (float | str):
-        percentage (float | str):
+        amount (str):
+        percentage (str):
     """
 
     name: str
-    amount: float | str
-    percentage: float | str
+    amount: str
+    percentage: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        amount: float | str
         amount = self.amount
 
-        percentage: float | str
         percentage = self.percentage
 
         field_dict: dict[str, Any] = {}
@@ -50,15 +48,9 @@ class ProductCostTypeBreakdown:
         d = dict(src_dict)
         name = d.pop("name")
 
-        def _parse_amount(data: object) -> float | str:
-            return cast(float | str, data)
+        amount = d.pop("amount")
 
-        amount = _parse_amount(d.pop("amount"))
-
-        def _parse_percentage(data: object) -> float | str:
-            return cast(float | str, data)
-
-        percentage = _parse_percentage(d.pop("percentage"))
+        percentage = d.pop("percentage")
 
         product_cost_type_breakdown = cls(
             name=name,

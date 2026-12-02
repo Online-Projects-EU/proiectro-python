@@ -6,39 +6,34 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.output_kpi_proposals_without_activity import (
-    OutputKPIProposalsWithoutActivity,
-)
+from ...models.analytics_lead_person import AnalyticsLeadPerson
+from ...models.api_response import APIResponse
+from ...models.lead_person_period import LeadPersonPeriod
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     tenant_path: str,
+    member_id: str,
     *,
-    no_activity_days: int | Unset = 14,
-    min_value: None | str | Unset = UNSET,
-    include_items: bool | Unset = False,
+    period: LeadPersonPeriod | Unset = LeadPersonPeriod.YTD,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    params["no_activity_days"] = no_activity_days
+    json_period: str | Unset = UNSET
+    if not isinstance(period, Unset):
+        json_period = period.value
 
-    json_min_value: None | str | Unset
-    if isinstance(min_value, Unset):
-        json_min_value = UNSET
-    else:
-        json_min_value = min_value
-    params["min_value"] = json_min_value
-
-    params["include_items"] = include_items
+    params["period"] = json_period
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/api/v1/{tenant_path}/kpi/proposals_without_activity".format(
+        "url": "/api/v1/{tenant_path}/lead_person/{member_id}".format(
             tenant_path=quote(str(tenant_path), safe=""),
+            member_id=quote(str(member_id), safe=""),
         ),
         "params": params,
     }
@@ -48,11 +43,16 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> OutputKPIProposalsWithoutActivity | None:
+) -> APIResponse | AnalyticsLeadPerson | None:
     if response.status_code == 200:
-        response_200 = OutputKPIProposalsWithoutActivity.from_dict(response.json())
+        response_200 = AnalyticsLeadPerson.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 404:
+        response_404 = APIResponse.from_dict(response.json())
+
+        return response_404
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -62,7 +62,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[OutputKPIProposalsWithoutActivity]:
+) -> Response[APIResponse | AnalyticsLeadPerson]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -73,33 +73,36 @@ def _build_response(
 
 def sync_detailed(
     tenant_path: str,
+    member_id: str,
     *,
     client: AuthenticatedClient,
-    no_activity_days: int | Unset = 14,
-    min_value: None | str | Unset = UNSET,
-    include_items: bool | Unset = False,
-) -> Response[OutputKPIProposalsWithoutActivity]:
-    """Kpi Proposals Without Activity
+    period: LeadPersonPeriod | Unset = LeadPersonPeriod.YTD,
+) -> Response[APIResponse | AnalyticsLeadPerson]:
+    """Lead Person
+
+     One person's lead figures, reached from the Leads dashboard: the same figures that person
+    sees for themselves.
+
+    Covers the leads you can see; the open leads that person holds and the touches they logged
+    on leads you may not see are counted separately.
 
     Args:
         tenant_path (str):
-        no_activity_days (int | Unset):  Default: 14.
-        min_value (None | str | Unset):
-        include_items (bool | Unset):  Default: False.
+        member_id (str):
+        period (LeadPersonPeriod | Unset):  Default: LeadPersonPeriod.YTD.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[OutputKPIProposalsWithoutActivity]
+        Response[APIResponse | AnalyticsLeadPerson]
     """
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        no_activity_days=no_activity_days,
-        min_value=min_value,
-        include_items=include_items,
+        member_id=member_id,
+        period=period,
     )
 
     response = client.get_httpx_client().request(
@@ -111,66 +114,72 @@ def sync_detailed(
 
 def sync(
     tenant_path: str,
+    member_id: str,
     *,
     client: AuthenticatedClient,
-    no_activity_days: int | Unset = 14,
-    min_value: None | str | Unset = UNSET,
-    include_items: bool | Unset = False,
-) -> OutputKPIProposalsWithoutActivity | None:
-    """Kpi Proposals Without Activity
+    period: LeadPersonPeriod | Unset = LeadPersonPeriod.YTD,
+) -> APIResponse | AnalyticsLeadPerson | None:
+    """Lead Person
+
+     One person's lead figures, reached from the Leads dashboard: the same figures that person
+    sees for themselves.
+
+    Covers the leads you can see; the open leads that person holds and the touches they logged
+    on leads you may not see are counted separately.
 
     Args:
         tenant_path (str):
-        no_activity_days (int | Unset):  Default: 14.
-        min_value (None | str | Unset):
-        include_items (bool | Unset):  Default: False.
+        member_id (str):
+        period (LeadPersonPeriod | Unset):  Default: LeadPersonPeriod.YTD.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        OutputKPIProposalsWithoutActivity
+        APIResponse | AnalyticsLeadPerson
     """
 
     return sync_detailed(
         tenant_path=tenant_path,
+        member_id=member_id,
         client=client,
-        no_activity_days=no_activity_days,
-        min_value=min_value,
-        include_items=include_items,
+        period=period,
     ).parsed
 
 
 async def asyncio_detailed(
     tenant_path: str,
+    member_id: str,
     *,
     client: AuthenticatedClient,
-    no_activity_days: int | Unset = 14,
-    min_value: None | str | Unset = UNSET,
-    include_items: bool | Unset = False,
-) -> Response[OutputKPIProposalsWithoutActivity]:
-    """Kpi Proposals Without Activity
+    period: LeadPersonPeriod | Unset = LeadPersonPeriod.YTD,
+) -> Response[APIResponse | AnalyticsLeadPerson]:
+    """Lead Person
+
+     One person's lead figures, reached from the Leads dashboard: the same figures that person
+    sees for themselves.
+
+    Covers the leads you can see; the open leads that person holds and the touches they logged
+    on leads you may not see are counted separately.
 
     Args:
         tenant_path (str):
-        no_activity_days (int | Unset):  Default: 14.
-        min_value (None | str | Unset):
-        include_items (bool | Unset):  Default: False.
+        member_id (str):
+        period (LeadPersonPeriod | Unset):  Default: LeadPersonPeriod.YTD.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[OutputKPIProposalsWithoutActivity]
+        Response[APIResponse | AnalyticsLeadPerson]
     """
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        no_activity_days=no_activity_days,
-        min_value=min_value,
-        include_items=include_items,
+        member_id=member_id,
+        period=period,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -180,34 +189,37 @@ async def asyncio_detailed(
 
 async def asyncio(
     tenant_path: str,
+    member_id: str,
     *,
     client: AuthenticatedClient,
-    no_activity_days: int | Unset = 14,
-    min_value: None | str | Unset = UNSET,
-    include_items: bool | Unset = False,
-) -> OutputKPIProposalsWithoutActivity | None:
-    """Kpi Proposals Without Activity
+    period: LeadPersonPeriod | Unset = LeadPersonPeriod.YTD,
+) -> APIResponse | AnalyticsLeadPerson | None:
+    """Lead Person
+
+     One person's lead figures, reached from the Leads dashboard: the same figures that person
+    sees for themselves.
+
+    Covers the leads you can see; the open leads that person holds and the touches they logged
+    on leads you may not see are counted separately.
 
     Args:
         tenant_path (str):
-        no_activity_days (int | Unset):  Default: 14.
-        min_value (None | str | Unset):
-        include_items (bool | Unset):  Default: False.
+        member_id (str):
+        period (LeadPersonPeriod | Unset):  Default: LeadPersonPeriod.YTD.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        OutputKPIProposalsWithoutActivity
+        APIResponse | AnalyticsLeadPerson
     """
 
     return (
         await asyncio_detailed(
             tenant_path=tenant_path,
+            member_id=member_id,
             client=client,
-            no_activity_days=no_activity_days,
-            min_value=min_value,
-            include_items=include_items,
+            period=period,
         )
     ).parsed

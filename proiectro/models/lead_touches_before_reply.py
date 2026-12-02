@@ -6,52 +6,68 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
-T = TypeVar("T", bound="KPIProposalsWithoutActivitySummary")
+T = TypeVar("T", bound="LeadTouchesBeforeReply")
 
 
 @_attrs_define
-class KPIProposalsWithoutActivitySummary:
-    """
+class LeadTouchesBeforeReply:
+    """How many touches the leads that replied in the period had been given before they replied.
+
     Attributes:
-        description (str | Unset):  Default: ''.
-        count (str | Unset):  Default: '0'.
+        leads (int):
+        middle (str):
+        average (str):
+        most (int):
     """
 
-    description: str | Unset = ""
-    count: str | Unset = "0"
+    leads: int
+    middle: str
+    average: str
+    most: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        description = self.description
+        leads = self.leads
 
-        count = self.count
+        middle = self.middle
+
+        average = self.average
+
+        most = self.most
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
-        if description is not UNSET:
-            field_dict["description"] = description
-        if count is not UNSET:
-            field_dict["count"] = count
+        field_dict.update(
+            {
+                "leads": leads,
+                "middle": middle,
+                "average": average,
+                "most": most,
+            }
+        )
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        description = d.pop("description", UNSET)
+        leads = d.pop("leads")
 
-        count = d.pop("count", UNSET)
+        middle = d.pop("middle")
 
-        kpi_proposals_without_activity_summary = cls(
-            description=description,
-            count=count,
+        average = d.pop("average")
+
+        most = d.pop("most")
+
+        lead_touches_before_reply = cls(
+            leads=leads,
+            middle=middle,
+            average=average,
+            most=most,
         )
 
-        kpi_proposals_without_activity_summary.additional_properties = d
-        return kpi_proposals_without_activity_summary
+        lead_touches_before_reply.additional_properties = d
+        return lead_touches_before_reply
 
     @property
     def additional_keys(self) -> list[str]:

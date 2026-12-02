@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -24,9 +24,9 @@ class ProjectCashFlowMetrics:
             project_id (str):
             project_name (str):
             currency_symbol (str):
-            total_inflow (float | str):
-            total_outflow (float | str):
-            net_cash_flow (float | str):
+            total_inflow (str):
+            total_outflow (str):
+            net_cash_flow (str):
             monthly_projections (list[MonthlyProjection] | Unset):
             expenses_tracked (bool | Unset):  Default: True.
             costs_tracked (bool | Unset):  Default: True.
@@ -35,9 +35,9 @@ class ProjectCashFlowMetrics:
     project_id: str
     project_name: str
     currency_symbol: str
-    total_inflow: float | str
-    total_outflow: float | str
-    net_cash_flow: float | str
+    total_inflow: str
+    total_outflow: str
+    net_cash_flow: str
     monthly_projections: list[MonthlyProjection] | Unset = UNSET
     expenses_tracked: bool | Unset = True
     costs_tracked: bool | Unset = True
@@ -50,13 +50,10 @@ class ProjectCashFlowMetrics:
 
         currency_symbol = self.currency_symbol
 
-        total_inflow: float | str
         total_inflow = self.total_inflow
 
-        total_outflow: float | str
         total_outflow = self.total_outflow
 
-        net_cash_flow: float | str
         net_cash_flow = self.net_cash_flow
 
         monthly_projections: list[dict[str, Any]] | Unset = UNSET
@@ -102,20 +99,11 @@ class ProjectCashFlowMetrics:
 
         currency_symbol = d.pop("currency_symbol")
 
-        def _parse_total_inflow(data: object) -> float | str:
-            return cast(float | str, data)
+        total_inflow = d.pop("total_inflow")
 
-        total_inflow = _parse_total_inflow(d.pop("total_inflow"))
+        total_outflow = d.pop("total_outflow")
 
-        def _parse_total_outflow(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_outflow = _parse_total_outflow(d.pop("total_outflow"))
-
-        def _parse_net_cash_flow(data: object) -> float | str:
-            return cast(float | str, data)
-
-        net_cash_flow = _parse_net_cash_flow(d.pop("net_cash_flow"))
+        net_cash_flow = d.pop("net_cash_flow")
 
         _monthly_projections = d.pop("monthly_projections", UNSET)
         monthly_projections: list[MonthlyProjection] | Unset = UNSET

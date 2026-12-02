@@ -26,7 +26,7 @@ class FinancialKPIs:
 
         Attributes:
             revenue_status (str):
-            gross_margin_target (float | str):
+            gross_margin_target (str):
             gross_margin_status (str):
             margin_trend_direction (str):
             ar_status (str):
@@ -50,25 +50,25 @@ class FinancialKPIs:
             filter_type (None | str | Unset):
             filter_type_label (None | str | Unset):
             uncovered_currencies (list[str] | Unset):
-            total_revenue (float | None | str | Unset):
-            revenue_growth_percent (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-                compare against.
-            recurring_revenue (float | None | str | Unset):
-            one_time_revenue (float | None | str | Unset):
+            total_revenue (None | str | Unset):
+            revenue_growth_percent (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+                against.
+            recurring_revenue (None | str | Unset):
+            one_time_revenue (None | str | Unset):
             margin_tracked (bool | Unset):  Default: True.
-            gross_margin_percent (float | None | str | Unset):
-            outstanding_ar (float | None | str | Unset):
-            ar_current (float | None | str | Unset):
-            ar_overdue (float | None | str | Unset):
-            ar_overdue_30_plus (float | None | str | Unset):
+            gross_margin_percent (None | str | Unset):
+            outstanding_ar (None | str | Unset):
+            ar_current (None | str | Unset):
+            ar_overdue (None | str | Unset):
+            ar_overdue_30_plus (None | str | Unset):
             ar_nothing_outstanding (bool | Unset):  Default: False.
-            ar_at_risk_percent (float | None | str | Unset):
+            ar_at_risk_percent (None | str | Unset):
             dso_days (int | None | Unset):
             dso_industry_benchmark (int | None | Unset):
     """
 
     revenue_status: str
-    gross_margin_target: float | str
+    gross_margin_target: str
     gross_margin_status: str
     margin_trend_direction: str
     ar_status: str
@@ -92,18 +92,18 @@ class FinancialKPIs:
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
     uncovered_currencies: list[str] | Unset = UNSET
-    total_revenue: float | None | str | Unset = UNSET
-    revenue_growth_percent: float | None | str | Unset = UNSET
-    recurring_revenue: float | None | str | Unset = UNSET
-    one_time_revenue: float | None | str | Unset = UNSET
+    total_revenue: None | str | Unset = UNSET
+    revenue_growth_percent: None | str | Unset = UNSET
+    recurring_revenue: None | str | Unset = UNSET
+    one_time_revenue: None | str | Unset = UNSET
     margin_tracked: bool | Unset = True
-    gross_margin_percent: float | None | str | Unset = UNSET
-    outstanding_ar: float | None | str | Unset = UNSET
-    ar_current: float | None | str | Unset = UNSET
-    ar_overdue: float | None | str | Unset = UNSET
-    ar_overdue_30_plus: float | None | str | Unset = UNSET
+    gross_margin_percent: None | str | Unset = UNSET
+    outstanding_ar: None | str | Unset = UNSET
+    ar_current: None | str | Unset = UNSET
+    ar_overdue: None | str | Unset = UNSET
+    ar_overdue_30_plus: None | str | Unset = UNSET
     ar_nothing_outstanding: bool | Unset = False
-    ar_at_risk_percent: float | None | str | Unset = UNSET
+    ar_at_risk_percent: None | str | Unset = UNSET
     dso_days: int | None | Unset = UNSET
     dso_industry_benchmark: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -111,7 +111,6 @@ class FinancialKPIs:
     def to_dict(self) -> dict[str, Any]:
         revenue_status = self.revenue_status
 
-        gross_margin_target: float | str
         gross_margin_target = self.gross_margin_target
 
         gross_margin_status = self.gross_margin_status
@@ -232,25 +231,25 @@ class FinancialKPIs:
         if not isinstance(self.uncovered_currencies, Unset):
             uncovered_currencies = self.uncovered_currencies
 
-        total_revenue: float | None | str | Unset
+        total_revenue: None | str | Unset
         if isinstance(self.total_revenue, Unset):
             total_revenue = UNSET
         else:
             total_revenue = self.total_revenue
 
-        revenue_growth_percent: float | None | str | Unset
+        revenue_growth_percent: None | str | Unset
         if isinstance(self.revenue_growth_percent, Unset):
             revenue_growth_percent = UNSET
         else:
             revenue_growth_percent = self.revenue_growth_percent
 
-        recurring_revenue: float | None | str | Unset
+        recurring_revenue: None | str | Unset
         if isinstance(self.recurring_revenue, Unset):
             recurring_revenue = UNSET
         else:
             recurring_revenue = self.recurring_revenue
 
-        one_time_revenue: float | None | str | Unset
+        one_time_revenue: None | str | Unset
         if isinstance(self.one_time_revenue, Unset):
             one_time_revenue = UNSET
         else:
@@ -258,31 +257,31 @@ class FinancialKPIs:
 
         margin_tracked = self.margin_tracked
 
-        gross_margin_percent: float | None | str | Unset
+        gross_margin_percent: None | str | Unset
         if isinstance(self.gross_margin_percent, Unset):
             gross_margin_percent = UNSET
         else:
             gross_margin_percent = self.gross_margin_percent
 
-        outstanding_ar: float | None | str | Unset
+        outstanding_ar: None | str | Unset
         if isinstance(self.outstanding_ar, Unset):
             outstanding_ar = UNSET
         else:
             outstanding_ar = self.outstanding_ar
 
-        ar_current: float | None | str | Unset
+        ar_current: None | str | Unset
         if isinstance(self.ar_current, Unset):
             ar_current = UNSET
         else:
             ar_current = self.ar_current
 
-        ar_overdue: float | None | str | Unset
+        ar_overdue: None | str | Unset
         if isinstance(self.ar_overdue, Unset):
             ar_overdue = UNSET
         else:
             ar_overdue = self.ar_overdue
 
-        ar_overdue_30_plus: float | None | str | Unset
+        ar_overdue_30_plus: None | str | Unset
         if isinstance(self.ar_overdue_30_plus, Unset):
             ar_overdue_30_plus = UNSET
         else:
@@ -290,7 +289,7 @@ class FinancialKPIs:
 
         ar_nothing_outstanding = self.ar_nothing_outstanding
 
-        ar_at_risk_percent: float | None | str | Unset
+        ar_at_risk_percent: None | str | Unset
         if isinstance(self.ar_at_risk_percent, Unset):
             ar_at_risk_percent = UNSET
         else:
@@ -395,10 +394,7 @@ class FinancialKPIs:
         d = dict(src_dict)
         revenue_status = d.pop("revenue_status")
 
-        def _parse_gross_margin_target(data: object) -> float | str:
-            return cast(float | str, data)
-
-        gross_margin_target = _parse_gross_margin_target(d.pop("gross_margin_target"))
+        gross_margin_target = d.pop("gross_margin_target")
 
         gross_margin_status = d.pop("gross_margin_status")
 
@@ -586,90 +582,90 @@ class FinancialKPIs:
 
         uncovered_currencies = cast(list[str], d.pop("uncovered_currencies", UNSET))
 
-        def _parse_total_revenue(data: object) -> float | None | str | Unset:
+        def _parse_total_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_revenue = _parse_total_revenue(d.pop("total_revenue", UNSET))
 
-        def _parse_revenue_growth_percent(data: object) -> float | None | str | Unset:
+        def _parse_revenue_growth_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         revenue_growth_percent = _parse_revenue_growth_percent(
             d.pop("revenue_growth_percent", UNSET)
         )
 
-        def _parse_recurring_revenue(data: object) -> float | None | str | Unset:
+        def _parse_recurring_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         recurring_revenue = _parse_recurring_revenue(d.pop("recurring_revenue", UNSET))
 
-        def _parse_one_time_revenue(data: object) -> float | None | str | Unset:
+        def _parse_one_time_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         one_time_revenue = _parse_one_time_revenue(d.pop("one_time_revenue", UNSET))
 
         margin_tracked = d.pop("margin_tracked", UNSET)
 
-        def _parse_gross_margin_percent(data: object) -> float | None | str | Unset:
+        def _parse_gross_margin_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         gross_margin_percent = _parse_gross_margin_percent(
             d.pop("gross_margin_percent", UNSET)
         )
 
-        def _parse_outstanding_ar(data: object) -> float | None | str | Unset:
+        def _parse_outstanding_ar(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         outstanding_ar = _parse_outstanding_ar(d.pop("outstanding_ar", UNSET))
 
-        def _parse_ar_current(data: object) -> float | None | str | Unset:
+        def _parse_ar_current(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ar_current = _parse_ar_current(d.pop("ar_current", UNSET))
 
-        def _parse_ar_overdue(data: object) -> float | None | str | Unset:
+        def _parse_ar_overdue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ar_overdue = _parse_ar_overdue(d.pop("ar_overdue", UNSET))
 
-        def _parse_ar_overdue_30_plus(data: object) -> float | None | str | Unset:
+        def _parse_ar_overdue_30_plus(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ar_overdue_30_plus = _parse_ar_overdue_30_plus(
             d.pop("ar_overdue_30_plus", UNSET)
@@ -677,12 +673,12 @@ class FinancialKPIs:
 
         ar_nothing_outstanding = d.pop("ar_nothing_outstanding", UNSET)
 
-        def _parse_ar_at_risk_percent(data: object) -> float | None | str | Unset:
+        def _parse_ar_at_risk_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ar_at_risk_percent = _parse_ar_at_risk_percent(
             d.pop("ar_at_risk_percent", UNSET)

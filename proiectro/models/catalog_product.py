@@ -23,7 +23,7 @@ class CatalogProduct:
         owner_name (str):
         pricing_type (str):
         pricing_currency (str):
-        pricing_value (float | str):
+        pricing_value (str):
         description (None | str | Unset):
         internal_code (None | str | Unset):
         payment_integration_id (None | str | Unset):
@@ -44,7 +44,7 @@ class CatalogProduct:
     owner_name: str
     pricing_type: str
     pricing_currency: str
-    pricing_value: float | str
+    pricing_value: str
     description: None | str | Unset = UNSET
     internal_code: None | str | Unset = UNSET
     payment_integration_id: None | str | Unset = UNSET
@@ -74,7 +74,6 @@ class CatalogProduct:
 
         pricing_currency = self.pricing_currency
 
-        pricing_value: float | str
         pricing_value = self.pricing_value
 
         description: None | str | Unset
@@ -170,10 +169,7 @@ class CatalogProduct:
 
         pricing_currency = d.pop("pricing_currency")
 
-        def _parse_pricing_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        pricing_value = _parse_pricing_value(d.pop("pricing_value"))
+        pricing_value = d.pop("pricing_value")
 
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:

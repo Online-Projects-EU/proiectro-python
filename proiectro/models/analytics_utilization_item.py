@@ -20,27 +20,25 @@ class AnalyticsUtilizationItem:
 
         Attributes:
             name (str):
-            booked_hours (float | str):
-            available_hours (float | str):
-            utilization_rate (float | None | str | Unset):
+            booked_hours (str):
+            available_hours (str):
+            utilization_rate (None | str | Unset):
     """
 
     name: str
-    booked_hours: float | str
-    available_hours: float | str
-    utilization_rate: float | None | str | Unset = UNSET
+    booked_hours: str
+    available_hours: str
+    utilization_rate: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        booked_hours: float | str
         booked_hours = self.booked_hours
 
-        available_hours: float | str
         available_hours = self.available_hours
 
-        utilization_rate: float | None | str | Unset
+        utilization_rate: None | str | Unset
         if isinstance(self.utilization_rate, Unset):
             utilization_rate = UNSET
         else:
@@ -65,22 +63,16 @@ class AnalyticsUtilizationItem:
         d = dict(src_dict)
         name = d.pop("name")
 
-        def _parse_booked_hours(data: object) -> float | str:
-            return cast(float | str, data)
+        booked_hours = d.pop("booked_hours")
 
-        booked_hours = _parse_booked_hours(d.pop("booked_hours"))
+        available_hours = d.pop("available_hours")
 
-        def _parse_available_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        available_hours = _parse_available_hours(d.pop("available_hours"))
-
-        def _parse_utilization_rate(data: object) -> float | None | str | Unset:
+        def _parse_utilization_rate(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         utilization_rate = _parse_utilization_rate(d.pop("utilization_rate", UNSET))
 

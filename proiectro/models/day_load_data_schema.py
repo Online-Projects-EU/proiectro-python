@@ -27,7 +27,7 @@ class DayLoadDataSchema:
         is_today (bool):
         holiday_name (None | str | Unset):
         bookings (list[BookingInfoSchema] | None | Unset):
-        percentage (float | None | str | Unset):
+        percentage (None | str | Unset):
     """
 
     booked: float
@@ -37,7 +37,7 @@ class DayLoadDataSchema:
     is_today: bool
     holiday_name: None | str | Unset = UNSET
     bookings: list[BookingInfoSchema] | None | Unset = UNSET
-    percentage: float | None | str | Unset = UNSET
+    percentage: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -69,7 +69,7 @@ class DayLoadDataSchema:
         else:
             bookings = self.bookings
 
-        percentage: float | None | str | Unset
+        percentage: None | str | Unset
         if isinstance(self.percentage, Unset):
             percentage = UNSET
         else:
@@ -143,12 +143,12 @@ class DayLoadDataSchema:
 
         bookings = _parse_bookings(d.pop("bookings", UNSET))
 
-        def _parse_percentage(data: object) -> float | None | str | Unset:
+        def _parse_percentage(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         percentage = _parse_percentage(d.pop("percentage", UNSET))
 

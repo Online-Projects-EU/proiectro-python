@@ -32,13 +32,13 @@ class AnalyticsSalesConversion:
     - Detailed stage metrics including drop-off analysis
 
         Attributes:
-            overall_conversion_rate (float | str):
+            overall_conversion_rate (str):
             total_deals_created (int):
             total_deals_won (int):
             total_deals_lost (int):
             total_deals_open (int):
             avg_sales_cycle_days (int):
-            win_rate (float | str):
+            win_rate (str):
             funnel_id (str):
             funnel_name (str):
             period (str | Unset):  Default: 'YTD'.
@@ -57,25 +57,25 @@ class AnalyticsSalesConversion:
             filter_category_label (None | str | Unset):
             filter_type (None | str | Unset):
             filter_type_label (None | str | Unset):
-            prev_conversion_rate (float | None | str | Unset):
-            prev_win_rate (float | None | str | Unset):
-            conversion_rate_change (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-                compare against.
-            win_rate_change (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-                compare against.
+            prev_conversion_rate (None | str | Unset):
+            prev_win_rate (None | str | Unset):
+            conversion_rate_change (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+                against.
+            win_rate_change (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+                against.
             available_funnels (list[AnalyticsSalesConversionFunnelSummary] | Unset):
             stages (list[AnalyticsSalesConversionStage] | Unset):
             bottleneck_stage (None | str | Unset):
             fastest_stage (None | str | Unset):
     """
 
-    overall_conversion_rate: float | str
+    overall_conversion_rate: str
     total_deals_created: int
     total_deals_won: int
     total_deals_lost: int
     total_deals_open: int
     avg_sales_cycle_days: int
-    win_rate: float | str
+    win_rate: str
     funnel_id: str
     funnel_name: str
     period: str | Unset = "YTD"
@@ -94,10 +94,10 @@ class AnalyticsSalesConversion:
     filter_category_label: None | str | Unset = UNSET
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
-    prev_conversion_rate: float | None | str | Unset = UNSET
-    prev_win_rate: float | None | str | Unset = UNSET
-    conversion_rate_change: float | None | str | Unset = UNSET
-    win_rate_change: float | None | str | Unset = UNSET
+    prev_conversion_rate: None | str | Unset = UNSET
+    prev_win_rate: None | str | Unset = UNSET
+    conversion_rate_change: None | str | Unset = UNSET
+    win_rate_change: None | str | Unset = UNSET
     available_funnels: list[AnalyticsSalesConversionFunnelSummary] | Unset = UNSET
     stages: list[AnalyticsSalesConversionStage] | Unset = UNSET
     bottleneck_stage: None | str | Unset = UNSET
@@ -105,7 +105,6 @@ class AnalyticsSalesConversion:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        overall_conversion_rate: float | str
         overall_conversion_rate = self.overall_conversion_rate
 
         total_deals_created = self.total_deals_created
@@ -118,7 +117,6 @@ class AnalyticsSalesConversion:
 
         avg_sales_cycle_days = self.avg_sales_cycle_days
 
-        win_rate: float | str
         win_rate = self.win_rate
 
         funnel_id = self.funnel_id
@@ -227,25 +225,25 @@ class AnalyticsSalesConversion:
         else:
             filter_type_label = self.filter_type_label
 
-        prev_conversion_rate: float | None | str | Unset
+        prev_conversion_rate: None | str | Unset
         if isinstance(self.prev_conversion_rate, Unset):
             prev_conversion_rate = UNSET
         else:
             prev_conversion_rate = self.prev_conversion_rate
 
-        prev_win_rate: float | None | str | Unset
+        prev_win_rate: None | str | Unset
         if isinstance(self.prev_win_rate, Unset):
             prev_win_rate = UNSET
         else:
             prev_win_rate = self.prev_win_rate
 
-        conversion_rate_change: float | None | str | Unset
+        conversion_rate_change: None | str | Unset
         if isinstance(self.conversion_rate_change, Unset):
             conversion_rate_change = UNSET
         else:
             conversion_rate_change = self.conversion_rate_change
 
-        win_rate_change: float | None | str | Unset
+        win_rate_change: None | str | Unset
         if isinstance(self.win_rate_change, Unset):
             win_rate_change = UNSET
         else:
@@ -355,13 +353,7 @@ class AnalyticsSalesConversion:
         from ..models.horizon_option import HorizonOption
 
         d = dict(src_dict)
-
-        def _parse_overall_conversion_rate(data: object) -> float | str:
-            return cast(float | str, data)
-
-        overall_conversion_rate = _parse_overall_conversion_rate(
-            d.pop("overall_conversion_rate")
-        )
+        overall_conversion_rate = d.pop("overall_conversion_rate")
 
         total_deals_created = d.pop("total_deals_created")
 
@@ -373,10 +365,7 @@ class AnalyticsSalesConversion:
 
         avg_sales_cycle_days = d.pop("avg_sales_cycle_days")
 
-        def _parse_win_rate(data: object) -> float | str:
-            return cast(float | str, data)
-
-        win_rate = _parse_win_rate(d.pop("win_rate"))
+        win_rate = d.pop("win_rate")
 
         funnel_id = d.pop("funnel_id")
 
@@ -554,43 +543,43 @@ class AnalyticsSalesConversion:
 
         filter_type_label = _parse_filter_type_label(d.pop("filter_type_label", UNSET))
 
-        def _parse_prev_conversion_rate(data: object) -> float | None | str | Unset:
+        def _parse_prev_conversion_rate(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         prev_conversion_rate = _parse_prev_conversion_rate(
             d.pop("prev_conversion_rate", UNSET)
         )
 
-        def _parse_prev_win_rate(data: object) -> float | None | str | Unset:
+        def _parse_prev_win_rate(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         prev_win_rate = _parse_prev_win_rate(d.pop("prev_win_rate", UNSET))
 
-        def _parse_conversion_rate_change(data: object) -> float | None | str | Unset:
+        def _parse_conversion_rate_change(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         conversion_rate_change = _parse_conversion_rate_change(
             d.pop("conversion_rate_change", UNSET)
         )
 
-        def _parse_win_rate_change(data: object) -> float | None | str | Unset:
+        def _parse_win_rate_change(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         win_rate_change = _parse_win_rate_change(d.pop("win_rate_change", UNSET))
 

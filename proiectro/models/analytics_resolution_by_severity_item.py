@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,13 +17,13 @@ class AnalyticsResolutionBySeverityItem:
         severity (str):
         ticket_type (str):
         count (int):
-        avg_resolution_hours (float | str):
+        avg_resolution_hours (str):
     """
 
     severity: str
     ticket_type: str
     count: int
-    avg_resolution_hours: float | str
+    avg_resolution_hours: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,7 +33,6 @@ class AnalyticsResolutionBySeverityItem:
 
         count = self.count
 
-        avg_resolution_hours: float | str
         avg_resolution_hours = self.avg_resolution_hours
 
         field_dict: dict[str, Any] = {}
@@ -58,12 +57,7 @@ class AnalyticsResolutionBySeverityItem:
 
         count = d.pop("count")
 
-        def _parse_avg_resolution_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        avg_resolution_hours = _parse_avg_resolution_hours(
-            d.pop("avg_resolution_hours")
-        )
+        avg_resolution_hours = d.pop("avg_resolution_hours")
 
         analytics_resolution_by_severity_item = cls(
             severity=severity,

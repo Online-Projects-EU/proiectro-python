@@ -35,10 +35,10 @@ class TenantFunnelOverview:
         name (str):
         description (str):
         stages (list[FunnelStageSchema]):
-        total_pipeline_value (float | str):
+        total_pipeline_value (str):
         total_deals (int):
-        average_deal_size (float | str):
-        average_days_per_stage (float | str):
+        average_deal_size (str):
+        average_days_per_stage (str):
         currency_symbol (str):
         pipeline_by_currency (None | TenantFunnelOverviewPipelineByCurrencyType0 | Unset):
         avg_deal_size_by_currency (None | TenantFunnelOverviewAvgDealSizeByCurrencyType0 | Unset):
@@ -51,10 +51,10 @@ class TenantFunnelOverview:
     name: str
     description: str
     stages: list[FunnelStageSchema]
-    total_pipeline_value: float | str
+    total_pipeline_value: str
     total_deals: int
-    average_deal_size: float | str
-    average_days_per_stage: float | str
+    average_deal_size: str
+    average_days_per_stage: str
     currency_symbol: str
     pipeline_by_currency: None | TenantFunnelOverviewPipelineByCurrencyType0 | Unset = (
         UNSET
@@ -94,15 +94,12 @@ class TenantFunnelOverview:
             stages_item = stages_item_data.to_dict()
             stages.append(stages_item)
 
-        total_pipeline_value: float | str
         total_pipeline_value = self.total_pipeline_value
 
         total_deals = self.total_deals
 
-        average_deal_size: float | str
         average_deal_size = self.average_deal_size
 
-        average_days_per_stage: float | str
         average_days_per_stage = self.average_days_per_stage
 
         currency_symbol = self.currency_symbol
@@ -212,26 +209,13 @@ class TenantFunnelOverview:
 
             stages.append(stages_item)
 
-        def _parse_total_pipeline_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_pipeline_value = _parse_total_pipeline_value(
-            d.pop("total_pipeline_value")
-        )
+        total_pipeline_value = d.pop("total_pipeline_value")
 
         total_deals = d.pop("total_deals")
 
-        def _parse_average_deal_size(data: object) -> float | str:
-            return cast(float | str, data)
+        average_deal_size = d.pop("average_deal_size")
 
-        average_deal_size = _parse_average_deal_size(d.pop("average_deal_size"))
-
-        def _parse_average_days_per_stage(data: object) -> float | str:
-            return cast(float | str, data)
-
-        average_days_per_stage = _parse_average_days_per_stage(
-            d.pop("average_days_per_stage")
-        )
+        average_days_per_stage = d.pop("average_days_per_stage")
 
         currency_symbol = d.pop("currency_symbol")
 

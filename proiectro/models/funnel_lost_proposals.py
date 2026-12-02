@@ -29,7 +29,7 @@ class FunnelLostProposals:
         currency_symbol (str):
         has_mixed_currencies (bool):
         stage_type (str):
-        total_value (float | None | str | Unset):
+        total_value (None | str | Unset):
         currency_breakdown (FunnelLostProposalsCurrencyBreakdownType0 | None | Unset):
         node_type (None | str | Unset):
         node_id (None | str | Unset):
@@ -43,7 +43,7 @@ class FunnelLostProposals:
     currency_symbol: str
     has_mixed_currencies: bool
     stage_type: str
-    total_value: float | None | str | Unset = UNSET
+    total_value: None | str | Unset = UNSET
     currency_breakdown: FunnelLostProposalsCurrencyBreakdownType0 | None | Unset = UNSET
     node_type: None | str | Unset = UNSET
     node_id: None | str | Unset = UNSET
@@ -72,7 +72,7 @@ class FunnelLostProposals:
 
         stage_type = self.stage_type
 
-        total_value: float | None | str | Unset
+        total_value: None | str | Unset
         if isinstance(self.total_value, Unset):
             total_value = UNSET
         else:
@@ -159,12 +159,12 @@ class FunnelLostProposals:
 
         stage_type = d.pop("stage_type")
 
-        def _parse_total_value(data: object) -> float | None | str | Unset:
+        def _parse_total_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_value = _parse_total_value(d.pop("total_value", UNSET))
 

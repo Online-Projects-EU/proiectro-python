@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,13 +15,13 @@ class OutputTargetBand:
     Attributes:
         id (str):
         name (str):
-        threshold_percent (float | str):
+        threshold_percent (str):
         sequence_no (int):
     """
 
     id: str
     name: str
-    threshold_percent: float | str
+    threshold_percent: str
     sequence_no: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -30,7 +30,6 @@ class OutputTargetBand:
 
         name = self.name
 
-        threshold_percent: float | str
         threshold_percent = self.threshold_percent
 
         sequence_no = self.sequence_no
@@ -55,10 +54,7 @@ class OutputTargetBand:
 
         name = d.pop("name")
 
-        def _parse_threshold_percent(data: object) -> float | str:
-            return cast(float | str, data)
-
-        threshold_percent = _parse_threshold_percent(d.pop("threshold_percent"))
+        threshold_percent = d.pop("threshold_percent")
 
         sequence_no = d.pop("sequence_no")
 

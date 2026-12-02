@@ -19,14 +19,13 @@ class AnalyticsFormsCountItem:
         label (str):
         count (int):
         prev_count (int | None | Unset):
-        change_pct (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
-            against.
+        change_pct (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare against.
     """
 
     label: str
     count: int
     prev_count: int | None | Unset = UNSET
-    change_pct: float | None | str | Unset = UNSET
+    change_pct: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,7 +39,7 @@ class AnalyticsFormsCountItem:
         else:
             prev_count = self.prev_count
 
-        change_pct: float | None | str | Unset
+        change_pct: None | str | Unset
         if isinstance(self.change_pct, Unset):
             change_pct = UNSET
         else:
@@ -77,12 +76,12 @@ class AnalyticsFormsCountItem:
 
         prev_count = _parse_prev_count(d.pop("prev_count", UNSET))
 
-        def _parse_change_pct(data: object) -> float | None | str | Unset:
+        def _parse_change_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         change_pct = _parse_change_pct(d.pop("change_pct", UNSET))
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,19 +15,18 @@ class FunnelStageCurrency:
 
     Attributes:
         count (int):
-        value (float | str):
+        value (str):
         symbol (str):
     """
 
     count: int
-    value: float | str
+    value: str
     symbol: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         count = self.count
 
-        value: float | str
         value = self.value
 
         symbol = self.symbol
@@ -49,10 +48,7 @@ class FunnelStageCurrency:
         d = dict(src_dict)
         count = d.pop("count")
 
-        def _parse_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        value = _parse_value(d.pop("value"))
+        value = d.pop("value")
 
         symbol = d.pop("symbol")
 

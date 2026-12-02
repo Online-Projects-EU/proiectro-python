@@ -17,33 +17,33 @@ class AnalyticsRevenueMonthItem:
 
     Attributes:
         month (str):
-        recurring (float | None | str | Unset):
-        one_time (float | None | str | Unset):
-        total (float | None | str | Unset):
+        recurring (None | str | Unset):
+        one_time (None | str | Unset):
+        total (None | str | Unset):
     """
 
     month: str
-    recurring: float | None | str | Unset = UNSET
-    one_time: float | None | str | Unset = UNSET
-    total: float | None | str | Unset = UNSET
+    recurring: None | str | Unset = UNSET
+    one_time: None | str | Unset = UNSET
+    total: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         month = self.month
 
-        recurring: float | None | str | Unset
+        recurring: None | str | Unset
         if isinstance(self.recurring, Unset):
             recurring = UNSET
         else:
             recurring = self.recurring
 
-        one_time: float | None | str | Unset
+        one_time: None | str | Unset
         if isinstance(self.one_time, Unset):
             one_time = UNSET
         else:
             one_time = self.one_time
 
-        total: float | None | str | Unset
+        total: None | str | Unset
         if isinstance(self.total, Unset):
             total = UNSET
         else:
@@ -70,30 +70,30 @@ class AnalyticsRevenueMonthItem:
         d = dict(src_dict)
         month = d.pop("month")
 
-        def _parse_recurring(data: object) -> float | None | str | Unset:
+        def _parse_recurring(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         recurring = _parse_recurring(d.pop("recurring", UNSET))
 
-        def _parse_one_time(data: object) -> float | None | str | Unset:
+        def _parse_one_time(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         one_time = _parse_one_time(d.pop("one_time", UNSET))
 
-        def _parse_total(data: object) -> float | None | str | Unset:
+        def _parse_total(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total = _parse_total(d.pop("total", UNSET))
 

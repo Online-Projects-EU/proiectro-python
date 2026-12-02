@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,12 +16,12 @@ class PortalCurrencyTotal:
     Attributes:
         currency (str):
         symbol (str):
-        amount (float | str):
+        amount (str):
     """
 
     currency: str
     symbol: str
-    amount: float | str
+    amount: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -29,7 +29,6 @@ class PortalCurrencyTotal:
 
         symbol = self.symbol
 
-        amount: float | str
         amount = self.amount
 
         field_dict: dict[str, Any] = {}
@@ -51,10 +50,7 @@ class PortalCurrencyTotal:
 
         symbol = d.pop("symbol")
 
-        def _parse_amount(data: object) -> float | str:
-            return cast(float | str, data)
-
-        amount = _parse_amount(d.pop("amount"))
+        amount = d.pop("amount")
 
         portal_currency_total = cls(
             currency=currency,

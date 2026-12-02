@@ -21,6 +21,8 @@ class KPIExpiringProposalsSummary:
         description (str | Unset):  Default: ''.
         count (str | Unset):  Default: '0'.
         total_value_at_risk (str | Unset):  Default: '0'.
+        expiring_days (str | Unset):  Default: '0'.
+        status (str | Unset):  Default: 'clear'.
     """
 
     currency: str
@@ -29,6 +31,8 @@ class KPIExpiringProposalsSummary:
     description: str | Unset = ""
     count: str | Unset = "0"
     total_value_at_risk: str | Unset = "0"
+    expiring_days: str | Unset = "0"
+    status: str | Unset = "clear"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,6 +47,10 @@ class KPIExpiringProposalsSummary:
         count = self.count
 
         total_value_at_risk = self.total_value_at_risk
+
+        expiring_days = self.expiring_days
+
+        status = self.status
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -59,6 +67,10 @@ class KPIExpiringProposalsSummary:
             field_dict["count"] = count
         if total_value_at_risk is not UNSET:
             field_dict["totalValueAtRisk"] = total_value_at_risk
+        if expiring_days is not UNSET:
+            field_dict["expiringDays"] = expiring_days
+        if status is not UNSET:
+            field_dict["status"] = status
 
         return field_dict
 
@@ -77,6 +89,10 @@ class KPIExpiringProposalsSummary:
 
         total_value_at_risk = d.pop("totalValueAtRisk", UNSET)
 
+        expiring_days = d.pop("expiringDays", UNSET)
+
+        status = d.pop("status", UNSET)
+
         kpi_expiring_proposals_summary = cls(
             currency=currency,
             amounts_available=amounts_available,
@@ -84,6 +100,8 @@ class KPIExpiringProposalsSummary:
             description=description,
             count=count,
             total_value_at_risk=total_value_at_risk,
+            expiring_days=expiring_days,
+            status=status,
         )
 
         kpi_expiring_proposals_summary.additional_properties = d

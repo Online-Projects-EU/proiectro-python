@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -39,7 +39,7 @@ class TeamLoadSchema:
         team_total_booked (float):
         team_total_available (float):
         team_total_display (str):
-        team_load_percentage (float | str):
+        team_load_percentage (str):
     """
 
     prev_week_param: str
@@ -59,7 +59,7 @@ class TeamLoadSchema:
     team_total_booked: float
     team_total_available: float
     team_total_display: str
-    team_load_percentage: float | str
+    team_load_percentage: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -103,7 +103,6 @@ class TeamLoadSchema:
 
         team_total_display = self.team_total_display
 
-        team_load_percentage: float | str
         team_load_percentage = self.team_load_percentage
 
         field_dict: dict[str, Any] = {}
@@ -186,12 +185,7 @@ class TeamLoadSchema:
 
         team_total_display = d.pop("team_total_display")
 
-        def _parse_team_load_percentage(data: object) -> float | str:
-            return cast(float | str, data)
-
-        team_load_percentage = _parse_team_load_percentage(
-            d.pop("team_load_percentage")
-        )
+        team_load_percentage = d.pop("team_load_percentage")
 
         team_load_schema = cls(
             prev_week_param=prev_week_param,

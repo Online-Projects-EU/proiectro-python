@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,12 +16,12 @@ class AnalyticsIssueTypeItem:
     Attributes:
         issue_type (str):
         count (int):
-        percent_of_total (float | str):
+        percent_of_total (str):
     """
 
     issue_type: str
     count: int
-    percent_of_total: float | str
+    percent_of_total: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -29,7 +29,6 @@ class AnalyticsIssueTypeItem:
 
         count = self.count
 
-        percent_of_total: float | str
         percent_of_total = self.percent_of_total
 
         field_dict: dict[str, Any] = {}
@@ -51,10 +50,7 @@ class AnalyticsIssueTypeItem:
 
         count = d.pop("count")
 
-        def _parse_percent_of_total(data: object) -> float | str:
-            return cast(float | str, data)
-
-        percent_of_total = _parse_percent_of_total(d.pop("percent_of_total"))
+        percent_of_total = d.pop("percent_of_total")
 
         analytics_issue_type_item = cls(
             issue_type=issue_type,

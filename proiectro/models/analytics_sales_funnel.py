@@ -19,13 +19,13 @@ class AnalyticsSalesFunnel:
         funnel_id (str):
         funnel_name (str):
         deal_count (int):
-        total_value (float | None | str | Unset):
+        total_value (None | str | Unset):
     """
 
     funnel_id: str
     funnel_name: str
     deal_count: int
-    total_value: float | None | str | Unset = UNSET
+    total_value: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,7 +35,7 @@ class AnalyticsSalesFunnel:
 
         deal_count = self.deal_count
 
-        total_value: float | None | str | Unset
+        total_value: None | str | Unset
         if isinstance(self.total_value, Unset):
             total_value = UNSET
         else:
@@ -64,12 +64,12 @@ class AnalyticsSalesFunnel:
 
         deal_count = d.pop("deal_count")
 
-        def _parse_total_value(data: object) -> float | None | str | Unset:
+        def _parse_total_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_value = _parse_total_value(d.pop("total_value", UNSET))
 

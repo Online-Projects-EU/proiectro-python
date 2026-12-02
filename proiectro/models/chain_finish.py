@@ -21,17 +21,17 @@ class ChainFinish:
     Attributes:
         key (str):
         name (str):
-        rate (float | None | str | Unset):
-        low (float | None | str | Unset):
-        high (float | None | str | Unset):
+        rate (None | str | Unset):
+        low (None | str | Unset):
+        high (None | str | Unset):
         waiting_on (list[ChainWaitingOn] | Unset):
     """
 
     key: str
     name: str
-    rate: float | None | str | Unset = UNSET
-    low: float | None | str | Unset = UNSET
-    high: float | None | str | Unset = UNSET
+    rate: None | str | Unset = UNSET
+    low: None | str | Unset = UNSET
+    high: None | str | Unset = UNSET
     waiting_on: list[ChainWaitingOn] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -40,19 +40,19 @@ class ChainFinish:
 
         name = self.name
 
-        rate: float | None | str | Unset
+        rate: None | str | Unset
         if isinstance(self.rate, Unset):
             rate = UNSET
         else:
             rate = self.rate
 
-        low: float | None | str | Unset
+        low: None | str | Unset
         if isinstance(self.low, Unset):
             low = UNSET
         else:
             low = self.low
 
-        high: float | None | str | Unset
+        high: None | str | Unset
         if isinstance(self.high, Unset):
             high = UNSET
         else:
@@ -93,30 +93,30 @@ class ChainFinish:
 
         name = d.pop("name")
 
-        def _parse_rate(data: object) -> float | None | str | Unset:
+        def _parse_rate(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         rate = _parse_rate(d.pop("rate", UNSET))
 
-        def _parse_low(data: object) -> float | None | str | Unset:
+        def _parse_low(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         low = _parse_low(d.pop("low", UNSET))
 
-        def _parse_high(data: object) -> float | None | str | Unset:
+        def _parse_high(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         high = _parse_high(d.pop("high", UNSET))
 

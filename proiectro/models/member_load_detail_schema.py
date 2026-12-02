@@ -38,7 +38,7 @@ class MemberLoadDetailSchema:
         booking_indices (list[int]):
         total_hours (float):
         total_available (float):
-        utilization_percentage (float | str):
+        utilization_percentage (str):
     """
 
     member_id: str
@@ -58,7 +58,7 @@ class MemberLoadDetailSchema:
     booking_indices: list[int]
     total_hours: float
     total_available: float
-    utilization_percentage: float | str
+    utilization_percentage: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -99,7 +99,6 @@ class MemberLoadDetailSchema:
 
         total_available = self.total_available
 
-        utilization_percentage: float | str
         utilization_percentage = self.utilization_percentage
 
         field_dict: dict[str, Any] = {}
@@ -174,12 +173,7 @@ class MemberLoadDetailSchema:
 
         total_available = d.pop("total_available")
 
-        def _parse_utilization_percentage(data: object) -> float | str:
-            return cast(float | str, data)
-
-        utilization_percentage = _parse_utilization_percentage(
-            d.pop("utilization_percentage")
-        )
+        utilization_percentage = d.pop("utilization_percentage")
 
         member_load_detail_schema = cls(
             member_id=member_id,

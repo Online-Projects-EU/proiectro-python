@@ -27,7 +27,7 @@ class PortalOrder:
         state_label (str):
         created_at (datetime.datetime):
         currency (str):
-        total (float | str):
+        total (str):
         reference (None | str | Unset):
         submitted_at (datetime.datetime | None | Unset):
         wanted_by (datetime.date | None | Unset):
@@ -48,7 +48,7 @@ class PortalOrder:
     state_label: str
     created_at: datetime.datetime
     currency: str
-    total: float | str
+    total: str
     reference: None | str | Unset = UNSET
     submitted_at: datetime.datetime | None | Unset = UNSET
     wanted_by: datetime.date | None | Unset = UNSET
@@ -76,7 +76,6 @@ class PortalOrder:
 
         currency = self.currency
 
-        total: float | str
         total = self.total
 
         reference: None | str | Unset
@@ -201,10 +200,7 @@ class PortalOrder:
 
         currency = d.pop("currency")
 
-        def _parse_total(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total = _parse_total(d.pop("total"))
+        total = d.pop("total")
 
         def _parse_reference(data: object) -> None | str | Unset:
             if data is None:

@@ -209,6 +209,19 @@ from .analytics_forms_volume import AnalyticsFormsVolume
 from .analytics_forms_volume_compare import AnalyticsFormsVolumeCompare
 from .analytics_forms_volume_period import AnalyticsFormsVolumePeriod
 from .analytics_issue_type_item import AnalyticsIssueTypeItem
+from .analytics_lead_person import AnalyticsLeadPerson
+from .analytics_leads_discipline import AnalyticsLeadsDiscipline
+from .analytics_leads_discipline_period import AnalyticsLeadsDisciplinePeriod
+from .analytics_leads_effort import AnalyticsLeadsEffort
+from .analytics_leads_effort_period import AnalyticsLeadsEffortPeriod
+from .analytics_leads_kpis import AnalyticsLeadsKpis
+from .analytics_leads_kpis_period import AnalyticsLeadsKpisPeriod
+from .analytics_leads_speed import AnalyticsLeadsSpeed
+from .analytics_leads_speed_period import AnalyticsLeadsSpeedPeriod
+from .analytics_leads_yield import AnalyticsLeadsYield
+from .analytics_leads_yield_period import AnalyticsLeadsYieldPeriod
+from .analytics_leads_yield_row import AnalyticsLeadsYieldRow
+from .analytics_leads_yield_split_by import AnalyticsLeadsYieldSplitBy
 from .analytics_margin_item import AnalyticsMarginItem
 from .analytics_overview_alerts_period import AnalyticsOverviewAlertsPeriod
 from .analytics_overview_kpis_period import AnalyticsOverviewKpisPeriod
@@ -245,10 +258,6 @@ from .analytics_sales_forecast_horizon import AnalyticsSalesForecastHorizon
 from .analytics_sales_forecast_period import AnalyticsSalesForecastPeriod
 from .analytics_sales_funnel import AnalyticsSalesFunnel
 from .analytics_sales_kpis_period import AnalyticsSalesKpisPeriod
-from .analytics_sales_leads import AnalyticsSalesLeads
-from .analytics_sales_leads_period import AnalyticsSalesLeadsPeriod
-from .analytics_sales_leads_row import AnalyticsSalesLeadsRow
-from .analytics_sales_leads_split_by import AnalyticsSalesLeadsSplitBy
 from .analytics_sales_performance import AnalyticsSalesPerformance
 from .analytics_sales_performance_compare import AnalyticsSalesPerformanceCompare
 from .analytics_sales_performance_period import AnalyticsSalesPerformancePeriod
@@ -595,12 +604,12 @@ from .kpi_overdue_operational_items_summary import KPIOverdueOperationalItemsSum
 from .kpi_overdue_payments_summary import KPIOverduePaymentsSummary
 from .kpi_process_bottlenecks_summary import KPIProcessBottlenecksSummary
 from .kpi_projects_at_risk_summary import KPIProjectsAtRiskSummary
-from .kpi_proposals_without_activity_summary import KPIProposalsWithoutActivitySummary
 from .kpi_queue_health_summary import KPIQueueHealthSummary
 from .kpi_revenue_at_risk_summary import KPIRevenueAtRiskSummary
 from .kpi_stale_operational_items_summary import KPIStaleOperationalItemsSummary
 from .kpi_stale_proposals_summary import KPIStaleProposalsSummary
 from .kpi_team_workload_summary import KPITeamWorkloadSummary
+from .kpi_term_used import KPITermUsed
 from .kpi_unassigned_items_summary import KPIUnassignedItemsSummary
 from .kpi_upcoming_payments_summary import KPIUpcomingPaymentsSummary
 from .kpi_won_without_project_start_summary import KPIWonWithoutProjectStartSummary
@@ -609,7 +618,23 @@ from .label_lead_input import LabelLeadInput
 from .label_value_stats import LabelValueStats
 from .labeled_entity_stats import LabeledEntityStats
 from .lead_created import LeadCreated
+from .lead_discipline_row import LeadDisciplineRow
+from .lead_effort_row import LeadEffortRow
+from .lead_effort_series import LeadEffortSeries
+from .lead_effort_week import LeadEffortWeek
 from .lead_milestone_rate import LeadMilestoneRate
+from .lead_person_effort import LeadPersonEffort
+from .lead_person_now import LeadPersonNow
+from .lead_person_period import LeadPersonPeriod
+from .lead_person_speed import LeadPersonSpeed
+from .lead_person_time import LeadPersonTime
+from .lead_person_yield import LeadPersonYield
+from .lead_share import LeadShare
+from .lead_status_count import LeadStatusCount
+from .lead_time_row import LeadTimeRow
+from .lead_touch_kind import LeadTouchKind
+from .lead_touch_kind_count import LeadTouchKindCount
+from .lead_touches_before_reply import LeadTouchesBeforeReply
 from .link_work_item_template_to_product import LinkWorkItemTemplateToProduct
 from .linked_product import LinkedProduct
 from .log_lead_activity import LogLeadActivity
@@ -625,6 +650,7 @@ from .member_load_detail_schema import MemberLoadDetailSchema
 from .monthly_projection import MonthlyProjection
 from .move_operational_item import MoveOperationalItem
 from .my_booking_item import MyBookingItem
+from .my_leads_period import MyLeadsPeriod
 from .my_operational_item import MyOperationalItem
 from .my_pending_invitation import MyPendingInvitation
 from .my_permissions_explain import MyPermissionsExplain
@@ -828,10 +854,6 @@ from .output_kpi_process_bottlenecks_items_item import (
 )
 from .output_kpi_projects_at_risk import OutputKPIProjectsAtRisk
 from .output_kpi_projects_at_risk_items_item import OutputKPIProjectsAtRiskItemsItem
-from .output_kpi_proposals_without_activity import OutputKPIProposalsWithoutActivity
-from .output_kpi_proposals_without_activity_items_item import (
-    OutputKPIProposalsWithoutActivityItemsItem,
-)
 from .output_kpi_queue_health import OutputKPIQueueHealth
 from .output_kpi_queue_health_items_item import OutputKPIQueueHealthItemsItem
 from .output_kpi_revenue_at_risk import OutputKPIRevenueAtRisk
@@ -1314,6 +1336,7 @@ from .received_partnership_item import ReceivedPartnershipItem
 from .reject_operational_item import RejectOperationalItem
 from .reject_portal_order import RejectPortalOrder
 from .reject_time_off import RejectTimeOff
+from .release_lead import ReleaseLead
 from .reopen_lead import ReopenLead
 from .reorder_actions import ReorderActions
 from .reorder_actions_item import ReorderActionsItem
@@ -1677,6 +1700,19 @@ __all__ = (
     "AnalyticsFormsVolumeCompare",
     "AnalyticsFormsVolumePeriod",
     "AnalyticsIssueTypeItem",
+    "AnalyticsLeadPerson",
+    "AnalyticsLeadsDiscipline",
+    "AnalyticsLeadsDisciplinePeriod",
+    "AnalyticsLeadsEffort",
+    "AnalyticsLeadsEffortPeriod",
+    "AnalyticsLeadsKpis",
+    "AnalyticsLeadsKpisPeriod",
+    "AnalyticsLeadsSpeed",
+    "AnalyticsLeadsSpeedPeriod",
+    "AnalyticsLeadsYield",
+    "AnalyticsLeadsYieldPeriod",
+    "AnalyticsLeadsYieldRow",
+    "AnalyticsLeadsYieldSplitBy",
     "AnalyticsMarginItem",
     "AnalyticsOverviewAlertsPeriod",
     "AnalyticsOverviewKpisPeriod",
@@ -1709,10 +1745,6 @@ __all__ = (
     "AnalyticsSalesForecastPeriod",
     "AnalyticsSalesFunnel",
     "AnalyticsSalesKpisPeriod",
-    "AnalyticsSalesLeads",
-    "AnalyticsSalesLeadsPeriod",
-    "AnalyticsSalesLeadsRow",
-    "AnalyticsSalesLeadsSplitBy",
     "AnalyticsSalesPerformance",
     "AnalyticsSalesPerformanceCompare",
     "AnalyticsSalesPerformancePeriod",
@@ -2009,12 +2041,12 @@ __all__ = (
     "KPIOverduePaymentsSummary",
     "KPIProcessBottlenecksSummary",
     "KPIProjectsAtRiskSummary",
-    "KPIProposalsWithoutActivitySummary",
     "KPIQueueHealthSummary",
     "KPIRevenueAtRiskSummary",
     "KPIStaleOperationalItemsSummary",
     "KPIStaleProposalsSummary",
     "KPITeamWorkloadSummary",
+    "KPITermUsed",
     "KPIUnassignedItemsSummary",
     "KPIUpcomingPaymentsSummary",
     "KPIWonWithoutProjectStartSummary",
@@ -2023,7 +2055,23 @@ __all__ = (
     "LabelLeadInput",
     "LabelValueStats",
     "LeadCreated",
+    "LeadDisciplineRow",
+    "LeadEffortRow",
+    "LeadEffortSeries",
+    "LeadEffortWeek",
     "LeadMilestoneRate",
+    "LeadPersonEffort",
+    "LeadPersonNow",
+    "LeadPersonPeriod",
+    "LeadPersonSpeed",
+    "LeadPersonTime",
+    "LeadPersonYield",
+    "LeadShare",
+    "LeadStatusCount",
+    "LeadTimeRow",
+    "LeadTouchesBeforeReply",
+    "LeadTouchKind",
+    "LeadTouchKindCount",
     "LinkedProduct",
     "LinkWorkItemTemplateToProduct",
     "LogLeadActivity",
@@ -2039,6 +2087,7 @@ __all__ = (
     "MonthlyProjection",
     "MoveOperationalItem",
     "MyBookingItem",
+    "MyLeadsPeriod",
     "MyOperationalItem",
     "MyPendingInvitation",
     "MyPermissionsExplain",
@@ -2188,8 +2237,6 @@ __all__ = (
     "OutputKPIProcessBottlenecksItemsItem",
     "OutputKPIProjectsAtRisk",
     "OutputKPIProjectsAtRiskItemsItem",
-    "OutputKPIProposalsWithoutActivity",
-    "OutputKPIProposalsWithoutActivityItemsItem",
     "OutputKPIQueueHealth",
     "OutputKPIQueueHealthItemsItem",
     "OutputKPIRevenueAtRisk",
@@ -2574,6 +2621,7 @@ __all__ = (
     "RejectOperationalItem",
     "RejectPortalOrder",
     "RejectTimeOff",
+    "ReleaseLead",
     "ReopenLead",
     "ReorderActions",
     "ReorderActionsItem",

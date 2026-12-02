@@ -13,13 +13,18 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     tenant_path: str,
     *,
-    min_ticket_count: int | Unset = 1,
+    min_ticket_count: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    params["min_ticket_count"] = min_ticket_count
+    json_min_ticket_count: int | None | Unset
+    if isinstance(min_ticket_count, Unset):
+        json_min_ticket_count = UNSET
+    else:
+        json_min_ticket_count = min_ticket_count
+    params["min_ticket_count"] = json_min_ticket_count
 
     params["include_items"] = include_items
 
@@ -65,14 +70,14 @@ def sync_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    min_ticket_count: int | Unset = 1,
+    min_ticket_count: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIQueueHealth]:
     """Kpi Queue Health
 
     Args:
         tenant_path (str):
-        min_ticket_count (int | Unset):  Default: 1.
+        min_ticket_count (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -100,14 +105,14 @@ def sync(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    min_ticket_count: int | Unset = 1,
+    min_ticket_count: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIQueueHealth | None:
     """Kpi Queue Health
 
     Args:
         tenant_path (str):
-        min_ticket_count (int | Unset):  Default: 1.
+        min_ticket_count (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -130,14 +135,14 @@ async def asyncio_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    min_ticket_count: int | Unset = 1,
+    min_ticket_count: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIQueueHealth]:
     """Kpi Queue Health
 
     Args:
         tenant_path (str):
-        min_ticket_count (int | Unset):  Default: 1.
+        min_ticket_count (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -163,14 +168,14 @@ async def asyncio(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    min_ticket_count: int | Unset = 1,
+    min_ticket_count: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIQueueHealth | None:
     """Kpi Queue Health
 
     Args:
         tenant_path (str):
-        min_ticket_count (int | Unset):  Default: 1.
+        min_ticket_count (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:

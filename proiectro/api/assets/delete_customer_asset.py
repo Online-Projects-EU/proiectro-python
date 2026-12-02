@@ -15,14 +15,19 @@ def _get_kwargs(
     asset_id: str,
     *,
     delete_descendants: bool | Unset = False,
-    reparent_id: str | Unset = UNSET,
+    reparent_id: None | str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["delete_descendants"] = delete_descendants
 
-    params["reparent_id"] = reparent_id
+    json_reparent_id: None | str | Unset
+    if isinstance(reparent_id, Unset):
+        json_reparent_id = UNSET
+    else:
+        json_reparent_id = reparent_id
+    params["reparent_id"] = json_reparent_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -89,7 +94,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     delete_descendants: bool | Unset = False,
-    reparent_id: str | Unset = UNSET,
+    reparent_id: None | str | Unset = UNSET,
 ) -> Response[APIResponse]:
     """Delete Customer Asset
 
@@ -101,7 +106,7 @@ def sync_detailed(
         tenant_path (str):
         asset_id (str):
         delete_descendants (bool | Unset):  Default: False.
-        reparent_id (str | Unset):
+        reparent_id (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -131,7 +136,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     delete_descendants: bool | Unset = False,
-    reparent_id: str | Unset = UNSET,
+    reparent_id: None | str | Unset = UNSET,
 ) -> APIResponse | None:
     """Delete Customer Asset
 
@@ -143,7 +148,7 @@ def sync(
         tenant_path (str):
         asset_id (str):
         delete_descendants (bool | Unset):  Default: False.
-        reparent_id (str | Unset):
+        reparent_id (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -168,7 +173,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     delete_descendants: bool | Unset = False,
-    reparent_id: str | Unset = UNSET,
+    reparent_id: None | str | Unset = UNSET,
 ) -> Response[APIResponse]:
     """Delete Customer Asset
 
@@ -180,7 +185,7 @@ async def asyncio_detailed(
         tenant_path (str):
         asset_id (str):
         delete_descendants (bool | Unset):  Default: False.
-        reparent_id (str | Unset):
+        reparent_id (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -208,7 +213,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     delete_descendants: bool | Unset = False,
-    reparent_id: str | Unset = UNSET,
+    reparent_id: None | str | Unset = UNSET,
 ) -> APIResponse | None:
     """Delete Customer Asset
 
@@ -220,7 +225,7 @@ async def asyncio(
         tenant_path (str):
         asset_id (str):
         delete_descendants (bool | Unset):  Default: False.
-        reparent_id (str | Unset):
+        reparent_id (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

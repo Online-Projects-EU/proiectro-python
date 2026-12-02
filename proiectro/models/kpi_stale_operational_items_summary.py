@@ -19,12 +19,14 @@ class KPIStaleOperationalItemsSummary:
         count (str | Unset):  Default: '0'.
         critical_count (str | Unset):  Default: '0'.
         oldest_days (str | Unset):  Default: '0'.
+        stale_days (str | Unset):  Default: '0'.
     """
 
     description: str | Unset = ""
     count: str | Unset = "0"
     critical_count: str | Unset = "0"
     oldest_days: str | Unset = "0"
+    stale_days: str | Unset = "0"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,6 +37,8 @@ class KPIStaleOperationalItemsSummary:
         critical_count = self.critical_count
 
         oldest_days = self.oldest_days
+
+        stale_days = self.stale_days
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,6 +51,8 @@ class KPIStaleOperationalItemsSummary:
             field_dict["criticalCount"] = critical_count
         if oldest_days is not UNSET:
             field_dict["oldestDays"] = oldest_days
+        if stale_days is not UNSET:
+            field_dict["staleDays"] = stale_days
 
         return field_dict
 
@@ -61,11 +67,14 @@ class KPIStaleOperationalItemsSummary:
 
         oldest_days = d.pop("oldestDays", UNSET)
 
+        stale_days = d.pop("staleDays", UNSET)
+
         kpi_stale_operational_items_summary = cls(
             description=description,
             count=count,
             critical_count=critical_count,
             oldest_days=oldest_days,
+            stale_days=stale_days,
         )
 
         kpi_stale_operational_items_summary.additional_properties = d

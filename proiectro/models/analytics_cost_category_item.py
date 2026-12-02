@@ -17,25 +17,25 @@ class AnalyticsCostCategoryItem:
 
     Attributes:
         category (str):
-        amount (float | None | str | Unset):
-        percent_of_total (float | None | str | Unset):
+        amount (None | str | Unset):
+        percent_of_total (None | str | Unset):
     """
 
     category: str
-    amount: float | None | str | Unset = UNSET
-    percent_of_total: float | None | str | Unset = UNSET
+    amount: None | str | Unset = UNSET
+    percent_of_total: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         category = self.category
 
-        amount: float | None | str | Unset
+        amount: None | str | Unset
         if isinstance(self.amount, Unset):
             amount = UNSET
         else:
             amount = self.amount
 
-        percent_of_total: float | None | str | Unset
+        percent_of_total: None | str | Unset
         if isinstance(self.percent_of_total, Unset):
             percent_of_total = UNSET
         else:
@@ -60,21 +60,21 @@ class AnalyticsCostCategoryItem:
         d = dict(src_dict)
         category = d.pop("category")
 
-        def _parse_amount(data: object) -> float | None | str | Unset:
+        def _parse_amount(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         amount = _parse_amount(d.pop("amount", UNSET))
 
-        def _parse_percent_of_total(data: object) -> float | None | str | Unset:
+        def _parse_percent_of_total(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         percent_of_total = _parse_percent_of_total(d.pop("percent_of_total", UNSET))
 

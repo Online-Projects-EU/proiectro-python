@@ -17,57 +17,57 @@ class AnalyticsARCustomerItem:
 
     Attributes:
         name (str):
-        current (float | None | str | Unset):
-        days_30 (float | None | str | Unset):
-        days_60 (float | None | str | Unset):
-        days_61_90 (float | None | str | Unset):
-        days_90_plus (float | None | str | Unset):
-        total (float | None | str | Unset):
+        current (None | str | Unset):
+        days_30 (None | str | Unset):
+        days_60 (None | str | Unset):
+        days_61_90 (None | str | Unset):
+        days_90_plus (None | str | Unset):
+        total (None | str | Unset):
     """
 
     name: str
-    current: float | None | str | Unset = UNSET
-    days_30: float | None | str | Unset = UNSET
-    days_60: float | None | str | Unset = UNSET
-    days_61_90: float | None | str | Unset = UNSET
-    days_90_plus: float | None | str | Unset = UNSET
-    total: float | None | str | Unset = UNSET
+    current: None | str | Unset = UNSET
+    days_30: None | str | Unset = UNSET
+    days_60: None | str | Unset = UNSET
+    days_61_90: None | str | Unset = UNSET
+    days_90_plus: None | str | Unset = UNSET
+    total: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        current: float | None | str | Unset
+        current: None | str | Unset
         if isinstance(self.current, Unset):
             current = UNSET
         else:
             current = self.current
 
-        days_30: float | None | str | Unset
+        days_30: None | str | Unset
         if isinstance(self.days_30, Unset):
             days_30 = UNSET
         else:
             days_30 = self.days_30
 
-        days_60: float | None | str | Unset
+        days_60: None | str | Unset
         if isinstance(self.days_60, Unset):
             days_60 = UNSET
         else:
             days_60 = self.days_60
 
-        days_61_90: float | None | str | Unset
+        days_61_90: None | str | Unset
         if isinstance(self.days_61_90, Unset):
             days_61_90 = UNSET
         else:
             days_61_90 = self.days_61_90
 
-        days_90_plus: float | None | str | Unset
+        days_90_plus: None | str | Unset
         if isinstance(self.days_90_plus, Unset):
             days_90_plus = UNSET
         else:
             days_90_plus = self.days_90_plus
 
-        total: float | None | str | Unset
+        total: None | str | Unset
         if isinstance(self.total, Unset):
             total = UNSET
         else:
@@ -100,57 +100,57 @@ class AnalyticsARCustomerItem:
         d = dict(src_dict)
         name = d.pop("name")
 
-        def _parse_current(data: object) -> float | None | str | Unset:
+        def _parse_current(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         current = _parse_current(d.pop("current", UNSET))
 
-        def _parse_days_30(data: object) -> float | None | str | Unset:
+        def _parse_days_30(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         days_30 = _parse_days_30(d.pop("days_30", UNSET))
 
-        def _parse_days_60(data: object) -> float | None | str | Unset:
+        def _parse_days_60(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         days_60 = _parse_days_60(d.pop("days_60", UNSET))
 
-        def _parse_days_61_90(data: object) -> float | None | str | Unset:
+        def _parse_days_61_90(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         days_61_90 = _parse_days_61_90(d.pop("days_61_90", UNSET))
 
-        def _parse_days_90_plus(data: object) -> float | None | str | Unset:
+        def _parse_days_90_plus(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         days_90_plus = _parse_days_90_plus(d.pop("days_90_plus", UNSET))
 
-        def _parse_total(data: object) -> float | None | str | Unset:
+        def _parse_total(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total = _parse_total(d.pop("total", UNSET))
 

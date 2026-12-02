@@ -13,13 +13,18 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     tenant_path: str,
     *,
-    overloaded_threshold: int | Unset = 10,
+    overloaded_threshold: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    params["overloaded_threshold"] = overloaded_threshold
+    json_overloaded_threshold: int | None | Unset
+    if isinstance(overloaded_threshold, Unset):
+        json_overloaded_threshold = UNSET
+    else:
+        json_overloaded_threshold = overloaded_threshold
+    params["overloaded_threshold"] = json_overloaded_threshold
 
     params["include_items"] = include_items
 
@@ -65,14 +70,14 @@ def sync_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    overloaded_threshold: int | Unset = 10,
+    overloaded_threshold: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPITeamWorkload]:
     """Kpi Team Workload
 
     Args:
         tenant_path (str):
-        overloaded_threshold (int | Unset):  Default: 10.
+        overloaded_threshold (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -100,14 +105,14 @@ def sync(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    overloaded_threshold: int | Unset = 10,
+    overloaded_threshold: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPITeamWorkload | None:
     """Kpi Team Workload
 
     Args:
         tenant_path (str):
-        overloaded_threshold (int | Unset):  Default: 10.
+        overloaded_threshold (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -130,14 +135,14 @@ async def asyncio_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    overloaded_threshold: int | Unset = 10,
+    overloaded_threshold: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPITeamWorkload]:
     """Kpi Team Workload
 
     Args:
         tenant_path (str):
-        overloaded_threshold (int | Unset):  Default: 10.
+        overloaded_threshold (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -163,14 +168,14 @@ async def asyncio(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    overloaded_threshold: int | Unset = 10,
+    overloaded_threshold: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPITeamWorkload | None:
     """Kpi Team Workload
 
     Args:
         tenant_path (str):
-        overloaded_threshold (int | Unset):  Default: 10.
+        overloaded_threshold (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:

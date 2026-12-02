@@ -13,18 +13,18 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     tenant_path: str,
     *,
-    days_until_expiry_lte: int | None | Unset = UNSET,
+    expiring_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    json_days_until_expiry_lte: int | None | Unset
-    if isinstance(days_until_expiry_lte, Unset):
-        json_days_until_expiry_lte = UNSET
+    json_expiring_days: int | None | Unset
+    if isinstance(expiring_days, Unset):
+        json_expiring_days = UNSET
     else:
-        json_days_until_expiry_lte = days_until_expiry_lte
-    params["days_until_expiry_lte"] = json_days_until_expiry_lte
+        json_expiring_days = expiring_days
+    params["expiring_days"] = json_expiring_days
 
     params["include_items"] = include_items
 
@@ -70,14 +70,14 @@ def sync_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_until_expiry_lte: int | None | Unset = UNSET,
+    expiring_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIExpiringProposals]:
     """Kpi Expiring Proposals
 
     Args:
         tenant_path (str):
-        days_until_expiry_lte (int | None | Unset):
+        expiring_days (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -90,7 +90,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        days_until_expiry_lte=days_until_expiry_lte,
+        expiring_days=expiring_days,
         include_items=include_items,
     )
 
@@ -105,14 +105,14 @@ def sync(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_until_expiry_lte: int | None | Unset = UNSET,
+    expiring_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIExpiringProposals | None:
     """Kpi Expiring Proposals
 
     Args:
         tenant_path (str):
-        days_until_expiry_lte (int | None | Unset):
+        expiring_days (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -126,7 +126,7 @@ def sync(
     return sync_detailed(
         tenant_path=tenant_path,
         client=client,
-        days_until_expiry_lte=days_until_expiry_lte,
+        expiring_days=expiring_days,
         include_items=include_items,
     ).parsed
 
@@ -135,14 +135,14 @@ async def asyncio_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_until_expiry_lte: int | None | Unset = UNSET,
+    expiring_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIExpiringProposals]:
     """Kpi Expiring Proposals
 
     Args:
         tenant_path (str):
-        days_until_expiry_lte (int | None | Unset):
+        expiring_days (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -155,7 +155,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        days_until_expiry_lte=days_until_expiry_lte,
+        expiring_days=expiring_days,
         include_items=include_items,
     )
 
@@ -168,14 +168,14 @@ async def asyncio(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_until_expiry_lte: int | None | Unset = UNSET,
+    expiring_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIExpiringProposals | None:
     """Kpi Expiring Proposals
 
     Args:
         tenant_path (str):
-        days_until_expiry_lte (int | None | Unset):
+        expiring_days (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -190,7 +190,7 @@ async def asyncio(
         await asyncio_detailed(
             tenant_path=tenant_path,
             client=client,
-            days_until_expiry_lte=days_until_expiry_lte,
+            expiring_days=expiring_days,
             include_items=include_items,
         )
     ).parsed

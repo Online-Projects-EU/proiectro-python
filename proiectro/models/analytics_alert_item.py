@@ -25,7 +25,7 @@ class AnalyticsAlertItem:
         description (str):
         created_at (datetime.datetime):
         action_url (None | str | Unset):
-        amount (float | None | str | Unset):
+        amount (None | str | Unset):
         currency (None | str | Unset):
         days_info (None | str | Unset):
     """
@@ -37,7 +37,7 @@ class AnalyticsAlertItem:
     description: str
     created_at: datetime.datetime
     action_url: None | str | Unset = UNSET
-    amount: float | None | str | Unset = UNSET
+    amount: None | str | Unset = UNSET
     currency: None | str | Unset = UNSET
     days_info: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -61,7 +61,7 @@ class AnalyticsAlertItem:
         else:
             action_url = self.action_url
 
-        amount: float | None | str | Unset
+        amount: None | str | Unset
         if isinstance(self.amount, Unset):
             amount = UNSET
         else:
@@ -126,12 +126,12 @@ class AnalyticsAlertItem:
 
         action_url = _parse_action_url(d.pop("action_url", UNSET))
 
-        def _parse_amount(data: object) -> float | None | str | Unset:
+        def _parse_amount(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         amount = _parse_amount(d.pop("amount", UNSET))
 

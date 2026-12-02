@@ -24,7 +24,7 @@ class OutputExchangeRate:
         target_currency_code (str):
         target_currency_name (str):
         target_currency_symbol (str):
-        rate (float | str):
+        rate (str):
         valid_from (datetime.datetime):
         source (str):
         created_at (datetime.datetime):
@@ -40,7 +40,7 @@ class OutputExchangeRate:
     target_currency_code: str
     target_currency_name: str
     target_currency_symbol: str
-    rate: float | str
+    rate: str
     valid_from: datetime.datetime
     source: str
     created_at: datetime.datetime
@@ -64,7 +64,6 @@ class OutputExchangeRate:
 
         target_currency_symbol = self.target_currency_symbol
 
-        rate: float | str
         rate = self.rate
 
         valid_from = self.valid_from.isoformat()
@@ -126,10 +125,7 @@ class OutputExchangeRate:
 
         target_currency_symbol = d.pop("target_currency_symbol")
 
-        def _parse_rate(data: object) -> float | str:
-            return cast(float | str, data)
-
-        rate = _parse_rate(d.pop("rate"))
+        rate = d.pop("rate")
 
         valid_from = isoparse(d.pop("valid_from"))
 

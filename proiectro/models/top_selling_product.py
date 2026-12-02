@@ -23,7 +23,7 @@ class TopSellingProduct:
         product_type_display (str):
         units_sold (int):
         currency_symbol (str):
-        total_revenue (float | None | str | Unset):
+        total_revenue (None | str | Unset):
         currency_code (str | Unset):  Default: ''.
     """
 
@@ -34,7 +34,7 @@ class TopSellingProduct:
     product_type_display: str
     units_sold: int
     currency_symbol: str
-    total_revenue: float | None | str | Unset = UNSET
+    total_revenue: None | str | Unset = UNSET
     currency_code: str | Unset = ""
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -53,7 +53,7 @@ class TopSellingProduct:
 
         currency_symbol = self.currency_symbol
 
-        total_revenue: float | None | str | Unset
+        total_revenue: None | str | Unset
         if isinstance(self.total_revenue, Unset):
             total_revenue = UNSET
         else:
@@ -98,12 +98,12 @@ class TopSellingProduct:
 
         currency_symbol = d.pop("currency_symbol")
 
-        def _parse_total_revenue(data: object) -> float | None | str | Unset:
+        def _parse_total_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_revenue = _parse_total_revenue(d.pop("total_revenue", UNSET))
 

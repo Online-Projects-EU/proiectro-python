@@ -14,7 +14,7 @@ def _get_kwargs(
     tenant_path: str,
     *,
     process_id: None | str | Unset = UNSET,
-    threshold_count: int | Unset = 5,
+    threshold_count: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> dict[str, Any]:
 
@@ -27,7 +27,12 @@ def _get_kwargs(
         json_process_id = process_id
     params["process_id"] = json_process_id
 
-    params["threshold_count"] = threshold_count
+    json_threshold_count: int | None | Unset
+    if isinstance(threshold_count, Unset):
+        json_threshold_count = UNSET
+    else:
+        json_threshold_count = threshold_count
+    params["threshold_count"] = json_threshold_count
 
     params["include_items"] = include_items
 
@@ -74,7 +79,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     process_id: None | str | Unset = UNSET,
-    threshold_count: int | Unset = 5,
+    threshold_count: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIProcessBottlenecks]:
     """Kpi Process Bottlenecks
@@ -82,7 +87,7 @@ def sync_detailed(
     Args:
         tenant_path (str):
         process_id (None | str | Unset):
-        threshold_count (int | Unset):  Default: 5.
+        threshold_count (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -112,7 +117,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     process_id: None | str | Unset = UNSET,
-    threshold_count: int | Unset = 5,
+    threshold_count: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIProcessBottlenecks | None:
     """Kpi Process Bottlenecks
@@ -120,7 +125,7 @@ def sync(
     Args:
         tenant_path (str):
         process_id (None | str | Unset):
-        threshold_count (int | Unset):  Default: 5.
+        threshold_count (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -145,7 +150,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     process_id: None | str | Unset = UNSET,
-    threshold_count: int | Unset = 5,
+    threshold_count: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIProcessBottlenecks]:
     """Kpi Process Bottlenecks
@@ -153,7 +158,7 @@ async def asyncio_detailed(
     Args:
         tenant_path (str):
         process_id (None | str | Unset):
-        threshold_count (int | Unset):  Default: 5.
+        threshold_count (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -181,7 +186,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     process_id: None | str | Unset = UNSET,
-    threshold_count: int | Unset = 5,
+    threshold_count: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIProcessBottlenecks | None:
     """Kpi Process Bottlenecks
@@ -189,7 +194,7 @@ async def asyncio(
     Args:
         tenant_path (str):
         process_id (None | str | Unset):
-        threshold_count (int | Unset):  Default: 5.
+        threshold_count (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:

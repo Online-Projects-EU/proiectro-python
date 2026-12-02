@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class AnalyticsSalesLeadsPeriod(str, Enum):
+class AnalyticsLeadsEffortPeriod(str, Enum):
     MTD = "MTD"
     Q1 = "Q1"
     Q2 = "Q2"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,12 +16,12 @@ class MyPipelineMoney:
     Attributes:
         currency (str):
         symbol (str):
-        value (float | str):
+        value (str):
     """
 
     currency: str
     symbol: str
-    value: float | str
+    value: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -29,7 +29,6 @@ class MyPipelineMoney:
 
         symbol = self.symbol
 
-        value: float | str
         value = self.value
 
         field_dict: dict[str, Any] = {}
@@ -51,10 +50,7 @@ class MyPipelineMoney:
 
         symbol = d.pop("symbol")
 
-        def _parse_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        value = _parse_value(d.pop("value"))
+        value = d.pop("value")
 
         my_pipeline_money = cls(
             currency=currency,

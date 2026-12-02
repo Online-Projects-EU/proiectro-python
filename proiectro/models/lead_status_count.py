@@ -6,29 +6,63 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-T = TypeVar("T", bound="OutputKPIProposalsWithoutActivityItemsItem")
+from ..types import UNSET, Unset
+
+T = TypeVar("T", bound="LeadStatusCount")
 
 
 @_attrs_define
-class OutputKPIProposalsWithoutActivityItemsItem:
-    """ """
+class LeadStatusCount:
+    """How many open leads are in one status.
 
+    Attributes:
+        status (str):
+        label (str):
+        count (int | Unset):  Default: 0.
+    """
+
+    status: str
+    label: str
+    count: int | Unset = 0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        status = self.status
+
+        label = self.label
+
+        count = self.count
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
+        field_dict.update(
+            {
+                "status": status,
+                "label": label,
+            }
+        )
+        if count is not UNSET:
+            field_dict["count"] = count
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        output_kpi_proposals_without_activity_items_item = cls()
+        status = d.pop("status")
 
-        output_kpi_proposals_without_activity_items_item.additional_properties = d
-        return output_kpi_proposals_without_activity_items_item
+        label = d.pop("label")
+
+        count = d.pop("count", UNSET)
+
+        lead_status_count = cls(
+            status=status,
+            label=label,
+            count=count,
+        )
+
+        lead_status_count.additional_properties = d
+        return lead_status_count
 
     @property
     def additional_keys(self) -> list[str]:

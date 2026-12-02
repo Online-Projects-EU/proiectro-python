@@ -21,7 +21,7 @@ class AnalyticsProjectRemainingItem:
         remaining_hours (float):
         pending_items (int):
         overdue_items (int):
-        progress_pct (float | str):
+        progress_pct (str):
         customer_name (None | str | Unset):
     """
 
@@ -30,7 +30,7 @@ class AnalyticsProjectRemainingItem:
     remaining_hours: float
     pending_items: int
     overdue_items: int
-    progress_pct: float | str
+    progress_pct: str
     customer_name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -45,7 +45,6 @@ class AnalyticsProjectRemainingItem:
 
         overdue_items = self.overdue_items
 
-        progress_pct: float | str
         progress_pct = self.progress_pct
 
         customer_name: None | str | Unset
@@ -84,10 +83,7 @@ class AnalyticsProjectRemainingItem:
 
         overdue_items = d.pop("overdue_items")
 
-        def _parse_progress_pct(data: object) -> float | str:
-            return cast(float | str, data)
-
-        progress_pct = _parse_progress_pct(d.pop("progress_pct"))
+        progress_pct = d.pop("progress_pct")
 
         def _parse_customer_name(data: object) -> None | str | Unset:
             if data is None:

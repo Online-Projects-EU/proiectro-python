@@ -20,6 +20,7 @@ class KPIUnassignedItemsSummary:
         support_count (str | Unset):  Default: '0'.
         operations_count (str | Unset):  Default: '0'.
         work_count (str | Unset):  Default: '0'.
+        status (str | Unset):  Default: 'clear'.
     """
 
     description: str | Unset = ""
@@ -27,6 +28,7 @@ class KPIUnassignedItemsSummary:
     support_count: str | Unset = "0"
     operations_count: str | Unset = "0"
     work_count: str | Unset = "0"
+    status: str | Unset = "clear"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +41,8 @@ class KPIUnassignedItemsSummary:
         operations_count = self.operations_count
 
         work_count = self.work_count
+
+        status = self.status
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,6 +57,8 @@ class KPIUnassignedItemsSummary:
             field_dict["operationsCount"] = operations_count
         if work_count is not UNSET:
             field_dict["workCount"] = work_count
+        if status is not UNSET:
+            field_dict["status"] = status
 
         return field_dict
 
@@ -69,12 +75,15 @@ class KPIUnassignedItemsSummary:
 
         work_count = d.pop("workCount", UNSET)
 
+        status = d.pop("status", UNSET)
+
         kpi_unassigned_items_summary = cls(
             description=description,
             total_count=total_count,
             support_count=support_count,
             operations_count=operations_count,
             work_count=work_count,
+            status=status,
         )
 
         kpi_unassigned_items_summary.additional_properties = d

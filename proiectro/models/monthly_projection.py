@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,32 +15,28 @@ class MonthlyProjection:
 
     Attributes:
         month_name (str):
-        inflow (float | str):
-        outflow (float | str):
-        net (float | str):
-        cumulative (float | str):
+        inflow (str):
+        outflow (str):
+        net (str):
+        cumulative (str):
     """
 
     month_name: str
-    inflow: float | str
-    outflow: float | str
-    net: float | str
-    cumulative: float | str
+    inflow: str
+    outflow: str
+    net: str
+    cumulative: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         month_name = self.month_name
 
-        inflow: float | str
         inflow = self.inflow
 
-        outflow: float | str
         outflow = self.outflow
 
-        net: float | str
         net = self.net
 
-        cumulative: float | str
         cumulative = self.cumulative
 
         field_dict: dict[str, Any] = {}
@@ -62,25 +58,13 @@ class MonthlyProjection:
         d = dict(src_dict)
         month_name = d.pop("month_name")
 
-        def _parse_inflow(data: object) -> float | str:
-            return cast(float | str, data)
+        inflow = d.pop("inflow")
 
-        inflow = _parse_inflow(d.pop("inflow"))
+        outflow = d.pop("outflow")
 
-        def _parse_outflow(data: object) -> float | str:
-            return cast(float | str, data)
+        net = d.pop("net")
 
-        outflow = _parse_outflow(d.pop("outflow"))
-
-        def _parse_net(data: object) -> float | str:
-            return cast(float | str, data)
-
-        net = _parse_net(d.pop("net"))
-
-        def _parse_cumulative(data: object) -> float | str:
-            return cast(float | str, data)
-
-        cumulative = _parse_cumulative(d.pop("cumulative"))
+        cumulative = d.pop("cumulative")
 
         monthly_projection = cls(
             month_name=month_name,

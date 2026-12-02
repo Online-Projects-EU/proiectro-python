@@ -29,7 +29,7 @@ class AnalyticsTeamWorkloadItem:
             member_name (None | str | Unset):
             booked_hours (float | Unset):  Default: 0.0.
             available_hours (float | None | Unset):
-            utilization_pct (float | None | str | Unset):
+            utilization_pct (None | str | Unset):
     """
 
     remaining_hours: float
@@ -40,7 +40,7 @@ class AnalyticsTeamWorkloadItem:
     member_name: None | str | Unset = UNSET
     booked_hours: float | Unset = 0.0
     available_hours: float | None | Unset = UNSET
-    utilization_pct: float | None | str | Unset = UNSET
+    utilization_pct: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -72,7 +72,7 @@ class AnalyticsTeamWorkloadItem:
         else:
             available_hours = self.available_hours
 
-        utilization_pct: float | None | str | Unset
+        utilization_pct: None | str | Unset
         if isinstance(self.utilization_pct, Unset):
             utilization_pct = UNSET
         else:
@@ -141,12 +141,12 @@ class AnalyticsTeamWorkloadItem:
 
         available_hours = _parse_available_hours(d.pop("available_hours", UNSET))
 
-        def _parse_utilization_pct(data: object) -> float | None | str | Unset:
+        def _parse_utilization_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         utilization_pct = _parse_utilization_pct(d.pop("utilization_pct", UNSET))
 

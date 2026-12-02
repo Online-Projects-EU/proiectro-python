@@ -24,7 +24,7 @@ class PaymentDetail:
         id (str):
         name (str):
         due_date (datetime.date):
-        amount (float | str):
+        amount (str):
         currency_symbol (str):
         paid (bool):
         block_id (str):
@@ -45,7 +45,7 @@ class PaymentDetail:
     id: str
     name: str
     due_date: datetime.date
-    amount: float | str
+    amount: str
     currency_symbol: str
     paid: bool
     block_id: str
@@ -70,7 +70,6 @@ class PaymentDetail:
 
         due_date = self.due_date.isoformat()
 
-        amount: float | str
         amount = self.amount
 
         currency_symbol = self.currency_symbol
@@ -188,10 +187,7 @@ class PaymentDetail:
 
         due_date = isoparse(d.pop("due_date")).date()
 
-        def _parse_amount(data: object) -> float | str:
-            return cast(float | str, data)
-
-        amount = _parse_amount(d.pop("amount"))
+        amount = d.pop("amount")
 
         currency_symbol = d.pop("currency_symbol")
 

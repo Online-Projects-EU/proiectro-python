@@ -51,8 +51,8 @@ class AnalyticsSupportSLA:
         resolution_outcomes (list[AnalyticsResolutionOutcomeItem] | Unset):
         queue_backlog (list[AnalyticsQueueBacklogItem] | Unset):
         prev_total_closed (int | None | Unset):
-        closed_change_pct (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-            compare against.
+        closed_change_pct (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+            against.
     """
 
     total_closed_period: int
@@ -76,7 +76,7 @@ class AnalyticsSupportSLA:
     resolution_outcomes: list[AnalyticsResolutionOutcomeItem] | Unset = UNSET
     queue_backlog: list[AnalyticsQueueBacklogItem] | Unset = UNSET
     prev_total_closed: int | None | Unset = UNSET
-    closed_change_pct: float | None | str | Unset = UNSET
+    closed_change_pct: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -211,7 +211,7 @@ class AnalyticsSupportSLA:
         else:
             prev_total_closed = self.prev_total_closed
 
-        closed_change_pct: float | None | str | Unset
+        closed_change_pct: None | str | Unset
         if isinstance(self.closed_change_pct, Unset):
             closed_change_pct = UNSET
         else:
@@ -500,12 +500,12 @@ class AnalyticsSupportSLA:
 
         prev_total_closed = _parse_prev_total_closed(d.pop("prev_total_closed", UNSET))
 
-        def _parse_closed_change_pct(data: object) -> float | None | str | Unset:
+        def _parse_closed_change_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         closed_change_pct = _parse_closed_change_pct(d.pop("closed_change_pct", UNSET))
 

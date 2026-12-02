@@ -13,13 +13,18 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     tenant_path: str,
     *,
-    days_until_expiry_lte: int | Unset = 30,
+    expiring_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    params["days_until_expiry_lte"] = days_until_expiry_lte
+    json_expiring_days: int | None | Unset
+    if isinstance(expiring_days, Unset):
+        json_expiring_days = UNSET
+    else:
+        json_expiring_days = expiring_days
+    params["expiring_days"] = json_expiring_days
 
     params["include_items"] = include_items
 
@@ -65,14 +70,14 @@ def sync_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_until_expiry_lte: int | Unset = 30,
+    expiring_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIRevenueAtRisk]:
     """Kpi Revenue At Risk
 
     Args:
         tenant_path (str):
-        days_until_expiry_lte (int | Unset):  Default: 30.
+        expiring_days (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -85,7 +90,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        days_until_expiry_lte=days_until_expiry_lte,
+        expiring_days=expiring_days,
         include_items=include_items,
     )
 
@@ -100,14 +105,14 @@ def sync(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_until_expiry_lte: int | Unset = 30,
+    expiring_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIRevenueAtRisk | None:
     """Kpi Revenue At Risk
 
     Args:
         tenant_path (str):
-        days_until_expiry_lte (int | Unset):  Default: 30.
+        expiring_days (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -121,7 +126,7 @@ def sync(
     return sync_detailed(
         tenant_path=tenant_path,
         client=client,
-        days_until_expiry_lte=days_until_expiry_lte,
+        expiring_days=expiring_days,
         include_items=include_items,
     ).parsed
 
@@ -130,14 +135,14 @@ async def asyncio_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_until_expiry_lte: int | Unset = 30,
+    expiring_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIRevenueAtRisk]:
     """Kpi Revenue At Risk
 
     Args:
         tenant_path (str):
-        days_until_expiry_lte (int | Unset):  Default: 30.
+        expiring_days (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -150,7 +155,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        days_until_expiry_lte=days_until_expiry_lte,
+        expiring_days=expiring_days,
         include_items=include_items,
     )
 
@@ -163,14 +168,14 @@ async def asyncio(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_until_expiry_lte: int | Unset = 30,
+    expiring_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIRevenueAtRisk | None:
     """Kpi Revenue At Risk
 
     Args:
         tenant_path (str):
-        days_until_expiry_lte (int | Unset):  Default: 30.
+        expiring_days (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -185,7 +190,7 @@ async def asyncio(
         await asyncio_detailed(
             tenant_path=tenant_path,
             client=client,
-            days_until_expiry_lte=days_until_expiry_lte,
+            expiring_days=expiring_days,
             include_items=include_items,
         )
     ).parsed

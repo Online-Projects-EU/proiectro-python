@@ -40,14 +40,14 @@ class AnalyticsCashflowOverview:
         filter_category_label (None | str | Unset):
         filter_type (None | str | Unset):
         filter_type_label (None | str | Unset):
-        total_income_scheduled (float | None | str | Unset):
-        total_income_realized (float | None | str | Unset):
-        total_payments_scheduled (float | None | str | Unset):
-        total_payments_realized (float | None | str | Unset):
-        net_position_scheduled (float | None | str | Unset):
-        net_position_realized (float | None | str | Unset):
-        income_collected_percent (float | None | str | Unset):
-        payments_made_percent (float | None | str | Unset):
+        total_income_scheduled (None | str | Unset):
+        total_income_realized (None | str | Unset):
+        total_payments_scheduled (None | str | Unset):
+        total_payments_realized (None | str | Unset):
+        net_position_scheduled (None | str | Unset):
+        net_position_realized (None | str | Unset):
+        income_collected_percent (None | str | Unset):
+        payments_made_percent (None | str | Unset):
         outflows_tracked (bool | Unset):  Default: True.
         uncovered_currencies (list[str] | Unset):
     """
@@ -69,14 +69,14 @@ class AnalyticsCashflowOverview:
     filter_category_label: None | str | Unset = UNSET
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
-    total_income_scheduled: float | None | str | Unset = UNSET
-    total_income_realized: float | None | str | Unset = UNSET
-    total_payments_scheduled: float | None | str | Unset = UNSET
-    total_payments_realized: float | None | str | Unset = UNSET
-    net_position_scheduled: float | None | str | Unset = UNSET
-    net_position_realized: float | None | str | Unset = UNSET
-    income_collected_percent: float | None | str | Unset = UNSET
-    payments_made_percent: float | None | str | Unset = UNSET
+    total_income_scheduled: None | str | Unset = UNSET
+    total_income_realized: None | str | Unset = UNSET
+    total_payments_scheduled: None | str | Unset = UNSET
+    total_payments_realized: None | str | Unset = UNSET
+    net_position_scheduled: None | str | Unset = UNSET
+    net_position_realized: None | str | Unset = UNSET
+    income_collected_percent: None | str | Unset = UNSET
+    payments_made_percent: None | str | Unset = UNSET
     outflows_tracked: bool | Unset = True
     uncovered_currencies: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -186,49 +186,49 @@ class AnalyticsCashflowOverview:
         else:
             filter_type_label = self.filter_type_label
 
-        total_income_scheduled: float | None | str | Unset
+        total_income_scheduled: None | str | Unset
         if isinstance(self.total_income_scheduled, Unset):
             total_income_scheduled = UNSET
         else:
             total_income_scheduled = self.total_income_scheduled
 
-        total_income_realized: float | None | str | Unset
+        total_income_realized: None | str | Unset
         if isinstance(self.total_income_realized, Unset):
             total_income_realized = UNSET
         else:
             total_income_realized = self.total_income_realized
 
-        total_payments_scheduled: float | None | str | Unset
+        total_payments_scheduled: None | str | Unset
         if isinstance(self.total_payments_scheduled, Unset):
             total_payments_scheduled = UNSET
         else:
             total_payments_scheduled = self.total_payments_scheduled
 
-        total_payments_realized: float | None | str | Unset
+        total_payments_realized: None | str | Unset
         if isinstance(self.total_payments_realized, Unset):
             total_payments_realized = UNSET
         else:
             total_payments_realized = self.total_payments_realized
 
-        net_position_scheduled: float | None | str | Unset
+        net_position_scheduled: None | str | Unset
         if isinstance(self.net_position_scheduled, Unset):
             net_position_scheduled = UNSET
         else:
             net_position_scheduled = self.net_position_scheduled
 
-        net_position_realized: float | None | str | Unset
+        net_position_realized: None | str | Unset
         if isinstance(self.net_position_realized, Unset):
             net_position_realized = UNSET
         else:
             net_position_realized = self.net_position_realized
 
-        income_collected_percent: float | None | str | Unset
+        income_collected_percent: None | str | Unset
         if isinstance(self.income_collected_percent, Unset):
             income_collected_percent = UNSET
         else:
             income_collected_percent = self.income_collected_percent
 
-        payments_made_percent: float | None | str | Unset
+        payments_made_percent: None | str | Unset
         if isinstance(self.payments_made_percent, Unset):
             payments_made_percent = UNSET
         else:
@@ -482,89 +482,89 @@ class AnalyticsCashflowOverview:
 
         filter_type_label = _parse_filter_type_label(d.pop("filter_type_label", UNSET))
 
-        def _parse_total_income_scheduled(data: object) -> float | None | str | Unset:
+        def _parse_total_income_scheduled(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_income_scheduled = _parse_total_income_scheduled(
             d.pop("total_income_scheduled", UNSET)
         )
 
-        def _parse_total_income_realized(data: object) -> float | None | str | Unset:
+        def _parse_total_income_realized(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_income_realized = _parse_total_income_realized(
             d.pop("total_income_realized", UNSET)
         )
 
-        def _parse_total_payments_scheduled(data: object) -> float | None | str | Unset:
+        def _parse_total_payments_scheduled(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_payments_scheduled = _parse_total_payments_scheduled(
             d.pop("total_payments_scheduled", UNSET)
         )
 
-        def _parse_total_payments_realized(data: object) -> float | None | str | Unset:
+        def _parse_total_payments_realized(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_payments_realized = _parse_total_payments_realized(
             d.pop("total_payments_realized", UNSET)
         )
 
-        def _parse_net_position_scheduled(data: object) -> float | None | str | Unset:
+        def _parse_net_position_scheduled(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         net_position_scheduled = _parse_net_position_scheduled(
             d.pop("net_position_scheduled", UNSET)
         )
 
-        def _parse_net_position_realized(data: object) -> float | None | str | Unset:
+        def _parse_net_position_realized(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         net_position_realized = _parse_net_position_realized(
             d.pop("net_position_realized", UNSET)
         )
 
-        def _parse_income_collected_percent(data: object) -> float | None | str | Unset:
+        def _parse_income_collected_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         income_collected_percent = _parse_income_collected_percent(
             d.pop("income_collected_percent", UNSET)
         )
 
-        def _parse_payments_made_percent(data: object) -> float | None | str | Unset:
+        def _parse_payments_made_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         payments_made_percent = _parse_payments_made_percent(
             d.pop("payments_made_percent", UNSET)

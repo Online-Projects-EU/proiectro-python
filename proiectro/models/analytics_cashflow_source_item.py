@@ -17,25 +17,25 @@ class AnalyticsCashflowSourceItem:
 
     Attributes:
         source (str):
-        amount_scheduled (float | None | str | Unset):
-        amount_realized (float | None | str | Unset):
+        amount_scheduled (None | str | Unset):
+        amount_realized (None | str | Unset):
     """
 
     source: str
-    amount_scheduled: float | None | str | Unset = UNSET
-    amount_realized: float | None | str | Unset = UNSET
+    amount_scheduled: None | str | Unset = UNSET
+    amount_realized: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         source = self.source
 
-        amount_scheduled: float | None | str | Unset
+        amount_scheduled: None | str | Unset
         if isinstance(self.amount_scheduled, Unset):
             amount_scheduled = UNSET
         else:
             amount_scheduled = self.amount_scheduled
 
-        amount_realized: float | None | str | Unset
+        amount_realized: None | str | Unset
         if isinstance(self.amount_realized, Unset):
             amount_realized = UNSET
         else:
@@ -60,21 +60,21 @@ class AnalyticsCashflowSourceItem:
         d = dict(src_dict)
         source = d.pop("source")
 
-        def _parse_amount_scheduled(data: object) -> float | None | str | Unset:
+        def _parse_amount_scheduled(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         amount_scheduled = _parse_amount_scheduled(d.pop("amount_scheduled", UNSET))
 
-        def _parse_amount_realized(data: object) -> float | None | str | Unset:
+        def _parse_amount_realized(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         amount_realized = _parse_amount_realized(d.pop("amount_realized", UNSET))
 

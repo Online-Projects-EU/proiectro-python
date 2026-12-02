@@ -44,8 +44,8 @@ class AnalyticsFormsBreakdown:
         by_source (list[AnalyticsFormsCountItem] | Unset):
         total_submissions (int | Unset):  Default: 0.
         prev_total_submissions (int | None | Unset):
-        total_change_pct (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-            compare against.
+        total_change_pct (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+            against.
     """
 
     period: str | Unset = "YTD"
@@ -68,7 +68,7 @@ class AnalyticsFormsBreakdown:
     by_source: list[AnalyticsFormsCountItem] | Unset = UNSET
     total_submissions: int | Unset = 0
     prev_total_submissions: int | None | Unset = UNSET
-    total_change_pct: float | None | str | Unset = UNSET
+    total_change_pct: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -196,7 +196,7 @@ class AnalyticsFormsBreakdown:
         else:
             prev_total_submissions = self.prev_total_submissions
 
-        total_change_pct: float | None | str | Unset
+        total_change_pct: None | str | Unset
         if isinstance(self.total_change_pct, Unset):
             total_change_pct = UNSET
         else:
@@ -460,12 +460,12 @@ class AnalyticsFormsBreakdown:
             d.pop("prev_total_submissions", UNSET)
         )
 
-        def _parse_total_change_pct(data: object) -> float | None | str | Unset:
+        def _parse_total_change_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_change_pct = _parse_total_change_pct(d.pop("total_change_pct", UNSET))
 

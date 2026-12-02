@@ -18,7 +18,7 @@ def _get_kwargs(
     period: AnalyticsSalesConversionPeriod | Unset = AnalyticsSalesConversionPeriod.YTD,
     compare: AnalyticsSalesConversionCompare
     | Unset = AnalyticsSalesConversionCompare.NONE,
-    funnel_id: str | Unset = UNSET,
+    funnel_id: None | str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -35,7 +35,12 @@ def _get_kwargs(
 
     params["compare"] = json_compare
 
-    params["funnel_id"] = funnel_id
+    json_funnel_id: None | str | Unset
+    if isinstance(funnel_id, Unset):
+        json_funnel_id = UNSET
+    else:
+        json_funnel_id = funnel_id
+    params["funnel_id"] = json_funnel_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -82,7 +87,7 @@ def sync_detailed(
     period: AnalyticsSalesConversionPeriod | Unset = AnalyticsSalesConversionPeriod.YTD,
     compare: AnalyticsSalesConversionCompare
     | Unset = AnalyticsSalesConversionCompare.NONE,
-    funnel_id: str | Unset = UNSET,
+    funnel_id: None | str | Unset = UNSET,
 ) -> Response[AnalyticsSalesConversion]:
     """Analytics Sales Conversion
 
@@ -100,7 +105,7 @@ def sync_detailed(
             AnalyticsSalesConversionPeriod.YTD.
         compare (AnalyticsSalesConversionCompare | Unset):  Default:
             AnalyticsSalesConversionCompare.NONE.
-        funnel_id (str | Unset):
+        funnel_id (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -131,7 +136,7 @@ def sync(
     period: AnalyticsSalesConversionPeriod | Unset = AnalyticsSalesConversionPeriod.YTD,
     compare: AnalyticsSalesConversionCompare
     | Unset = AnalyticsSalesConversionCompare.NONE,
-    funnel_id: str | Unset = UNSET,
+    funnel_id: None | str | Unset = UNSET,
 ) -> AnalyticsSalesConversion | None:
     """Analytics Sales Conversion
 
@@ -149,7 +154,7 @@ def sync(
             AnalyticsSalesConversionPeriod.YTD.
         compare (AnalyticsSalesConversionCompare | Unset):  Default:
             AnalyticsSalesConversionCompare.NONE.
-        funnel_id (str | Unset):
+        funnel_id (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -175,7 +180,7 @@ async def asyncio_detailed(
     period: AnalyticsSalesConversionPeriod | Unset = AnalyticsSalesConversionPeriod.YTD,
     compare: AnalyticsSalesConversionCompare
     | Unset = AnalyticsSalesConversionCompare.NONE,
-    funnel_id: str | Unset = UNSET,
+    funnel_id: None | str | Unset = UNSET,
 ) -> Response[AnalyticsSalesConversion]:
     """Analytics Sales Conversion
 
@@ -193,7 +198,7 @@ async def asyncio_detailed(
             AnalyticsSalesConversionPeriod.YTD.
         compare (AnalyticsSalesConversionCompare | Unset):  Default:
             AnalyticsSalesConversionCompare.NONE.
-        funnel_id (str | Unset):
+        funnel_id (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -222,7 +227,7 @@ async def asyncio(
     period: AnalyticsSalesConversionPeriod | Unset = AnalyticsSalesConversionPeriod.YTD,
     compare: AnalyticsSalesConversionCompare
     | Unset = AnalyticsSalesConversionCompare.NONE,
-    funnel_id: str | Unset = UNSET,
+    funnel_id: None | str | Unset = UNSET,
 ) -> AnalyticsSalesConversion | None:
     """Analytics Sales Conversion
 
@@ -240,7 +245,7 @@ async def asyncio(
             AnalyticsSalesConversionPeriod.YTD.
         compare (AnalyticsSalesConversionCompare | Unset):  Default:
             AnalyticsSalesConversionCompare.NONE.
-        funnel_id (str | Unset):
+        funnel_id (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

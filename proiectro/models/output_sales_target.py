@@ -24,14 +24,14 @@ class OutputSalesTarget:
         scheme_name (str):
         metric (str):
         metric_label (str):
-        amount (float | str):
+        amount (str):
         period_start (datetime.date):
         period_end (datetime.date):
         status (str):
         notes (str):
         currency (None | str | Unset):
-        months (float | None | str | Unset):
-        per_month (float | None | str | Unset):
+        months (None | str | Unset):
+        per_month (None | str | Unset):
         updated_at (datetime.datetime | None | Unset):
     """
 
@@ -42,14 +42,14 @@ class OutputSalesTarget:
     scheme_name: str
     metric: str
     metric_label: str
-    amount: float | str
+    amount: str
     period_start: datetime.date
     period_end: datetime.date
     status: str
     notes: str
     currency: None | str | Unset = UNSET
-    months: float | None | str | Unset = UNSET
-    per_month: float | None | str | Unset = UNSET
+    months: None | str | Unset = UNSET
+    per_month: None | str | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -68,7 +68,6 @@ class OutputSalesTarget:
 
         metric_label = self.metric_label
 
-        amount: float | str
         amount = self.amount
 
         period_start = self.period_start.isoformat()
@@ -85,13 +84,13 @@ class OutputSalesTarget:
         else:
             currency = self.currency
 
-        months: float | None | str | Unset
+        months: None | str | Unset
         if isinstance(self.months, Unset):
             months = UNSET
         else:
             months = self.months
 
-        per_month: float | None | str | Unset
+        per_month: None | str | Unset
         if isinstance(self.per_month, Unset):
             per_month = UNSET
         else:
@@ -151,10 +150,7 @@ class OutputSalesTarget:
 
         metric_label = d.pop("metric_label")
 
-        def _parse_amount(data: object) -> float | str:
-            return cast(float | str, data)
-
-        amount = _parse_amount(d.pop("amount"))
+        amount = d.pop("amount")
 
         period_start = isoparse(d.pop("period_start")).date()
 
@@ -173,21 +169,21 @@ class OutputSalesTarget:
 
         currency = _parse_currency(d.pop("currency", UNSET))
 
-        def _parse_months(data: object) -> float | None | str | Unset:
+        def _parse_months(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         months = _parse_months(d.pop("months", UNSET))
 
-        def _parse_per_month(data: object) -> float | None | str | Unset:
+        def _parse_per_month(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         per_month = _parse_per_month(d.pop("per_month", UNSET))
 

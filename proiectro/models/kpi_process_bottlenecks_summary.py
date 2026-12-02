@@ -20,6 +20,8 @@ class KPIProcessBottlenecksSummary:
         total_items_blocked (str | Unset):  Default: '0'.
         worst_stage (str | Unset):  Default: ''.
         worst_stage_count (str | Unset):  Default: '0'.
+        bottleneck_items (str | Unset):  Default: '0'.
+        status (str | Unset):  Default: 'clear'.
     """
 
     description: str | Unset = ""
@@ -27,6 +29,8 @@ class KPIProcessBottlenecksSummary:
     total_items_blocked: str | Unset = "0"
     worst_stage: str | Unset = ""
     worst_stage_count: str | Unset = "0"
+    bottleneck_items: str | Unset = "0"
+    status: str | Unset = "clear"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +43,10 @@ class KPIProcessBottlenecksSummary:
         worst_stage = self.worst_stage
 
         worst_stage_count = self.worst_stage_count
+
+        bottleneck_items = self.bottleneck_items
+
+        status = self.status
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,6 +61,10 @@ class KPIProcessBottlenecksSummary:
             field_dict["worstStage"] = worst_stage
         if worst_stage_count is not UNSET:
             field_dict["worstStageCount"] = worst_stage_count
+        if bottleneck_items is not UNSET:
+            field_dict["bottleneckItems"] = bottleneck_items
+        if status is not UNSET:
+            field_dict["status"] = status
 
         return field_dict
 
@@ -69,12 +81,18 @@ class KPIProcessBottlenecksSummary:
 
         worst_stage_count = d.pop("worstStageCount", UNSET)
 
+        bottleneck_items = d.pop("bottleneckItems", UNSET)
+
+        status = d.pop("status", UNSET)
+
         kpi_process_bottlenecks_summary = cls(
             description=description,
             bottleneck_count=bottleneck_count,
             total_items_blocked=total_items_blocked,
             worst_stage=worst_stage,
             worst_stage_count=worst_stage_count,
+            bottleneck_items=bottleneck_items,
+            status=status,
         )
 
         kpi_process_bottlenecks_summary.additional_properties = d

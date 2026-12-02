@@ -26,10 +26,10 @@ class FunnelStageSchema:
         description (str):
         is_lead (bool):
         proposal_count (int):
-        average_days_in_stage (float | str):
+        average_days_in_stage (str):
         total_value_symbol (str):
-        total_value (float | None | str | Unset):
-        average_deal_size (float | None | str | Unset):
+        total_value (None | str | Unset):
+        average_deal_size (None | str | Unset):
         currency_breakdown (FunnelStageSchemaCurrencyBreakdownType0 | None | Unset):
     """
 
@@ -38,10 +38,10 @@ class FunnelStageSchema:
     description: str
     is_lead: bool
     proposal_count: int
-    average_days_in_stage: float | str
+    average_days_in_stage: str
     total_value_symbol: str
-    total_value: float | None | str | Unset = UNSET
-    average_deal_size: float | None | str | Unset = UNSET
+    total_value: None | str | Unset = UNSET
+    average_deal_size: None | str | Unset = UNSET
     currency_breakdown: FunnelStageSchemaCurrencyBreakdownType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -60,18 +60,17 @@ class FunnelStageSchema:
 
         proposal_count = self.proposal_count
 
-        average_days_in_stage: float | str
         average_days_in_stage = self.average_days_in_stage
 
         total_value_symbol = self.total_value_symbol
 
-        total_value: float | None | str | Unset
+        total_value: None | str | Unset
         if isinstance(self.total_value, Unset):
             total_value = UNSET
         else:
             total_value = self.total_value
 
-        average_deal_size: float | None | str | Unset
+        average_deal_size: None | str | Unset
         if isinstance(self.average_deal_size, Unset):
             average_deal_size = UNSET
         else:
@@ -126,30 +125,25 @@ class FunnelStageSchema:
 
         proposal_count = d.pop("proposal_count")
 
-        def _parse_average_days_in_stage(data: object) -> float | str:
-            return cast(float | str, data)
-
-        average_days_in_stage = _parse_average_days_in_stage(
-            d.pop("average_days_in_stage")
-        )
+        average_days_in_stage = d.pop("average_days_in_stage")
 
         total_value_symbol = d.pop("total_value_symbol")
 
-        def _parse_total_value(data: object) -> float | None | str | Unset:
+        def _parse_total_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_value = _parse_total_value(d.pop("total_value", UNSET))
 
-        def _parse_average_deal_size(data: object) -> float | None | str | Unset:
+        def _parse_average_deal_size(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         average_deal_size = _parse_average_deal_size(d.pop("average_deal_size", UNSET))
 

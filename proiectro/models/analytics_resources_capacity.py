@@ -25,9 +25,9 @@ class AnalyticsResourcesCapacity:
     """Capacity planning metrics. The forecast runs FORWARD from the current month.
 
     Attributes:
-        total_capacity_hours (float | str):
-        allocated_hours (float | str):
-        available_hours (float | str):
+        total_capacity_hours (str):
+        allocated_hours (str):
+        available_hours (str):
         period (str | Unset):  Default: 'YTD'.
         temporal_type (str | Unset):  Default: 'snapshot'.
         generated_at (datetime.datetime | None | Unset):
@@ -48,9 +48,9 @@ class AnalyticsResourcesCapacity:
         capacity_forecast (list[AnalyticsCapacityForecastItem] | Unset):
     """
 
-    total_capacity_hours: float | str
-    allocated_hours: float | str
-    available_hours: float | str
+    total_capacity_hours: str
+    allocated_hours: str
+    available_hours: str
     period: str | Unset = "YTD"
     temporal_type: str | Unset = "snapshot"
     generated_at: datetime.datetime | None | Unset = UNSET
@@ -72,13 +72,10 @@ class AnalyticsResourcesCapacity:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        total_capacity_hours: float | str
         total_capacity_hours = self.total_capacity_hours
 
-        allocated_hours: float | str
         allocated_hours = self.allocated_hours
 
-        available_hours: float | str
         available_hours = self.available_hours
 
         period = self.period
@@ -257,23 +254,11 @@ class AnalyticsResourcesCapacity:
         from ..models.horizon_option import HorizonOption
 
         d = dict(src_dict)
+        total_capacity_hours = d.pop("total_capacity_hours")
 
-        def _parse_total_capacity_hours(data: object) -> float | str:
-            return cast(float | str, data)
+        allocated_hours = d.pop("allocated_hours")
 
-        total_capacity_hours = _parse_total_capacity_hours(
-            d.pop("total_capacity_hours")
-        )
-
-        def _parse_allocated_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        allocated_hours = _parse_allocated_hours(d.pop("allocated_hours"))
-
-        def _parse_available_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        available_hours = _parse_available_hours(d.pop("available_hours"))
+        available_hours = d.pop("available_hours")
 
         period = d.pop("period", UNSET)
 

@@ -11,21 +11,22 @@ from dateutil.parser import isoparse
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.analytics_sales_leads_row import AnalyticsSalesLeadsRow
     from ..models.compare_option import CompareOption
     from ..models.horizon_option import HorizonOption
-    from ..models.split_option import SplitOption
+    from ..models.lead_discipline_row import LeadDisciplineRow
 
 
-T = TypeVar("T", bound="AnalyticsSalesLeads")
+T = TypeVar("T", bound="AnalyticsLeadsDiscipline")
 
 
 @_attrs_define
-class AnalyticsSalesLeads:
-    """What each lead list, or each lead source, produced among the leads first contacted in the period.
+class AnalyticsLeadsDiscipline:
+    """What waits for attention now among the open leads the caller can see, per person and per list.
 
-    A lead counts for a milestone if it ever reached it or anything beyond it, whatever happened
-    to it afterwards. Shares are given from the first contacted lead, with their likely range.
+    Overdue, no next step and stale mean here what they mean on the worklist and on the Leads card.
+    Stale is measured by the workspace's own number of days, or the platform's starting value where
+    the workspace has stated none: the lead's owner has held it that long with no activity. A nurtured
+    lead is not stale while its next step is ahead, nor a lead that came to its owner more recently.
 
         Attributes:
             period (str | Unset):  Default: 'YTD'.
@@ -44,11 +45,14 @@ class AnalyticsSalesLeads:
             filter_category_label (None | str | Unset):
             filter_type (None | str | Unset):
             filter_type_label (None | str | Unset):
-            split_by (str | Unset):  Default: 'list'.
-            split_options (list[SplitOption] | Unset):
-            rows (list[AnalyticsSalesLeadsRow] | Unset):
-            workspace (AnalyticsSalesLeadsRow | None | Unset):
-            leads_not_contacted (int | Unset):  Default: 0.
+            people (list[LeadDisciplineRow] | Unset):
+            lists (list[LeadDisciplineRow] | Unset):
+            workspace (LeadDisciplineRow | None | Unset):
+            stale_days (int | Unset):  Default: 0.
+            stale_days_source (str | Unset):  Default: 'starting'.
+            nurtured_waiting (int | Unset):  Default: 0.
+            newly_held (int | Unset):  Default: 0.
+            leads_not_counted (int | Unset):  Default: 0.
     """
 
     period: str | Unset = "YTD"
@@ -67,15 +71,18 @@ class AnalyticsSalesLeads:
     filter_category_label: None | str | Unset = UNSET
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
-    split_by: str | Unset = "list"
-    split_options: list[SplitOption] | Unset = UNSET
-    rows: list[AnalyticsSalesLeadsRow] | Unset = UNSET
-    workspace: AnalyticsSalesLeadsRow | None | Unset = UNSET
-    leads_not_contacted: int | Unset = 0
+    people: list[LeadDisciplineRow] | Unset = UNSET
+    lists: list[LeadDisciplineRow] | Unset = UNSET
+    workspace: LeadDisciplineRow | None | Unset = UNSET
+    stale_days: int | Unset = 0
+    stale_days_source: str | Unset = "starting"
+    nurtured_waiting: int | Unset = 0
+    newly_held: int | Unset = 0
+    leads_not_counted: int | Unset = 0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.analytics_sales_leads_row import AnalyticsSalesLeadsRow
+        from ..models.lead_discipline_row import LeadDisciplineRow
 
         period = self.period
 
@@ -179,31 +186,37 @@ class AnalyticsSalesLeads:
         else:
             filter_type_label = self.filter_type_label
 
-        split_by = self.split_by
+        people: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.people, Unset):
+            people = []
+            for people_item_data in self.people:
+                people_item = people_item_data.to_dict()
+                people.append(people_item)
 
-        split_options: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.split_options, Unset):
-            split_options = []
-            for split_options_item_data in self.split_options:
-                split_options_item = split_options_item_data.to_dict()
-                split_options.append(split_options_item)
-
-        rows: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.rows, Unset):
-            rows = []
-            for rows_item_data in self.rows:
-                rows_item = rows_item_data.to_dict()
-                rows.append(rows_item)
+        lists: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.lists, Unset):
+            lists = []
+            for lists_item_data in self.lists:
+                lists_item = lists_item_data.to_dict()
+                lists.append(lists_item)
 
         workspace: dict[str, Any] | None | Unset
         if isinstance(self.workspace, Unset):
             workspace = UNSET
-        elif isinstance(self.workspace, AnalyticsSalesLeadsRow):
+        elif isinstance(self.workspace, LeadDisciplineRow):
             workspace = self.workspace.to_dict()
         else:
             workspace = self.workspace
 
-        leads_not_contacted = self.leads_not_contacted
+        stale_days = self.stale_days
+
+        stale_days_source = self.stale_days_source
+
+        nurtured_waiting = self.nurtured_waiting
+
+        newly_held = self.newly_held
+
+        leads_not_counted = self.leads_not_counted
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -240,25 +253,30 @@ class AnalyticsSalesLeads:
             field_dict["filter_type"] = filter_type
         if filter_type_label is not UNSET:
             field_dict["filter_type_label"] = filter_type_label
-        if split_by is not UNSET:
-            field_dict["split_by"] = split_by
-        if split_options is not UNSET:
-            field_dict["split_options"] = split_options
-        if rows is not UNSET:
-            field_dict["rows"] = rows
+        if people is not UNSET:
+            field_dict["people"] = people
+        if lists is not UNSET:
+            field_dict["lists"] = lists
         if workspace is not UNSET:
             field_dict["workspace"] = workspace
-        if leads_not_contacted is not UNSET:
-            field_dict["leads_not_contacted"] = leads_not_contacted
+        if stale_days is not UNSET:
+            field_dict["stale_days"] = stale_days
+        if stale_days_source is not UNSET:
+            field_dict["stale_days_source"] = stale_days_source
+        if nurtured_waiting is not UNSET:
+            field_dict["nurtured_waiting"] = nurtured_waiting
+        if newly_held is not UNSET:
+            field_dict["newly_held"] = newly_held
+        if leads_not_counted is not UNSET:
+            field_dict["leads_not_counted"] = leads_not_counted
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.analytics_sales_leads_row import AnalyticsSalesLeadsRow
         from ..models.compare_option import CompareOption
         from ..models.horizon_option import HorizonOption
-        from ..models.split_option import SplitOption
+        from ..models.lead_discipline_row import LeadDisciplineRow
 
         d = dict(src_dict)
         period = d.pop("period", UNSET)
@@ -433,27 +451,25 @@ class AnalyticsSalesLeads:
 
         filter_type_label = _parse_filter_type_label(d.pop("filter_type_label", UNSET))
 
-        split_by = d.pop("split_by", UNSET)
+        _people = d.pop("people", UNSET)
+        people: list[LeadDisciplineRow] | Unset = UNSET
+        if _people is not UNSET:
+            people = []
+            for people_item_data in _people:
+                people_item = LeadDisciplineRow.from_dict(people_item_data)
 
-        _split_options = d.pop("split_options", UNSET)
-        split_options: list[SplitOption] | Unset = UNSET
-        if _split_options is not UNSET:
-            split_options = []
-            for split_options_item_data in _split_options:
-                split_options_item = SplitOption.from_dict(split_options_item_data)
+                people.append(people_item)
 
-                split_options.append(split_options_item)
+        _lists = d.pop("lists", UNSET)
+        lists: list[LeadDisciplineRow] | Unset = UNSET
+        if _lists is not UNSET:
+            lists = []
+            for lists_item_data in _lists:
+                lists_item = LeadDisciplineRow.from_dict(lists_item_data)
 
-        _rows = d.pop("rows", UNSET)
-        rows: list[AnalyticsSalesLeadsRow] | Unset = UNSET
-        if _rows is not UNSET:
-            rows = []
-            for rows_item_data in _rows:
-                rows_item = AnalyticsSalesLeadsRow.from_dict(rows_item_data)
+                lists.append(lists_item)
 
-                rows.append(rows_item)
-
-        def _parse_workspace(data: object) -> AnalyticsSalesLeadsRow | None | Unset:
+        def _parse_workspace(data: object) -> LeadDisciplineRow | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -461,18 +477,26 @@ class AnalyticsSalesLeads:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                workspace_type_0 = AnalyticsSalesLeadsRow.from_dict(data)
+                workspace_type_0 = LeadDisciplineRow.from_dict(data)
 
                 return workspace_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(AnalyticsSalesLeadsRow | None | Unset, data)
+            return cast(LeadDisciplineRow | None | Unset, data)
 
         workspace = _parse_workspace(d.pop("workspace", UNSET))
 
-        leads_not_contacted = d.pop("leads_not_contacted", UNSET)
+        stale_days = d.pop("stale_days", UNSET)
 
-        analytics_sales_leads = cls(
+        stale_days_source = d.pop("stale_days_source", UNSET)
+
+        nurtured_waiting = d.pop("nurtured_waiting", UNSET)
+
+        newly_held = d.pop("newly_held", UNSET)
+
+        leads_not_counted = d.pop("leads_not_counted", UNSET)
+
+        analytics_leads_discipline = cls(
             period=period,
             temporal_type=temporal_type,
             generated_at=generated_at,
@@ -489,15 +513,18 @@ class AnalyticsSalesLeads:
             filter_category_label=filter_category_label,
             filter_type=filter_type,
             filter_type_label=filter_type_label,
-            split_by=split_by,
-            split_options=split_options,
-            rows=rows,
+            people=people,
+            lists=lists,
             workspace=workspace,
-            leads_not_contacted=leads_not_contacted,
+            stale_days=stale_days,
+            stale_days_source=stale_days_source,
+            nurtured_waiting=nurtured_waiting,
+            newly_held=newly_held,
+            leads_not_counted=leads_not_counted,
         )
 
-        analytics_sales_leads.additional_properties = d
-        return analytics_sales_leads
+        analytics_leads_discipline.additional_properties = d
+        return analytics_leads_discipline
 
     @property
     def additional_keys(self) -> list[str]:

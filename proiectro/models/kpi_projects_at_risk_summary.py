@@ -17,16 +17,24 @@ class KPIProjectsAtRiskSummary:
     Attributes:
         description (str | Unset):  Default: ''.
         count (str | Unset):  Default: '0'.
+        deadline_days (str | Unset):  Default: '0'.
+        completion_pct (str | Unset):  Default: '0'.
     """
 
     description: str | Unset = ""
     count: str | Unset = "0"
+    deadline_days: str | Unset = "0"
+    completion_pct: str | Unset = "0"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         description = self.description
 
         count = self.count
+
+        deadline_days = self.deadline_days
+
+        completion_pct = self.completion_pct
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -35,6 +43,10 @@ class KPIProjectsAtRiskSummary:
             field_dict["description"] = description
         if count is not UNSET:
             field_dict["count"] = count
+        if deadline_days is not UNSET:
+            field_dict["deadlineDays"] = deadline_days
+        if completion_pct is not UNSET:
+            field_dict["completionPct"] = completion_pct
 
         return field_dict
 
@@ -45,9 +57,15 @@ class KPIProjectsAtRiskSummary:
 
         count = d.pop("count", UNSET)
 
+        deadline_days = d.pop("deadlineDays", UNSET)
+
+        completion_pct = d.pop("completionPct", UNSET)
+
         kpi_projects_at_risk_summary = cls(
             description=description,
             count=count,
+            deadline_days=deadline_days,
+            completion_pct=completion_pct,
         )
 
         kpi_projects_at_risk_summary.additional_properties = d

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,27 +15,24 @@ class AnalyticsCapacityForecastItem:
 
     Attributes:
         period (str):
-        demand_hours (float | str):
-        capacity_hours (float | str):
-        gap_hours (float | str):
+        demand_hours (str):
+        capacity_hours (str):
+        gap_hours (str):
     """
 
     period: str
-    demand_hours: float | str
-    capacity_hours: float | str
-    gap_hours: float | str
+    demand_hours: str
+    capacity_hours: str
+    gap_hours: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         period = self.period
 
-        demand_hours: float | str
         demand_hours = self.demand_hours
 
-        capacity_hours: float | str
         capacity_hours = self.capacity_hours
 
-        gap_hours: float | str
         gap_hours = self.gap_hours
 
         field_dict: dict[str, Any] = {}
@@ -56,20 +53,11 @@ class AnalyticsCapacityForecastItem:
         d = dict(src_dict)
         period = d.pop("period")
 
-        def _parse_demand_hours(data: object) -> float | str:
-            return cast(float | str, data)
+        demand_hours = d.pop("demand_hours")
 
-        demand_hours = _parse_demand_hours(d.pop("demand_hours"))
+        capacity_hours = d.pop("capacity_hours")
 
-        def _parse_capacity_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        capacity_hours = _parse_capacity_hours(d.pop("capacity_hours"))
-
-        def _parse_gap_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        gap_hours = _parse_gap_hours(d.pop("gap_hours"))
+        gap_hours = d.pop("gap_hours")
 
         analytics_capacity_forecast_item = cls(
             period=period,

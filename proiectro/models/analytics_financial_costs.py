@@ -43,22 +43,22 @@ class AnalyticsFinancialCosts:
         filter_type (None | str | Unset):
         filter_type_label (None | str | Unset):
         uncovered_currencies (list[str] | Unset):
-        total_costs (float | None | str | Unset):
-        direct_costs (float | None | str | Unset):
-        overhead_costs (float | None | str | Unset):
-        direct_percent (float | None | str | Unset):
-        overhead_percent (float | None | str | Unset):
+        total_costs (None | str | Unset):
+        direct_costs (None | str | Unset):
+        overhead_costs (None | str | Unset):
+        direct_percent (None | str | Unset):
+        overhead_percent (None | str | Unset):
         costs_by_category (list[AnalyticsCostCategoryItem] | Unset):
         monthly_trend (list[AnalyticsCostMonthItem] | Unset):
-        prev_total_costs (float | None | str | Unset):
-        prev_direct_costs (float | None | str | Unset):
-        prev_overhead_costs (float | None | str | Unset):
-        total_change_pct (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-            compare against.
-        direct_change_pct (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-            compare against.
-        overhead_change_pct (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-            compare against.
+        prev_total_costs (None | str | Unset):
+        prev_direct_costs (None | str | Unset):
+        prev_overhead_costs (None | str | Unset):
+        total_change_pct (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+            against.
+        direct_change_pct (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+            against.
+        overhead_change_pct (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+            against.
     """
 
     currency: str
@@ -79,19 +79,19 @@ class AnalyticsFinancialCosts:
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
     uncovered_currencies: list[str] | Unset = UNSET
-    total_costs: float | None | str | Unset = UNSET
-    direct_costs: float | None | str | Unset = UNSET
-    overhead_costs: float | None | str | Unset = UNSET
-    direct_percent: float | None | str | Unset = UNSET
-    overhead_percent: float | None | str | Unset = UNSET
+    total_costs: None | str | Unset = UNSET
+    direct_costs: None | str | Unset = UNSET
+    overhead_costs: None | str | Unset = UNSET
+    direct_percent: None | str | Unset = UNSET
+    overhead_percent: None | str | Unset = UNSET
     costs_by_category: list[AnalyticsCostCategoryItem] | Unset = UNSET
     monthly_trend: list[AnalyticsCostMonthItem] | Unset = UNSET
-    prev_total_costs: float | None | str | Unset = UNSET
-    prev_direct_costs: float | None | str | Unset = UNSET
-    prev_overhead_costs: float | None | str | Unset = UNSET
-    total_change_pct: float | None | str | Unset = UNSET
-    direct_change_pct: float | None | str | Unset = UNSET
-    overhead_change_pct: float | None | str | Unset = UNSET
+    prev_total_costs: None | str | Unset = UNSET
+    prev_direct_costs: None | str | Unset = UNSET
+    prev_overhead_costs: None | str | Unset = UNSET
+    total_change_pct: None | str | Unset = UNSET
+    direct_change_pct: None | str | Unset = UNSET
+    overhead_change_pct: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -203,31 +203,31 @@ class AnalyticsFinancialCosts:
         if not isinstance(self.uncovered_currencies, Unset):
             uncovered_currencies = self.uncovered_currencies
 
-        total_costs: float | None | str | Unset
+        total_costs: None | str | Unset
         if isinstance(self.total_costs, Unset):
             total_costs = UNSET
         else:
             total_costs = self.total_costs
 
-        direct_costs: float | None | str | Unset
+        direct_costs: None | str | Unset
         if isinstance(self.direct_costs, Unset):
             direct_costs = UNSET
         else:
             direct_costs = self.direct_costs
 
-        overhead_costs: float | None | str | Unset
+        overhead_costs: None | str | Unset
         if isinstance(self.overhead_costs, Unset):
             overhead_costs = UNSET
         else:
             overhead_costs = self.overhead_costs
 
-        direct_percent: float | None | str | Unset
+        direct_percent: None | str | Unset
         if isinstance(self.direct_percent, Unset):
             direct_percent = UNSET
         else:
             direct_percent = self.direct_percent
 
-        overhead_percent: float | None | str | Unset
+        overhead_percent: None | str | Unset
         if isinstance(self.overhead_percent, Unset):
             overhead_percent = UNSET
         else:
@@ -247,37 +247,37 @@ class AnalyticsFinancialCosts:
                 monthly_trend_item = monthly_trend_item_data.to_dict()
                 monthly_trend.append(monthly_trend_item)
 
-        prev_total_costs: float | None | str | Unset
+        prev_total_costs: None | str | Unset
         if isinstance(self.prev_total_costs, Unset):
             prev_total_costs = UNSET
         else:
             prev_total_costs = self.prev_total_costs
 
-        prev_direct_costs: float | None | str | Unset
+        prev_direct_costs: None | str | Unset
         if isinstance(self.prev_direct_costs, Unset):
             prev_direct_costs = UNSET
         else:
             prev_direct_costs = self.prev_direct_costs
 
-        prev_overhead_costs: float | None | str | Unset
+        prev_overhead_costs: None | str | Unset
         if isinstance(self.prev_overhead_costs, Unset):
             prev_overhead_costs = UNSET
         else:
             prev_overhead_costs = self.prev_overhead_costs
 
-        total_change_pct: float | None | str | Unset
+        total_change_pct: None | str | Unset
         if isinstance(self.total_change_pct, Unset):
             total_change_pct = UNSET
         else:
             total_change_pct = self.total_change_pct
 
-        direct_change_pct: float | None | str | Unset
+        direct_change_pct: None | str | Unset
         if isinstance(self.direct_change_pct, Unset):
             direct_change_pct = UNSET
         else:
             direct_change_pct = self.direct_change_pct
 
-        overhead_change_pct: float | None | str | Unset
+        overhead_change_pct: None | str | Unset
         if isinstance(self.overhead_change_pct, Unset):
             overhead_change_pct = UNSET
         else:
@@ -537,48 +537,48 @@ class AnalyticsFinancialCosts:
 
         uncovered_currencies = cast(list[str], d.pop("uncovered_currencies", UNSET))
 
-        def _parse_total_costs(data: object) -> float | None | str | Unset:
+        def _parse_total_costs(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_costs = _parse_total_costs(d.pop("total_costs", UNSET))
 
-        def _parse_direct_costs(data: object) -> float | None | str | Unset:
+        def _parse_direct_costs(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         direct_costs = _parse_direct_costs(d.pop("direct_costs", UNSET))
 
-        def _parse_overhead_costs(data: object) -> float | None | str | Unset:
+        def _parse_overhead_costs(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         overhead_costs = _parse_overhead_costs(d.pop("overhead_costs", UNSET))
 
-        def _parse_direct_percent(data: object) -> float | None | str | Unset:
+        def _parse_direct_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         direct_percent = _parse_direct_percent(d.pop("direct_percent", UNSET))
 
-        def _parse_overhead_percent(data: object) -> float | None | str | Unset:
+        def _parse_overhead_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         overhead_percent = _parse_overhead_percent(d.pop("overhead_percent", UNSET))
 
@@ -604,59 +604,59 @@ class AnalyticsFinancialCosts:
 
                 monthly_trend.append(monthly_trend_item)
 
-        def _parse_prev_total_costs(data: object) -> float | None | str | Unset:
+        def _parse_prev_total_costs(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         prev_total_costs = _parse_prev_total_costs(d.pop("prev_total_costs", UNSET))
 
-        def _parse_prev_direct_costs(data: object) -> float | None | str | Unset:
+        def _parse_prev_direct_costs(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         prev_direct_costs = _parse_prev_direct_costs(d.pop("prev_direct_costs", UNSET))
 
-        def _parse_prev_overhead_costs(data: object) -> float | None | str | Unset:
+        def _parse_prev_overhead_costs(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         prev_overhead_costs = _parse_prev_overhead_costs(
             d.pop("prev_overhead_costs", UNSET)
         )
 
-        def _parse_total_change_pct(data: object) -> float | None | str | Unset:
+        def _parse_total_change_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_change_pct = _parse_total_change_pct(d.pop("total_change_pct", UNSET))
 
-        def _parse_direct_change_pct(data: object) -> float | None | str | Unset:
+        def _parse_direct_change_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         direct_change_pct = _parse_direct_change_pct(d.pop("direct_change_pct", UNSET))
 
-        def _parse_overhead_change_pct(data: object) -> float | None | str | Unset:
+        def _parse_overhead_change_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         overhead_change_pct = _parse_overhead_change_pct(
             d.pop("overhead_change_pct", UNSET)

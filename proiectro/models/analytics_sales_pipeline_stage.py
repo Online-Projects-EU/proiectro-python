@@ -22,9 +22,9 @@ class AnalyticsSalesPipelineStage:
         stage_order (int):
         deal_count (int):
         avg_days_in_stage (int):
-        probability_percent (float | None | str | Unset):
-        probability_low (float | None | str | Unset):
-        probability_high (float | None | str | Unset):
+        probability_percent (None | str | Unset):
+        probability_low (None | str | Unset):
+        probability_high (None | str | Unset):
         outcomes_known (int | Unset):  Default: 0.
         outcomes_won (int | Unset):  Default: 0.
         outcomes_lost (int | Unset):  Default: 0.
@@ -34,10 +34,10 @@ class AnalyticsSalesPipelineStage:
         usual_stay_days (int | None | Unset):
         stays_counted (int | Unset):  Default: 0.
         stays_needed (int | Unset):  Default: 0.
-        total_value (float | None | str | Unset):
-        weighted_value (float | None | str | Unset):
+        total_value (None | str | Unset):
+        weighted_value (None | str | Unset):
         deals_slower_than_usual (int | Unset):  Default: 0.
-        value_slower_than_usual (float | None | str | Unset):
+        value_slower_than_usual (None | str | Unset):
     """
 
     stage_id: str
@@ -46,9 +46,9 @@ class AnalyticsSalesPipelineStage:
     stage_order: int
     deal_count: int
     avg_days_in_stage: int
-    probability_percent: float | None | str | Unset = UNSET
-    probability_low: float | None | str | Unset = UNSET
-    probability_high: float | None | str | Unset = UNSET
+    probability_percent: None | str | Unset = UNSET
+    probability_low: None | str | Unset = UNSET
+    probability_high: None | str | Unset = UNSET
     outcomes_known: int | Unset = 0
     outcomes_won: int | Unset = 0
     outcomes_lost: int | Unset = 0
@@ -58,10 +58,10 @@ class AnalyticsSalesPipelineStage:
     usual_stay_days: int | None | Unset = UNSET
     stays_counted: int | Unset = 0
     stays_needed: int | Unset = 0
-    total_value: float | None | str | Unset = UNSET
-    weighted_value: float | None | str | Unset = UNSET
+    total_value: None | str | Unset = UNSET
+    weighted_value: None | str | Unset = UNSET
     deals_slower_than_usual: int | Unset = 0
-    value_slower_than_usual: float | None | str | Unset = UNSET
+    value_slower_than_usual: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -77,19 +77,19 @@ class AnalyticsSalesPipelineStage:
 
         avg_days_in_stage = self.avg_days_in_stage
 
-        probability_percent: float | None | str | Unset
+        probability_percent: None | str | Unset
         if isinstance(self.probability_percent, Unset):
             probability_percent = UNSET
         else:
             probability_percent = self.probability_percent
 
-        probability_low: float | None | str | Unset
+        probability_low: None | str | Unset
         if isinstance(self.probability_low, Unset):
             probability_low = UNSET
         else:
             probability_low = self.probability_low
 
-        probability_high: float | None | str | Unset
+        probability_high: None | str | Unset
         if isinstance(self.probability_high, Unset):
             probability_high = UNSET
         else:
@@ -117,13 +117,13 @@ class AnalyticsSalesPipelineStage:
 
         stays_needed = self.stays_needed
 
-        total_value: float | None | str | Unset
+        total_value: None | str | Unset
         if isinstance(self.total_value, Unset):
             total_value = UNSET
         else:
             total_value = self.total_value
 
-        weighted_value: float | None | str | Unset
+        weighted_value: None | str | Unset
         if isinstance(self.weighted_value, Unset):
             weighted_value = UNSET
         else:
@@ -131,7 +131,7 @@ class AnalyticsSalesPipelineStage:
 
         deals_slower_than_usual = self.deals_slower_than_usual
 
-        value_slower_than_usual: float | None | str | Unset
+        value_slower_than_usual: None | str | Unset
         if isinstance(self.value_slower_than_usual, Unset):
             value_slower_than_usual = UNSET
         else:
@@ -199,32 +199,32 @@ class AnalyticsSalesPipelineStage:
 
         avg_days_in_stage = d.pop("avg_days_in_stage")
 
-        def _parse_probability_percent(data: object) -> float | None | str | Unset:
+        def _parse_probability_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         probability_percent = _parse_probability_percent(
             d.pop("probability_percent", UNSET)
         )
 
-        def _parse_probability_low(data: object) -> float | None | str | Unset:
+        def _parse_probability_low(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         probability_low = _parse_probability_low(d.pop("probability_low", UNSET))
 
-        def _parse_probability_high(data: object) -> float | None | str | Unset:
+        def _parse_probability_high(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         probability_high = _parse_probability_high(d.pop("probability_high", UNSET))
 
@@ -253,32 +253,32 @@ class AnalyticsSalesPipelineStage:
 
         stays_needed = d.pop("stays_needed", UNSET)
 
-        def _parse_total_value(data: object) -> float | None | str | Unset:
+        def _parse_total_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_value = _parse_total_value(d.pop("total_value", UNSET))
 
-        def _parse_weighted_value(data: object) -> float | None | str | Unset:
+        def _parse_weighted_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         weighted_value = _parse_weighted_value(d.pop("weighted_value", UNSET))
 
         deals_slower_than_usual = d.pop("deals_slower_than_usual", UNSET)
 
-        def _parse_value_slower_than_usual(data: object) -> float | None | str | Unset:
+        def _parse_value_slower_than_usual(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         value_slower_than_usual = _parse_value_slower_than_usual(
             d.pop("value_slower_than_usual", UNSET)

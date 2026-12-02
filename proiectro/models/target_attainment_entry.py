@@ -34,19 +34,19 @@ class TargetAttainmentEntry:
         Attributes:
             metric (str):
             metric_label (str):
-            target (float | str):
+            target (str):
             scheme_name (str):
             currency (None | str | Unset):
-            actual (float | None | str | Unset):
-            attainment_pct (float | None | str | Unset):
+            actual (None | str | Unset):
+            attainment_pct (None | str | Unset):
             band_name (None | str | Unset):
             period_start (datetime.date | None | Unset):
             period_end (datetime.date | None | Unset):
-            expected_to_date (float | None | str | Unset):
-            expected_pct (float | None | str | Unset):
-            pace_gap (float | None | str | Unset):
-            elapsed (float | str | Unset):  Default: 0.0.
-            period_length (float | str | Unset):  Default: 0.0.
+            expected_to_date (None | str | Unset):
+            expected_pct (None | str | Unset):
+            pace_gap (None | str | Unset):
+            elapsed (str | Unset):  Default: '0'.
+            period_length (str | Unset):  Default: '0'.
             length_unit (str | Unset):  Default: 'days'.
             not_started (bool | Unset):  Default: False.
             coverage_partial (bool | Unset):  Default: False.
@@ -58,24 +58,24 @@ class TargetAttainmentEntry:
             unavailable (None | str | Unset):
             bands (list[TargetBandRung] | Unset):
             segments (list[TargetBandSegment] | Unset):
-            scale_max_pct (float | str | Unset):  Default: 100.0.
+            scale_max_pct (str | Unset):  Default: '100'.
     """
 
     metric: str
     metric_label: str
-    target: float | str
+    target: str
     scheme_name: str
     currency: None | str | Unset = UNSET
-    actual: float | None | str | Unset = UNSET
-    attainment_pct: float | None | str | Unset = UNSET
+    actual: None | str | Unset = UNSET
+    attainment_pct: None | str | Unset = UNSET
     band_name: None | str | Unset = UNSET
     period_start: datetime.date | None | Unset = UNSET
     period_end: datetime.date | None | Unset = UNSET
-    expected_to_date: float | None | str | Unset = UNSET
-    expected_pct: float | None | str | Unset = UNSET
-    pace_gap: float | None | str | Unset = UNSET
-    elapsed: float | str | Unset = 0.0
-    period_length: float | str | Unset = 0.0
+    expected_to_date: None | str | Unset = UNSET
+    expected_pct: None | str | Unset = UNSET
+    pace_gap: None | str | Unset = UNSET
+    elapsed: str | Unset = "0"
+    period_length: str | Unset = "0"
     length_unit: str | Unset = "days"
     not_started: bool | Unset = False
     coverage_partial: bool | Unset = False
@@ -87,7 +87,7 @@ class TargetAttainmentEntry:
     unavailable: None | str | Unset = UNSET
     bands: list[TargetBandRung] | Unset = UNSET
     segments: list[TargetBandSegment] | Unset = UNSET
-    scale_max_pct: float | str | Unset = 100.0
+    scale_max_pct: str | Unset = "100"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -95,7 +95,6 @@ class TargetAttainmentEntry:
 
         metric_label = self.metric_label
 
-        target: float | str
         target = self.target
 
         scheme_name = self.scheme_name
@@ -106,13 +105,13 @@ class TargetAttainmentEntry:
         else:
             currency = self.currency
 
-        actual: float | None | str | Unset
+        actual: None | str | Unset
         if isinstance(self.actual, Unset):
             actual = UNSET
         else:
             actual = self.actual
 
-        attainment_pct: float | None | str | Unset
+        attainment_pct: None | str | Unset
         if isinstance(self.attainment_pct, Unset):
             attainment_pct = UNSET
         else:
@@ -140,35 +139,27 @@ class TargetAttainmentEntry:
         else:
             period_end = self.period_end
 
-        expected_to_date: float | None | str | Unset
+        expected_to_date: None | str | Unset
         if isinstance(self.expected_to_date, Unset):
             expected_to_date = UNSET
         else:
             expected_to_date = self.expected_to_date
 
-        expected_pct: float | None | str | Unset
+        expected_pct: None | str | Unset
         if isinstance(self.expected_pct, Unset):
             expected_pct = UNSET
         else:
             expected_pct = self.expected_pct
 
-        pace_gap: float | None | str | Unset
+        pace_gap: None | str | Unset
         if isinstance(self.pace_gap, Unset):
             pace_gap = UNSET
         else:
             pace_gap = self.pace_gap
 
-        elapsed: float | str | Unset
-        if isinstance(self.elapsed, Unset):
-            elapsed = UNSET
-        else:
-            elapsed = self.elapsed
+        elapsed = self.elapsed
 
-        period_length: float | str | Unset
-        if isinstance(self.period_length, Unset):
-            period_length = UNSET
-        else:
-            period_length = self.period_length
+        period_length = self.period_length
 
         length_unit = self.length_unit
 
@@ -223,11 +214,7 @@ class TargetAttainmentEntry:
                 segments_item = segments_item_data.to_dict()
                 segments.append(segments_item)
 
-        scale_max_pct: float | str | Unset
-        if isinstance(self.scale_max_pct, Unset):
-            scale_max_pct = UNSET
-        else:
-            scale_max_pct = self.scale_max_pct
+        scale_max_pct = self.scale_max_pct
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -299,10 +286,7 @@ class TargetAttainmentEntry:
 
         metric_label = d.pop("metric_label")
 
-        def _parse_target(data: object) -> float | str:
-            return cast(float | str, data)
-
-        target = _parse_target(d.pop("target"))
+        target = d.pop("target")
 
         scheme_name = d.pop("scheme_name")
 
@@ -315,21 +299,21 @@ class TargetAttainmentEntry:
 
         currency = _parse_currency(d.pop("currency", UNSET))
 
-        def _parse_actual(data: object) -> float | None | str | Unset:
+        def _parse_actual(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         actual = _parse_actual(d.pop("actual", UNSET))
 
-        def _parse_attainment_pct(data: object) -> float | None | str | Unset:
+        def _parse_attainment_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         attainment_pct = _parse_attainment_pct(d.pop("attainment_pct", UNSET))
 
@@ -376,46 +360,36 @@ class TargetAttainmentEntry:
 
         period_end = _parse_period_end(d.pop("period_end", UNSET))
 
-        def _parse_expected_to_date(data: object) -> float | None | str | Unset:
+        def _parse_expected_to_date(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         expected_to_date = _parse_expected_to_date(d.pop("expected_to_date", UNSET))
 
-        def _parse_expected_pct(data: object) -> float | None | str | Unset:
+        def _parse_expected_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         expected_pct = _parse_expected_pct(d.pop("expected_pct", UNSET))
 
-        def _parse_pace_gap(data: object) -> float | None | str | Unset:
+        def _parse_pace_gap(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         pace_gap = _parse_pace_gap(d.pop("pace_gap", UNSET))
 
-        def _parse_elapsed(data: object) -> float | str | Unset:
-            if isinstance(data, Unset):
-                return data
-            return cast(float | str | Unset, data)
+        elapsed = d.pop("elapsed", UNSET)
 
-        elapsed = _parse_elapsed(d.pop("elapsed", UNSET))
-
-        def _parse_period_length(data: object) -> float | str | Unset:
-            if isinstance(data, Unset):
-                return data
-            return cast(float | str | Unset, data)
-
-        period_length = _parse_period_length(d.pop("period_length", UNSET))
+        period_length = d.pop("period_length", UNSET)
 
         length_unit = d.pop("length_unit", UNSET)
 
@@ -497,12 +471,7 @@ class TargetAttainmentEntry:
 
                 segments.append(segments_item)
 
-        def _parse_scale_max_pct(data: object) -> float | str | Unset:
-            if isinstance(data, Unset):
-                return data
-            return cast(float | str | Unset, data)
-
-        scale_max_pct = _parse_scale_max_pct(d.pop("scale_max_pct", UNSET))
+        scale_max_pct = d.pop("scale_max_pct", UNSET)
 
         target_attainment_entry = cls(
             metric=metric,

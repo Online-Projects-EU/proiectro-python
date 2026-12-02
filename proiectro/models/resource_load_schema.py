@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -39,7 +39,7 @@ class ResourceLoadSchema:
         resource_total_booked (float):
         resource_total_available (float):
         resource_total_display (str):
-        resource_load_percentage (float | str):
+        resource_load_percentage (str):
     """
 
     prev_week_param: str
@@ -59,7 +59,7 @@ class ResourceLoadSchema:
     resource_total_booked: float
     resource_total_available: float
     resource_total_display: str
-    resource_load_percentage: float | str
+    resource_load_percentage: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -103,7 +103,6 @@ class ResourceLoadSchema:
 
         resource_total_display = self.resource_total_display
 
-        resource_load_percentage: float | str
         resource_load_percentage = self.resource_load_percentage
 
         field_dict: dict[str, Any] = {}
@@ -186,12 +185,7 @@ class ResourceLoadSchema:
 
         resource_total_display = d.pop("resource_total_display")
 
-        def _parse_resource_load_percentage(data: object) -> float | str:
-            return cast(float | str, data)
-
-        resource_load_percentage = _parse_resource_load_percentage(
-            d.pop("resource_load_percentage")
-        )
+        resource_load_percentage = d.pop("resource_load_percentage")
 
         resource_load_schema = cls(
             prev_week_param=prev_week_param,

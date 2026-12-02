@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -28,9 +28,9 @@ class ProjectProductCostComparisonSchema:
             project_name (str):
             products (list[ProjectProductCostComparisonProductSchema]):
             currency_symbol (str):
-            max_cost (float | str):
-            total_proposal_cost (float | str):
-            total_project_cost (float | str):
+            max_cost (str):
+            total_proposal_cost (str):
+            total_project_cost (str):
             financial_mode (bool):
             simplified_mode (bool):
     """
@@ -39,9 +39,9 @@ class ProjectProductCostComparisonSchema:
     project_name: str
     products: list[ProjectProductCostComparisonProductSchema]
     currency_symbol: str
-    max_cost: float | str
-    total_proposal_cost: float | str
-    total_project_cost: float | str
+    max_cost: str
+    total_proposal_cost: str
+    total_project_cost: str
     financial_mode: bool
     simplified_mode: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -58,13 +58,10 @@ class ProjectProductCostComparisonSchema:
 
         currency_symbol = self.currency_symbol
 
-        max_cost: float | str
         max_cost = self.max_cost
 
-        total_proposal_cost: float | str
         total_proposal_cost = self.total_proposal_cost
 
-        total_project_cost: float | str
         total_project_cost = self.total_project_cost
 
         financial_mode = self.financial_mode
@@ -111,20 +108,11 @@ class ProjectProductCostComparisonSchema:
 
         currency_symbol = d.pop("currency_symbol")
 
-        def _parse_max_cost(data: object) -> float | str:
-            return cast(float | str, data)
+        max_cost = d.pop("max_cost")
 
-        max_cost = _parse_max_cost(d.pop("max_cost"))
+        total_proposal_cost = d.pop("total_proposal_cost")
 
-        def _parse_total_proposal_cost(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_proposal_cost = _parse_total_proposal_cost(d.pop("total_proposal_cost"))
-
-        def _parse_total_project_cost(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_project_cost = _parse_total_project_cost(d.pop("total_project_cost"))
+        total_project_cost = d.pop("total_project_cost")
 
         financial_mode = d.pop("financial_mode")
 

@@ -17,35 +17,35 @@ class LeadMilestoneRate:
 
     Attributes:
         reached (int):
-        percent (float | None | str | Unset):
-        low (float | None | str | Unset):
-        high (float | None | str | Unset):
+        percent (None | str | Unset):
+        low (None | str | Unset):
+        high (None | str | Unset):
         verdict (str | Unset):  Default: 'cannot_tell'.
     """
 
     reached: int
-    percent: float | None | str | Unset = UNSET
-    low: float | None | str | Unset = UNSET
-    high: float | None | str | Unset = UNSET
+    percent: None | str | Unset = UNSET
+    low: None | str | Unset = UNSET
+    high: None | str | Unset = UNSET
     verdict: str | Unset = "cannot_tell"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         reached = self.reached
 
-        percent: float | None | str | Unset
+        percent: None | str | Unset
         if isinstance(self.percent, Unset):
             percent = UNSET
         else:
             percent = self.percent
 
-        low: float | None | str | Unset
+        low: None | str | Unset
         if isinstance(self.low, Unset):
             low = UNSET
         else:
             low = self.low
 
-        high: float | None | str | Unset
+        high: None | str | Unset
         if isinstance(self.high, Unset):
             high = UNSET
         else:
@@ -76,30 +76,30 @@ class LeadMilestoneRate:
         d = dict(src_dict)
         reached = d.pop("reached")
 
-        def _parse_percent(data: object) -> float | None | str | Unset:
+        def _parse_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         percent = _parse_percent(d.pop("percent", UNSET))
 
-        def _parse_low(data: object) -> float | None | str | Unset:
+        def _parse_low(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         low = _parse_low(d.pop("low", UNSET))
 
-        def _parse_high(data: object) -> float | None | str | Unset:
+        def _parse_high(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         high = _parse_high(d.pop("high", UNSET))
 

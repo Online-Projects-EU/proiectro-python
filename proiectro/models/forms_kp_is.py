@@ -35,7 +35,7 @@ class FormsKPIs:
             backlog_status (str):
             reviewed_period (int):
             archived_period (int):
-            review_rate (float | str):
+            review_rate (str):
             review_status (str):
             period (str | Unset):  Default: 'YTD'.
             temporal_type (str | Unset):  Default: 'snapshot'.
@@ -65,7 +65,7 @@ class FormsKPIs:
     backlog_status: str
     reviewed_period: int
     archived_period: int
-    review_rate: float | str
+    review_rate: str
     review_status: str
     period: str | Unset = "YTD"
     temporal_type: str | Unset = "snapshot"
@@ -106,7 +106,6 @@ class FormsKPIs:
 
         archived_period = self.archived_period
 
-        review_rate: float | str
         review_rate = self.review_rate
 
         review_status = self.review_status
@@ -292,10 +291,7 @@ class FormsKPIs:
 
         archived_period = d.pop("archived_period")
 
-        def _parse_review_rate(data: object) -> float | str:
-            return cast(float | str, data)
-
-        review_rate = _parse_review_rate(d.pop("review_rate"))
+        review_rate = d.pop("review_rate")
 
         review_status = d.pop("review_status")
 

@@ -21,6 +21,8 @@ class KPIQueueHealthSummary:
         total_unassigned (str | Unset):  Default: '0'.
         busiest_queue (str | Unset):  Default: ''.
         busiest_queue_count (str | Unset):  Default: '0'.
+        queue_tickets (str | Unset):  Default: '0'.
+        status (str | Unset):  Default: 'clear'.
     """
 
     description: str | Unset = ""
@@ -29,6 +31,8 @@ class KPIQueueHealthSummary:
     total_unassigned: str | Unset = "0"
     busiest_queue: str | Unset = ""
     busiest_queue_count: str | Unset = "0"
+    queue_tickets: str | Unset = "0"
+    status: str | Unset = "clear"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,6 +47,10 @@ class KPIQueueHealthSummary:
         busiest_queue = self.busiest_queue
 
         busiest_queue_count = self.busiest_queue_count
+
+        queue_tickets = self.queue_tickets
+
+        status = self.status
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -59,6 +67,10 @@ class KPIQueueHealthSummary:
             field_dict["busiestQueue"] = busiest_queue
         if busiest_queue_count is not UNSET:
             field_dict["busiestQueueCount"] = busiest_queue_count
+        if queue_tickets is not UNSET:
+            field_dict["queueTickets"] = queue_tickets
+        if status is not UNSET:
+            field_dict["status"] = status
 
         return field_dict
 
@@ -77,6 +89,10 @@ class KPIQueueHealthSummary:
 
         busiest_queue_count = d.pop("busiestQueueCount", UNSET)
 
+        queue_tickets = d.pop("queueTickets", UNSET)
+
+        status = d.pop("status", UNSET)
+
         kpi_queue_health_summary = cls(
             description=description,
             queue_count=queue_count,
@@ -84,6 +100,8 @@ class KPIQueueHealthSummary:
             total_unassigned=total_unassigned,
             busiest_queue=busiest_queue,
             busiest_queue_count=busiest_queue_count,
+            queue_tickets=queue_tickets,
+            status=status,
         )
 
         kpi_queue_health_summary.additional_properties = d

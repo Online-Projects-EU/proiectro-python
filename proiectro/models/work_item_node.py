@@ -29,7 +29,7 @@ class WorkItemNode:
         scheduling_behaviour (str):
         is_finished (bool):
         is_accepted (bool):
-        estimated_work_hours (float | None | str | Unset):
+        estimated_work_hours (None | str | Unset):
         owner_id (None | str | Unset):
         owner_name (None | str | Unset):
         planned_start (None | str | Unset):
@@ -46,7 +46,7 @@ class WorkItemNode:
     scheduling_behaviour: str
     is_finished: bool
     is_accepted: bool
-    estimated_work_hours: float | None | str | Unset = UNSET
+    estimated_work_hours: None | str | Unset = UNSET
     owner_id: None | str | Unset = UNSET
     owner_name: None | str | Unset = UNSET
     planned_start: None | str | Unset = UNSET
@@ -72,7 +72,7 @@ class WorkItemNode:
 
         is_accepted = self.is_accepted
 
-        estimated_work_hours: float | None | str | Unset
+        estimated_work_hours: None | str | Unset
         if isinstance(self.estimated_work_hours, Unset):
             estimated_work_hours = UNSET
         else:
@@ -166,12 +166,12 @@ class WorkItemNode:
 
         is_accepted = d.pop("is_accepted")
 
-        def _parse_estimated_work_hours(data: object) -> float | None | str | Unset:
+        def _parse_estimated_work_hours(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         estimated_work_hours = _parse_estimated_work_hours(
             d.pop("estimated_work_hours", UNSET)

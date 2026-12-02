@@ -17,41 +17,41 @@ class AnalyticsMarginItem:
 
     Attributes:
         name (str):
-        revenue (float | None | str | Unset):
-        costs (float | None | str | Unset):
-        gross_margin (float | None | str | Unset):
-        gross_margin_percent (float | None | str | Unset):
+        revenue (None | str | Unset):
+        costs (None | str | Unset):
+        gross_margin (None | str | Unset):
+        gross_margin_percent (None | str | Unset):
     """
 
     name: str
-    revenue: float | None | str | Unset = UNSET
-    costs: float | None | str | Unset = UNSET
-    gross_margin: float | None | str | Unset = UNSET
-    gross_margin_percent: float | None | str | Unset = UNSET
+    revenue: None | str | Unset = UNSET
+    costs: None | str | Unset = UNSET
+    gross_margin: None | str | Unset = UNSET
+    gross_margin_percent: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        revenue: float | None | str | Unset
+        revenue: None | str | Unset
         if isinstance(self.revenue, Unset):
             revenue = UNSET
         else:
             revenue = self.revenue
 
-        costs: float | None | str | Unset
+        costs: None | str | Unset
         if isinstance(self.costs, Unset):
             costs = UNSET
         else:
             costs = self.costs
 
-        gross_margin: float | None | str | Unset
+        gross_margin: None | str | Unset
         if isinstance(self.gross_margin, Unset):
             gross_margin = UNSET
         else:
             gross_margin = self.gross_margin
 
-        gross_margin_percent: float | None | str | Unset
+        gross_margin_percent: None | str | Unset
         if isinstance(self.gross_margin_percent, Unset):
             gross_margin_percent = UNSET
         else:
@@ -80,39 +80,39 @@ class AnalyticsMarginItem:
         d = dict(src_dict)
         name = d.pop("name")
 
-        def _parse_revenue(data: object) -> float | None | str | Unset:
+        def _parse_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         revenue = _parse_revenue(d.pop("revenue", UNSET))
 
-        def _parse_costs(data: object) -> float | None | str | Unset:
+        def _parse_costs(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         costs = _parse_costs(d.pop("costs", UNSET))
 
-        def _parse_gross_margin(data: object) -> float | None | str | Unset:
+        def _parse_gross_margin(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         gross_margin = _parse_gross_margin(d.pop("gross_margin", UNSET))
 
-        def _parse_gross_margin_percent(data: object) -> float | None | str | Unset:
+        def _parse_gross_margin_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         gross_margin_percent = _parse_gross_margin_percent(
             d.pop("gross_margin_percent", UNSET)

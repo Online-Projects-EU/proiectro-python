@@ -18,35 +18,35 @@ class BeliefOverTimePoint:
     """
     Attributes:
         at (datetime.datetime):
-        value (float | None | str | Unset):
-        low (float | None | str | Unset):
-        high (float | None | str | Unset):
+        value (None | str | Unset):
+        low (None | str | Unset):
+        high (None | str | Unset):
         observed (int | Unset):  Default: 0.
     """
 
     at: datetime.datetime
-    value: float | None | str | Unset = UNSET
-    low: float | None | str | Unset = UNSET
-    high: float | None | str | Unset = UNSET
+    value: None | str | Unset = UNSET
+    low: None | str | Unset = UNSET
+    high: None | str | Unset = UNSET
     observed: int | Unset = 0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         at = self.at.isoformat()
 
-        value: float | None | str | Unset
+        value: None | str | Unset
         if isinstance(self.value, Unset):
             value = UNSET
         else:
             value = self.value
 
-        low: float | None | str | Unset
+        low: None | str | Unset
         if isinstance(self.low, Unset):
             low = UNSET
         else:
             low = self.low
 
-        high: float | None | str | Unset
+        high: None | str | Unset
         if isinstance(self.high, Unset):
             high = UNSET
         else:
@@ -77,30 +77,30 @@ class BeliefOverTimePoint:
         d = dict(src_dict)
         at = isoparse(d.pop("at"))
 
-        def _parse_value(data: object) -> float | None | str | Unset:
+        def _parse_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         value = _parse_value(d.pop("value", UNSET))
 
-        def _parse_low(data: object) -> float | None | str | Unset:
+        def _parse_low(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         low = _parse_low(d.pop("low", UNSET))
 
-        def _parse_high(data: object) -> float | None | str | Unset:
+        def _parse_high(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         high = _parse_high(d.pop("high", UNSET))
 

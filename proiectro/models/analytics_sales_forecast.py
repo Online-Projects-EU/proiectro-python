@@ -54,19 +54,19 @@ class AnalyticsSalesForecast:
             filter_type (None | str | Unset):
             filter_type_label (None | str | Unset):
             uncovered_currencies (list[str] | Unset):
-            total_pipeline_value (float | None | str | Unset):
-            total_weighted_value (float | None | str | Unset):
-            total_best_case (float | None | str | Unset):
-            total_worst_case (float | None | str | Unset):
+            total_pipeline_value (None | str | Unset):
+            total_weighted_value (None | str | Unset):
+            total_best_case (None | str | Unset):
+            total_worst_case (None | str | Unset):
             weighted_waiting_on (list[StageNotMeasuredYet] | Unset):
             deals_slower_than_usual (int | Unset):  Default: 0.
-            value_slower_than_usual (float | None | str | Unset):
-            avg_deal_size (float | None | str | Unset):
+            value_slower_than_usual (None | str | Unset):
+            avg_deal_size (None | str | Unset):
             buckets (list[AnalyticsSalesForecastBucket] | Unset):
             deals_without_close_date (int | Unset):  Default: 0.
-            value_without_close_date (float | None | str | Unset):  Default: 0.0.
+            value_without_close_date (None | str | Unset):  Default: '0.00'.
             deals_placed_by_estimate (int | Unset):  Default: 0.
-            value_placed_by_estimate (float | None | str | Unset):
+            value_placed_by_estimate (None | str | Unset):
             close_date_waiting_on (list[StageNotTimedYet] | Unset):
             weighted_value_explanation (str | Unset):  Default: ''.
     """
@@ -92,19 +92,19 @@ class AnalyticsSalesForecast:
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
     uncovered_currencies: list[str] | Unset = UNSET
-    total_pipeline_value: float | None | str | Unset = UNSET
-    total_weighted_value: float | None | str | Unset = UNSET
-    total_best_case: float | None | str | Unset = UNSET
-    total_worst_case: float | None | str | Unset = UNSET
+    total_pipeline_value: None | str | Unset = UNSET
+    total_weighted_value: None | str | Unset = UNSET
+    total_best_case: None | str | Unset = UNSET
+    total_worst_case: None | str | Unset = UNSET
     weighted_waiting_on: list[StageNotMeasuredYet] | Unset = UNSET
     deals_slower_than_usual: int | Unset = 0
-    value_slower_than_usual: float | None | str | Unset = UNSET
-    avg_deal_size: float | None | str | Unset = UNSET
+    value_slower_than_usual: None | str | Unset = UNSET
+    avg_deal_size: None | str | Unset = UNSET
     buckets: list[AnalyticsSalesForecastBucket] | Unset = UNSET
     deals_without_close_date: int | Unset = 0
-    value_without_close_date: float | None | str | Unset = 0.0
+    value_without_close_date: None | str | Unset = "0.00"
     deals_placed_by_estimate: int | Unset = 0
-    value_placed_by_estimate: float | None | str | Unset = UNSET
+    value_placed_by_estimate: None | str | Unset = UNSET
     close_date_waiting_on: list[StageNotTimedYet] | Unset = UNSET
     weighted_value_explanation: str | Unset = ""
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -224,25 +224,25 @@ class AnalyticsSalesForecast:
         if not isinstance(self.uncovered_currencies, Unset):
             uncovered_currencies = self.uncovered_currencies
 
-        total_pipeline_value: float | None | str | Unset
+        total_pipeline_value: None | str | Unset
         if isinstance(self.total_pipeline_value, Unset):
             total_pipeline_value = UNSET
         else:
             total_pipeline_value = self.total_pipeline_value
 
-        total_weighted_value: float | None | str | Unset
+        total_weighted_value: None | str | Unset
         if isinstance(self.total_weighted_value, Unset):
             total_weighted_value = UNSET
         else:
             total_weighted_value = self.total_weighted_value
 
-        total_best_case: float | None | str | Unset
+        total_best_case: None | str | Unset
         if isinstance(self.total_best_case, Unset):
             total_best_case = UNSET
         else:
             total_best_case = self.total_best_case
 
-        total_worst_case: float | None | str | Unset
+        total_worst_case: None | str | Unset
         if isinstance(self.total_worst_case, Unset):
             total_worst_case = UNSET
         else:
@@ -257,13 +257,13 @@ class AnalyticsSalesForecast:
 
         deals_slower_than_usual = self.deals_slower_than_usual
 
-        value_slower_than_usual: float | None | str | Unset
+        value_slower_than_usual: None | str | Unset
         if isinstance(self.value_slower_than_usual, Unset):
             value_slower_than_usual = UNSET
         else:
             value_slower_than_usual = self.value_slower_than_usual
 
-        avg_deal_size: float | None | str | Unset
+        avg_deal_size: None | str | Unset
         if isinstance(self.avg_deal_size, Unset):
             avg_deal_size = UNSET
         else:
@@ -278,7 +278,7 @@ class AnalyticsSalesForecast:
 
         deals_without_close_date = self.deals_without_close_date
 
-        value_without_close_date: float | None | str | Unset
+        value_without_close_date: None | str | Unset
         if isinstance(self.value_without_close_date, Unset):
             value_without_close_date = UNSET
         else:
@@ -286,7 +286,7 @@ class AnalyticsSalesForecast:
 
         deals_placed_by_estimate = self.deals_placed_by_estimate
 
-        value_placed_by_estimate: float | None | str | Unset
+        value_placed_by_estimate: None | str | Unset
         if isinstance(self.value_placed_by_estimate, Unset):
             value_placed_by_estimate = UNSET
         else:
@@ -571,43 +571,43 @@ class AnalyticsSalesForecast:
 
         uncovered_currencies = cast(list[str], d.pop("uncovered_currencies", UNSET))
 
-        def _parse_total_pipeline_value(data: object) -> float | None | str | Unset:
+        def _parse_total_pipeline_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_pipeline_value = _parse_total_pipeline_value(
             d.pop("total_pipeline_value", UNSET)
         )
 
-        def _parse_total_weighted_value(data: object) -> float | None | str | Unset:
+        def _parse_total_weighted_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_weighted_value = _parse_total_weighted_value(
             d.pop("total_weighted_value", UNSET)
         )
 
-        def _parse_total_best_case(data: object) -> float | None | str | Unset:
+        def _parse_total_best_case(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_best_case = _parse_total_best_case(d.pop("total_best_case", UNSET))
 
-        def _parse_total_worst_case(data: object) -> float | None | str | Unset:
+        def _parse_total_worst_case(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_worst_case = _parse_total_worst_case(d.pop("total_worst_case", UNSET))
 
@@ -624,23 +624,23 @@ class AnalyticsSalesForecast:
 
         deals_slower_than_usual = d.pop("deals_slower_than_usual", UNSET)
 
-        def _parse_value_slower_than_usual(data: object) -> float | None | str | Unset:
+        def _parse_value_slower_than_usual(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         value_slower_than_usual = _parse_value_slower_than_usual(
             d.pop("value_slower_than_usual", UNSET)
         )
 
-        def _parse_avg_deal_size(data: object) -> float | None | str | Unset:
+        def _parse_avg_deal_size(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         avg_deal_size = _parse_avg_deal_size(d.pop("avg_deal_size", UNSET))
 
@@ -655,12 +655,12 @@ class AnalyticsSalesForecast:
 
         deals_without_close_date = d.pop("deals_without_close_date", UNSET)
 
-        def _parse_value_without_close_date(data: object) -> float | None | str | Unset:
+        def _parse_value_without_close_date(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         value_without_close_date = _parse_value_without_close_date(
             d.pop("value_without_close_date", UNSET)
@@ -668,12 +668,12 @@ class AnalyticsSalesForecast:
 
         deals_placed_by_estimate = d.pop("deals_placed_by_estimate", UNSET)
 
-        def _parse_value_placed_by_estimate(data: object) -> float | None | str | Unset:
+        def _parse_value_placed_by_estimate(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         value_placed_by_estimate = _parse_value_placed_by_estimate(
             d.pop("value_placed_by_estimate", UNSET)

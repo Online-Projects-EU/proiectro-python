@@ -46,21 +46,21 @@ class AnalyticsFinancialAging:
             filter_type (None | str | Unset):
             filter_type_label (None | str | Unset):
             uncovered_currencies (list[str] | Unset):
-            ar_total (float | None | str | Unset):
-            ar_current (float | None | str | Unset):
-            ar_30_days (float | None | str | Unset):
-            ar_60_days (float | None | str | Unset):
-            ar_61_90_days (float | None | str | Unset):
-            ar_90_plus_days (float | None | str | Unset):
-            ar_risk_percent (float | None | str | Unset):
+            ar_total (None | str | Unset):
+            ar_current (None | str | Unset):
+            ar_30_days (None | str | Unset):
+            ar_60_days (None | str | Unset):
+            ar_61_90_days (None | str | Unset):
+            ar_90_plus_days (None | str | Unset):
+            ar_risk_percent (None | str | Unset):
             ar_by_customer (list[AnalyticsARCustomerItem] | Unset):
-            ap_total (float | None | str | Unset):
-            ap_current (float | None | str | Unset):
-            ap_30_days (float | None | str | Unset):
-            ap_60_days (float | None | str | Unset):
-            ap_61_90_days (float | None | str | Unset):
-            ap_90_plus_days (float | None | str | Unset):
-            ap_overdue_percent (float | None | str | Unset):
+            ap_total (None | str | Unset):
+            ap_current (None | str | Unset):
+            ap_30_days (None | str | Unset):
+            ap_60_days (None | str | Unset):
+            ap_61_90_days (None | str | Unset):
+            ap_90_plus_days (None | str | Unset):
+            ap_overdue_percent (None | str | Unset):
     """
 
     currency: str
@@ -81,21 +81,21 @@ class AnalyticsFinancialAging:
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
     uncovered_currencies: list[str] | Unset = UNSET
-    ar_total: float | None | str | Unset = UNSET
-    ar_current: float | None | str | Unset = UNSET
-    ar_30_days: float | None | str | Unset = UNSET
-    ar_60_days: float | None | str | Unset = UNSET
-    ar_61_90_days: float | None | str | Unset = UNSET
-    ar_90_plus_days: float | None | str | Unset = UNSET
-    ar_risk_percent: float | None | str | Unset = UNSET
+    ar_total: None | str | Unset = UNSET
+    ar_current: None | str | Unset = UNSET
+    ar_30_days: None | str | Unset = UNSET
+    ar_60_days: None | str | Unset = UNSET
+    ar_61_90_days: None | str | Unset = UNSET
+    ar_90_plus_days: None | str | Unset = UNSET
+    ar_risk_percent: None | str | Unset = UNSET
     ar_by_customer: list[AnalyticsARCustomerItem] | Unset = UNSET
-    ap_total: float | None | str | Unset = UNSET
-    ap_current: float | None | str | Unset = UNSET
-    ap_30_days: float | None | str | Unset = UNSET
-    ap_60_days: float | None | str | Unset = UNSET
-    ap_61_90_days: float | None | str | Unset = UNSET
-    ap_90_plus_days: float | None | str | Unset = UNSET
-    ap_overdue_percent: float | None | str | Unset = UNSET
+    ap_total: None | str | Unset = UNSET
+    ap_current: None | str | Unset = UNSET
+    ap_30_days: None | str | Unset = UNSET
+    ap_60_days: None | str | Unset = UNSET
+    ap_61_90_days: None | str | Unset = UNSET
+    ap_90_plus_days: None | str | Unset = UNSET
+    ap_overdue_percent: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -207,43 +207,43 @@ class AnalyticsFinancialAging:
         if not isinstance(self.uncovered_currencies, Unset):
             uncovered_currencies = self.uncovered_currencies
 
-        ar_total: float | None | str | Unset
+        ar_total: None | str | Unset
         if isinstance(self.ar_total, Unset):
             ar_total = UNSET
         else:
             ar_total = self.ar_total
 
-        ar_current: float | None | str | Unset
+        ar_current: None | str | Unset
         if isinstance(self.ar_current, Unset):
             ar_current = UNSET
         else:
             ar_current = self.ar_current
 
-        ar_30_days: float | None | str | Unset
+        ar_30_days: None | str | Unset
         if isinstance(self.ar_30_days, Unset):
             ar_30_days = UNSET
         else:
             ar_30_days = self.ar_30_days
 
-        ar_60_days: float | None | str | Unset
+        ar_60_days: None | str | Unset
         if isinstance(self.ar_60_days, Unset):
             ar_60_days = UNSET
         else:
             ar_60_days = self.ar_60_days
 
-        ar_61_90_days: float | None | str | Unset
+        ar_61_90_days: None | str | Unset
         if isinstance(self.ar_61_90_days, Unset):
             ar_61_90_days = UNSET
         else:
             ar_61_90_days = self.ar_61_90_days
 
-        ar_90_plus_days: float | None | str | Unset
+        ar_90_plus_days: None | str | Unset
         if isinstance(self.ar_90_plus_days, Unset):
             ar_90_plus_days = UNSET
         else:
             ar_90_plus_days = self.ar_90_plus_days
 
-        ar_risk_percent: float | None | str | Unset
+        ar_risk_percent: None | str | Unset
         if isinstance(self.ar_risk_percent, Unset):
             ar_risk_percent = UNSET
         else:
@@ -256,43 +256,43 @@ class AnalyticsFinancialAging:
                 ar_by_customer_item = ar_by_customer_item_data.to_dict()
                 ar_by_customer.append(ar_by_customer_item)
 
-        ap_total: float | None | str | Unset
+        ap_total: None | str | Unset
         if isinstance(self.ap_total, Unset):
             ap_total = UNSET
         else:
             ap_total = self.ap_total
 
-        ap_current: float | None | str | Unset
+        ap_current: None | str | Unset
         if isinstance(self.ap_current, Unset):
             ap_current = UNSET
         else:
             ap_current = self.ap_current
 
-        ap_30_days: float | None | str | Unset
+        ap_30_days: None | str | Unset
         if isinstance(self.ap_30_days, Unset):
             ap_30_days = UNSET
         else:
             ap_30_days = self.ap_30_days
 
-        ap_60_days: float | None | str | Unset
+        ap_60_days: None | str | Unset
         if isinstance(self.ap_60_days, Unset):
             ap_60_days = UNSET
         else:
             ap_60_days = self.ap_60_days
 
-        ap_61_90_days: float | None | str | Unset
+        ap_61_90_days: None | str | Unset
         if isinstance(self.ap_61_90_days, Unset):
             ap_61_90_days = UNSET
         else:
             ap_61_90_days = self.ap_61_90_days
 
-        ap_90_plus_days: float | None | str | Unset
+        ap_90_plus_days: None | str | Unset
         if isinstance(self.ap_90_plus_days, Unset):
             ap_90_plus_days = UNSET
         else:
             ap_90_plus_days = self.ap_90_plus_days
 
-        ap_overdue_percent: float | None | str | Unset
+        ap_overdue_percent: None | str | Unset
         if isinstance(self.ap_overdue_percent, Unset):
             ap_overdue_percent = UNSET
         else:
@@ -555,66 +555,66 @@ class AnalyticsFinancialAging:
 
         uncovered_currencies = cast(list[str], d.pop("uncovered_currencies", UNSET))
 
-        def _parse_ar_total(data: object) -> float | None | str | Unset:
+        def _parse_ar_total(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ar_total = _parse_ar_total(d.pop("ar_total", UNSET))
 
-        def _parse_ar_current(data: object) -> float | None | str | Unset:
+        def _parse_ar_current(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ar_current = _parse_ar_current(d.pop("ar_current", UNSET))
 
-        def _parse_ar_30_days(data: object) -> float | None | str | Unset:
+        def _parse_ar_30_days(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ar_30_days = _parse_ar_30_days(d.pop("ar_30_days", UNSET))
 
-        def _parse_ar_60_days(data: object) -> float | None | str | Unset:
+        def _parse_ar_60_days(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ar_60_days = _parse_ar_60_days(d.pop("ar_60_days", UNSET))
 
-        def _parse_ar_61_90_days(data: object) -> float | None | str | Unset:
+        def _parse_ar_61_90_days(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ar_61_90_days = _parse_ar_61_90_days(d.pop("ar_61_90_days", UNSET))
 
-        def _parse_ar_90_plus_days(data: object) -> float | None | str | Unset:
+        def _parse_ar_90_plus_days(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ar_90_plus_days = _parse_ar_90_plus_days(d.pop("ar_90_plus_days", UNSET))
 
-        def _parse_ar_risk_percent(data: object) -> float | None | str | Unset:
+        def _parse_ar_risk_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ar_risk_percent = _parse_ar_risk_percent(d.pop("ar_risk_percent", UNSET))
 
@@ -629,66 +629,66 @@ class AnalyticsFinancialAging:
 
                 ar_by_customer.append(ar_by_customer_item)
 
-        def _parse_ap_total(data: object) -> float | None | str | Unset:
+        def _parse_ap_total(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ap_total = _parse_ap_total(d.pop("ap_total", UNSET))
 
-        def _parse_ap_current(data: object) -> float | None | str | Unset:
+        def _parse_ap_current(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ap_current = _parse_ap_current(d.pop("ap_current", UNSET))
 
-        def _parse_ap_30_days(data: object) -> float | None | str | Unset:
+        def _parse_ap_30_days(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ap_30_days = _parse_ap_30_days(d.pop("ap_30_days", UNSET))
 
-        def _parse_ap_60_days(data: object) -> float | None | str | Unset:
+        def _parse_ap_60_days(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ap_60_days = _parse_ap_60_days(d.pop("ap_60_days", UNSET))
 
-        def _parse_ap_61_90_days(data: object) -> float | None | str | Unset:
+        def _parse_ap_61_90_days(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ap_61_90_days = _parse_ap_61_90_days(d.pop("ap_61_90_days", UNSET))
 
-        def _parse_ap_90_plus_days(data: object) -> float | None | str | Unset:
+        def _parse_ap_90_plus_days(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ap_90_plus_days = _parse_ap_90_plus_days(d.pop("ap_90_plus_days", UNSET))
 
-        def _parse_ap_overdue_percent(data: object) -> float | None | str | Unset:
+        def _parse_ap_overdue_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         ap_overdue_percent = _parse_ap_overdue_percent(
             d.pop("ap_overdue_percent", UNSET)

@@ -15,15 +15,25 @@ def _get_kwargs(
     tenant_path: str,
     pipeline: str,
     *,
-    scope: str | Unset = UNSET,
-    period: str | Unset = UNSET,
+    scope: None | str | Unset = UNSET,
+    period: None | str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    params["scope"] = scope
+    json_scope: None | str | Unset
+    if isinstance(scope, Unset):
+        json_scope = UNSET
+    else:
+        json_scope = scope
+    params["scope"] = json_scope
 
-    params["period"] = period
+    json_period: None | str | Unset
+    if isinstance(period, Unset):
+        json_period = UNSET
+    else:
+        json_period = period
+    params["period"] = json_period
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -74,8 +84,8 @@ def sync_detailed(
     pipeline: str,
     *,
     client: AuthenticatedClient,
-    scope: str | Unset = UNSET,
-    period: str | Unset = UNSET,
+    scope: None | str | Unset = UNSET,
+    period: None | str | Unset = UNSET,
 ) -> Response[APIResponse | OutputChain]:
     """Tenant Chain
 
@@ -86,8 +96,8 @@ def sync_detailed(
     Args:
         tenant_path (str):
         pipeline (str):
-        scope (str | Unset):
-        period (str | Unset):
+        scope (None | str | Unset):
+        period (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -116,8 +126,8 @@ def sync(
     pipeline: str,
     *,
     client: AuthenticatedClient,
-    scope: str | Unset = UNSET,
-    period: str | Unset = UNSET,
+    scope: None | str | Unset = UNSET,
+    period: None | str | Unset = UNSET,
 ) -> APIResponse | OutputChain | None:
     """Tenant Chain
 
@@ -128,8 +138,8 @@ def sync(
     Args:
         tenant_path (str):
         pipeline (str):
-        scope (str | Unset):
-        period (str | Unset):
+        scope (None | str | Unset):
+        period (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -153,8 +163,8 @@ async def asyncio_detailed(
     pipeline: str,
     *,
     client: AuthenticatedClient,
-    scope: str | Unset = UNSET,
-    period: str | Unset = UNSET,
+    scope: None | str | Unset = UNSET,
+    period: None | str | Unset = UNSET,
 ) -> Response[APIResponse | OutputChain]:
     """Tenant Chain
 
@@ -165,8 +175,8 @@ async def asyncio_detailed(
     Args:
         tenant_path (str):
         pipeline (str):
-        scope (str | Unset):
-        period (str | Unset):
+        scope (None | str | Unset):
+        period (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -193,8 +203,8 @@ async def asyncio(
     pipeline: str,
     *,
     client: AuthenticatedClient,
-    scope: str | Unset = UNSET,
-    period: str | Unset = UNSET,
+    scope: None | str | Unset = UNSET,
+    period: None | str | Unset = UNSET,
 ) -> APIResponse | OutputChain | None:
     """Tenant Chain
 
@@ -205,8 +215,8 @@ async def asyncio(
     Args:
         tenant_path (str):
         pipeline (str):
-        scope (str | Unset):
-        period (str | Unset):
+        scope (None | str | Unset):
+        period (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,7 +19,7 @@ class AnalyticsSalesConversionFunnelSummary:
         deals_created (int):
         deals_won (int):
         deals_lost (int):
-        funnel_conversion_rate (float | str):
+        funnel_conversion_rate (str):
     """
 
     funnel_id: str
@@ -27,7 +27,7 @@ class AnalyticsSalesConversionFunnelSummary:
     deals_created: int
     deals_won: int
     deals_lost: int
-    funnel_conversion_rate: float | str
+    funnel_conversion_rate: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,7 +41,6 @@ class AnalyticsSalesConversionFunnelSummary:
 
         deals_lost = self.deals_lost
 
-        funnel_conversion_rate: float | str
         funnel_conversion_rate = self.funnel_conversion_rate
 
         field_dict: dict[str, Any] = {}
@@ -72,12 +71,7 @@ class AnalyticsSalesConversionFunnelSummary:
 
         deals_lost = d.pop("deals_lost")
 
-        def _parse_funnel_conversion_rate(data: object) -> float | str:
-            return cast(float | str, data)
-
-        funnel_conversion_rate = _parse_funnel_conversion_rate(
-            d.pop("funnel_conversion_rate")
-        )
+        funnel_conversion_rate = d.pop("funnel_conversion_rate")
 
         analytics_sales_conversion_funnel_summary = cls(
             funnel_id=funnel_id,

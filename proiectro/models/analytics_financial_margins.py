@@ -42,17 +42,17 @@ class AnalyticsFinancialMargins:
         filter_type (None | str | Unset):
         filter_type_label (None | str | Unset):
         uncovered_currencies (list[str] | Unset):
-        gross_margin_percent (float | None | str | Unset):
-        contribution_margin_percent (float | None | str | Unset):
+        gross_margin_percent (None | str | Unset):
+        contribution_margin_percent (None | str | Unset):
         no_costs_recorded (bool | Unset):  Default: False.
         margins_by_product (list[AnalyticsMarginItem] | Unset):
         margins_by_customer (list[AnalyticsMarginItem] | Unset):
-        prev_gross_margin_pct (float | None | str | Unset):
-        prev_contribution_margin_pct (float | None | str | Unset):
-        gross_margin_change_pp (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
+        prev_gross_margin_pct (None | str | Unset):
+        prev_contribution_margin_pct (None | str | Unset):
+        gross_margin_change_pp (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+            against.
+        contribution_margin_change_pp (None | str | Unset): A percentage, or "new" when the prior period had nothing to
             compare against.
-        contribution_margin_change_pp (float | None | str | Unset): A percentage, or "new" when the prior period had
-            nothing to compare against.
     """
 
     currency: str
@@ -73,15 +73,15 @@ class AnalyticsFinancialMargins:
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
     uncovered_currencies: list[str] | Unset = UNSET
-    gross_margin_percent: float | None | str | Unset = UNSET
-    contribution_margin_percent: float | None | str | Unset = UNSET
+    gross_margin_percent: None | str | Unset = UNSET
+    contribution_margin_percent: None | str | Unset = UNSET
     no_costs_recorded: bool | Unset = False
     margins_by_product: list[AnalyticsMarginItem] | Unset = UNSET
     margins_by_customer: list[AnalyticsMarginItem] | Unset = UNSET
-    prev_gross_margin_pct: float | None | str | Unset = UNSET
-    prev_contribution_margin_pct: float | None | str | Unset = UNSET
-    gross_margin_change_pp: float | None | str | Unset = UNSET
-    contribution_margin_change_pp: float | None | str | Unset = UNSET
+    prev_gross_margin_pct: None | str | Unset = UNSET
+    prev_contribution_margin_pct: None | str | Unset = UNSET
+    gross_margin_change_pp: None | str | Unset = UNSET
+    contribution_margin_change_pp: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -193,13 +193,13 @@ class AnalyticsFinancialMargins:
         if not isinstance(self.uncovered_currencies, Unset):
             uncovered_currencies = self.uncovered_currencies
 
-        gross_margin_percent: float | None | str | Unset
+        gross_margin_percent: None | str | Unset
         if isinstance(self.gross_margin_percent, Unset):
             gross_margin_percent = UNSET
         else:
             gross_margin_percent = self.gross_margin_percent
 
-        contribution_margin_percent: float | None | str | Unset
+        contribution_margin_percent: None | str | Unset
         if isinstance(self.contribution_margin_percent, Unset):
             contribution_margin_percent = UNSET
         else:
@@ -221,25 +221,25 @@ class AnalyticsFinancialMargins:
                 margins_by_customer_item = margins_by_customer_item_data.to_dict()
                 margins_by_customer.append(margins_by_customer_item)
 
-        prev_gross_margin_pct: float | None | str | Unset
+        prev_gross_margin_pct: None | str | Unset
         if isinstance(self.prev_gross_margin_pct, Unset):
             prev_gross_margin_pct = UNSET
         else:
             prev_gross_margin_pct = self.prev_gross_margin_pct
 
-        prev_contribution_margin_pct: float | None | str | Unset
+        prev_contribution_margin_pct: None | str | Unset
         if isinstance(self.prev_contribution_margin_pct, Unset):
             prev_contribution_margin_pct = UNSET
         else:
             prev_contribution_margin_pct = self.prev_contribution_margin_pct
 
-        gross_margin_change_pp: float | None | str | Unset
+        gross_margin_change_pp: None | str | Unset
         if isinstance(self.gross_margin_change_pp, Unset):
             gross_margin_change_pp = UNSET
         else:
             gross_margin_change_pp = self.gross_margin_change_pp
 
-        contribution_margin_change_pp: float | None | str | Unset
+        contribution_margin_change_pp: None | str | Unset
         if isinstance(self.contribution_margin_change_pp, Unset):
             contribution_margin_change_pp = UNSET
         else:
@@ -490,25 +490,23 @@ class AnalyticsFinancialMargins:
 
         uncovered_currencies = cast(list[str], d.pop("uncovered_currencies", UNSET))
 
-        def _parse_gross_margin_percent(data: object) -> float | None | str | Unset:
+        def _parse_gross_margin_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         gross_margin_percent = _parse_gross_margin_percent(
             d.pop("gross_margin_percent", UNSET)
         )
 
-        def _parse_contribution_margin_percent(
-            data: object,
-        ) -> float | None | str | Unset:
+        def _parse_contribution_margin_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         contribution_margin_percent = _parse_contribution_margin_percent(
             d.pop("contribution_margin_percent", UNSET)
@@ -538,49 +536,45 @@ class AnalyticsFinancialMargins:
 
                 margins_by_customer.append(margins_by_customer_item)
 
-        def _parse_prev_gross_margin_pct(data: object) -> float | None | str | Unset:
+        def _parse_prev_gross_margin_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         prev_gross_margin_pct = _parse_prev_gross_margin_pct(
             d.pop("prev_gross_margin_pct", UNSET)
         )
 
-        def _parse_prev_contribution_margin_pct(
-            data: object,
-        ) -> float | None | str | Unset:
+        def _parse_prev_contribution_margin_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         prev_contribution_margin_pct = _parse_prev_contribution_margin_pct(
             d.pop("prev_contribution_margin_pct", UNSET)
         )
 
-        def _parse_gross_margin_change_pp(data: object) -> float | None | str | Unset:
+        def _parse_gross_margin_change_pp(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         gross_margin_change_pp = _parse_gross_margin_change_pp(
             d.pop("gross_margin_change_pp", UNSET)
         )
 
-        def _parse_contribution_margin_change_pp(
-            data: object,
-        ) -> float | None | str | Unset:
+        def _parse_contribution_margin_change_pp(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         contribution_margin_change_pp = _parse_contribution_margin_change_pp(
             d.pop("contribution_margin_change_pp", UNSET)

@@ -43,8 +43,8 @@ class AnalyticsFormsVolume:
         monthly_volume (list[AnalyticsFormsMonthItem] | Unset):
         total_submissions (int | Unset):  Default: 0.
         prev_total_submissions (int | None | Unset):
-        submissions_change_pct (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-            compare against.
+        submissions_change_pct (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+            against.
     """
 
     period: str | Unset = "YTD"
@@ -66,7 +66,7 @@ class AnalyticsFormsVolume:
     monthly_volume: list[AnalyticsFormsMonthItem] | Unset = UNSET
     total_submissions: int | Unset = 0
     prev_total_submissions: int | None | Unset = UNSET
-    submissions_change_pct: float | None | str | Unset = UNSET
+    submissions_change_pct: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -187,7 +187,7 @@ class AnalyticsFormsVolume:
         else:
             prev_total_submissions = self.prev_total_submissions
 
-        submissions_change_pct: float | None | str | Unset
+        submissions_change_pct: None | str | Unset
         if isinstance(self.submissions_change_pct, Unset):
             submissions_change_pct = UNSET
         else:
@@ -442,12 +442,12 @@ class AnalyticsFormsVolume:
             d.pop("prev_total_submissions", UNSET)
         )
 
-        def _parse_submissions_change_pct(data: object) -> float | None | str | Unset:
+        def _parse_submissions_change_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         submissions_change_pct = _parse_submissions_change_pct(
             d.pop("submissions_change_pct", UNSET)

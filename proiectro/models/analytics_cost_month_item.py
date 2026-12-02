@@ -17,33 +17,33 @@ class AnalyticsCostMonthItem:
 
     Attributes:
         month (str):
-        direct (float | None | str | Unset):
-        overhead (float | None | str | Unset):
-        total (float | None | str | Unset):
+        direct (None | str | Unset):
+        overhead (None | str | Unset):
+        total (None | str | Unset):
     """
 
     month: str
-    direct: float | None | str | Unset = UNSET
-    overhead: float | None | str | Unset = UNSET
-    total: float | None | str | Unset = UNSET
+    direct: None | str | Unset = UNSET
+    overhead: None | str | Unset = UNSET
+    total: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         month = self.month
 
-        direct: float | None | str | Unset
+        direct: None | str | Unset
         if isinstance(self.direct, Unset):
             direct = UNSET
         else:
             direct = self.direct
 
-        overhead: float | None | str | Unset
+        overhead: None | str | Unset
         if isinstance(self.overhead, Unset):
             overhead = UNSET
         else:
             overhead = self.overhead
 
-        total: float | None | str | Unset
+        total: None | str | Unset
         if isinstance(self.total, Unset):
             total = UNSET
         else:
@@ -70,30 +70,30 @@ class AnalyticsCostMonthItem:
         d = dict(src_dict)
         month = d.pop("month")
 
-        def _parse_direct(data: object) -> float | None | str | Unset:
+        def _parse_direct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         direct = _parse_direct(d.pop("direct", UNSET))
 
-        def _parse_overhead(data: object) -> float | None | str | Unset:
+        def _parse_overhead(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         overhead = _parse_overhead(d.pop("overhead", UNSET))
 
-        def _parse_total(data: object) -> float | None | str | Unset:
+        def _parse_total(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total = _parse_total(d.pop("total", UNSET))
 

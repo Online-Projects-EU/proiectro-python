@@ -24,11 +24,11 @@ class AnalyticsSalesConversionStage:
         deals_advanced (int):
         deals_lost (int):
         deals_stalled (int):
-        conversion_rate (float | str):
+        conversion_rate (str):
         avg_days_in_stage (int):
-        prev_conversion_rate (float | None | str | Unset):
-        conversion_rate_change (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-            compare against.
+        prev_conversion_rate (None | str | Unset):
+        conversion_rate_change (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+            against.
     """
 
     stage_id: str
@@ -39,10 +39,10 @@ class AnalyticsSalesConversionStage:
     deals_advanced: int
     deals_lost: int
     deals_stalled: int
-    conversion_rate: float | str
+    conversion_rate: str
     avg_days_in_stage: int
-    prev_conversion_rate: float | None | str | Unset = UNSET
-    conversion_rate_change: float | None | str | Unset = UNSET
+    prev_conversion_rate: None | str | Unset = UNSET
+    conversion_rate_change: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -62,18 +62,17 @@ class AnalyticsSalesConversionStage:
 
         deals_stalled = self.deals_stalled
 
-        conversion_rate: float | str
         conversion_rate = self.conversion_rate
 
         avg_days_in_stage = self.avg_days_in_stage
 
-        prev_conversion_rate: float | None | str | Unset
+        prev_conversion_rate: None | str | Unset
         if isinstance(self.prev_conversion_rate, Unset):
             prev_conversion_rate = UNSET
         else:
             prev_conversion_rate = self.prev_conversion_rate
 
-        conversion_rate_change: float | None | str | Unset
+        conversion_rate_change: None | str | Unset
         if isinstance(self.conversion_rate_change, Unset):
             conversion_rate_change = UNSET
         else:
@@ -121,30 +120,27 @@ class AnalyticsSalesConversionStage:
 
         deals_stalled = d.pop("deals_stalled")
 
-        def _parse_conversion_rate(data: object) -> float | str:
-            return cast(float | str, data)
-
-        conversion_rate = _parse_conversion_rate(d.pop("conversion_rate"))
+        conversion_rate = d.pop("conversion_rate")
 
         avg_days_in_stage = d.pop("avg_days_in_stage")
 
-        def _parse_prev_conversion_rate(data: object) -> float | None | str | Unset:
+        def _parse_prev_conversion_rate(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         prev_conversion_rate = _parse_prev_conversion_rate(
             d.pop("prev_conversion_rate", UNSET)
         )
 
-        def _parse_conversion_rate_change(data: object) -> float | None | str | Unset:
+        def _parse_conversion_rate_change(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         conversion_rate_change = _parse_conversion_rate_change(
             d.pop("conversion_rate_change", UNSET)

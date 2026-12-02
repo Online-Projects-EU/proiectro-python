@@ -29,7 +29,7 @@ class FunnelWonProposals:
         currency_symbol (str):
         has_mixed_currencies (bool):
         stage_type (str):
-        total_value (float | None | str | Unset):
+        total_value (None | str | Unset):
         currency_breakdown (FunnelWonProposalsCurrencyBreakdownType0 | None | Unset):
     """
 
@@ -40,7 +40,7 @@ class FunnelWonProposals:
     currency_symbol: str
     has_mixed_currencies: bool
     stage_type: str
-    total_value: float | None | str | Unset = UNSET
+    total_value: None | str | Unset = UNSET
     currency_breakdown: FunnelWonProposalsCurrencyBreakdownType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -66,7 +66,7 @@ class FunnelWonProposals:
 
         stage_type = self.stage_type
 
-        total_value: float | None | str | Unset
+        total_value: None | str | Unset
         if isinstance(self.total_value, Unset):
             total_value = UNSET
         else:
@@ -129,12 +129,12 @@ class FunnelWonProposals:
 
         stage_type = d.pop("stage_type")
 
-        def _parse_total_value(data: object) -> float | None | str | Unset:
+        def _parse_total_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_value = _parse_total_value(d.pop("total_value", UNSET))
 

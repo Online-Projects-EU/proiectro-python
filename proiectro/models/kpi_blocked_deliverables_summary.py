@@ -20,6 +20,7 @@ class KPIBlockedDeliverablesSummary:
         blocked_count (str | Unset):  Default: '0'.
         customer_pending_count (str | Unset):  Default: '0'.
         rejected_count (str | Unset):  Default: '0'.
+        stuck_days (str | Unset):  Default: '0'.
     """
 
     description: str | Unset = ""
@@ -27,6 +28,7 @@ class KPIBlockedDeliverablesSummary:
     blocked_count: str | Unset = "0"
     customer_pending_count: str | Unset = "0"
     rejected_count: str | Unset = "0"
+    stuck_days: str | Unset = "0"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +41,8 @@ class KPIBlockedDeliverablesSummary:
         customer_pending_count = self.customer_pending_count
 
         rejected_count = self.rejected_count
+
+        stuck_days = self.stuck_days
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,6 +57,8 @@ class KPIBlockedDeliverablesSummary:
             field_dict["customerPendingCount"] = customer_pending_count
         if rejected_count is not UNSET:
             field_dict["rejectedCount"] = rejected_count
+        if stuck_days is not UNSET:
+            field_dict["stuckDays"] = stuck_days
 
         return field_dict
 
@@ -69,12 +75,15 @@ class KPIBlockedDeliverablesSummary:
 
         rejected_count = d.pop("rejectedCount", UNSET)
 
+        stuck_days = d.pop("stuckDays", UNSET)
+
         kpi_blocked_deliverables_summary = cls(
             description=description,
             count=count,
             blocked_count=blocked_count,
             customer_pending_count=customer_pending_count,
             rejected_count=rejected_count,
+            stuck_days=stuck_days,
         )
 
         kpi_blocked_deliverables_summary.additional_properties = d

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -26,7 +26,7 @@ class TeamMemberSummarySchema:
         total_booked (float):
         total_available (float):
         total_display (str):
-        load_percentage (float | str):
+        load_percentage (str):
     """
 
     id: str
@@ -35,7 +35,7 @@ class TeamMemberSummarySchema:
     total_booked: float
     total_available: float
     total_display: str
-    load_percentage: float | str
+    load_percentage: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,7 +51,6 @@ class TeamMemberSummarySchema:
 
         total_display = self.total_display
 
-        load_percentage: float | str
         load_percentage = self.load_percentage
 
         field_dict: dict[str, Any] = {}
@@ -89,10 +88,7 @@ class TeamMemberSummarySchema:
 
         total_display = d.pop("total_display")
 
-        def _parse_load_percentage(data: object) -> float | str:
-            return cast(float | str, data)
-
-        load_percentage = _parse_load_percentage(d.pop("load_percentage"))
+        load_percentage = d.pop("load_percentage")
 
         team_member_summary_schema = cls(
             id=id,

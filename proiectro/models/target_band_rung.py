@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,17 +16,16 @@ class TargetBandRung:
 
         Attributes:
             name (str):
-            threshold_percent (float | str):
+            threshold_percent (str):
     """
 
     name: str
-    threshold_percent: float | str
+    threshold_percent: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        threshold_percent: float | str
         threshold_percent = self.threshold_percent
 
         field_dict: dict[str, Any] = {}
@@ -45,10 +44,7 @@ class TargetBandRung:
         d = dict(src_dict)
         name = d.pop("name")
 
-        def _parse_threshold_percent(data: object) -> float | str:
-            return cast(float | str, data)
-
-        threshold_percent = _parse_threshold_percent(d.pop("threshold_percent"))
+        threshold_percent = d.pop("threshold_percent")
 
         target_band_rung = cls(
             name=name,

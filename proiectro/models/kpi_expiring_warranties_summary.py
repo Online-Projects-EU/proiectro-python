@@ -19,12 +19,14 @@ class KPIExpiringWarrantiesSummary:
         count (str | Unset):  Default: '0'.
         customer_count (str | Unset):  Default: '0'.
         expiring_this_week (str | Unset):  Default: '0'.
+        expiring_days (str | Unset):  Default: '0'.
     """
 
     description: str | Unset = ""
     count: str | Unset = "0"
     customer_count: str | Unset = "0"
     expiring_this_week: str | Unset = "0"
+    expiring_days: str | Unset = "0"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,6 +37,8 @@ class KPIExpiringWarrantiesSummary:
         customer_count = self.customer_count
 
         expiring_this_week = self.expiring_this_week
+
+        expiring_days = self.expiring_days
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,6 +51,8 @@ class KPIExpiringWarrantiesSummary:
             field_dict["customerCount"] = customer_count
         if expiring_this_week is not UNSET:
             field_dict["expiringThisWeek"] = expiring_this_week
+        if expiring_days is not UNSET:
+            field_dict["expiringDays"] = expiring_days
 
         return field_dict
 
@@ -61,11 +67,14 @@ class KPIExpiringWarrantiesSummary:
 
         expiring_this_week = d.pop("expiringThisWeek", UNSET)
 
+        expiring_days = d.pop("expiringDays", UNSET)
+
         kpi_expiring_warranties_summary = cls(
             description=description,
             count=count,
             customer_count=customer_count,
             expiring_this_week=expiring_this_week,
+            expiring_days=expiring_days,
         )
 
         kpi_expiring_warranties_summary.additional_properties = d

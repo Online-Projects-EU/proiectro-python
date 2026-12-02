@@ -23,17 +23,17 @@ class AnalyticsTrendItem:
             name (str):
             trend (str):
             unit (str | Unset):  Default: ''.
-            current_value (float | None | str | Unset):
-            previous_value (float | None | str | Unset):
-            change_percent (float | None | str | Unset):
+            current_value (None | str | Unset):
+            previous_value (None | str | Unset):
+            change_percent (None | str | Unset):
     """
 
     name: str
     trend: str
     unit: str | Unset = ""
-    current_value: float | None | str | Unset = UNSET
-    previous_value: float | None | str | Unset = UNSET
-    change_percent: float | None | str | Unset = UNSET
+    current_value: None | str | Unset = UNSET
+    previous_value: None | str | Unset = UNSET
+    change_percent: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,19 +43,19 @@ class AnalyticsTrendItem:
 
         unit = self.unit
 
-        current_value: float | None | str | Unset
+        current_value: None | str | Unset
         if isinstance(self.current_value, Unset):
             current_value = UNSET
         else:
             current_value = self.current_value
 
-        previous_value: float | None | str | Unset
+        previous_value: None | str | Unset
         if isinstance(self.previous_value, Unset):
             previous_value = UNSET
         else:
             previous_value = self.previous_value
 
-        change_percent: float | None | str | Unset
+        change_percent: None | str | Unset
         if isinstance(self.change_percent, Unset):
             change_percent = UNSET
         else:
@@ -89,30 +89,30 @@ class AnalyticsTrendItem:
 
         unit = d.pop("unit", UNSET)
 
-        def _parse_current_value(data: object) -> float | None | str | Unset:
+        def _parse_current_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         current_value = _parse_current_value(d.pop("current_value", UNSET))
 
-        def _parse_previous_value(data: object) -> float | None | str | Unset:
+        def _parse_previous_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         previous_value = _parse_previous_value(d.pop("previous_value", UNSET))
 
-        def _parse_change_percent(data: object) -> float | None | str | Unset:
+        def _parse_change_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         change_percent = _parse_change_percent(d.pop("change_percent", UNSET))
 

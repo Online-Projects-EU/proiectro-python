@@ -23,6 +23,7 @@ class OutputLeadTeamRollupRow:
         today_count (int | Unset):  Default: 0.
         untriaged_count (int | Unset):  Default: 0.
         scheduled_count (int | Unset):  Default: 0.
+        stale_count (int | Unset):  Default: 0.
         converted_30d_count (int | Unset):  Default: 0.
     """
 
@@ -33,6 +34,7 @@ class OutputLeadTeamRollupRow:
     today_count: int | Unset = 0
     untriaged_count: int | Unset = 0
     scheduled_count: int | Unset = 0
+    stale_count: int | Unset = 0
     converted_30d_count: int | Unset = 0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -50,6 +52,8 @@ class OutputLeadTeamRollupRow:
         untriaged_count = self.untriaged_count
 
         scheduled_count = self.scheduled_count
+
+        stale_count = self.stale_count
 
         converted_30d_count = self.converted_30d_count
 
@@ -70,6 +74,8 @@ class OutputLeadTeamRollupRow:
             field_dict["untriaged_count"] = untriaged_count
         if scheduled_count is not UNSET:
             field_dict["scheduled_count"] = scheduled_count
+        if stale_count is not UNSET:
+            field_dict["stale_count"] = stale_count
         if converted_30d_count is not UNSET:
             field_dict["converted_30d_count"] = converted_30d_count
 
@@ -92,6 +98,8 @@ class OutputLeadTeamRollupRow:
 
         scheduled_count = d.pop("scheduled_count", UNSET)
 
+        stale_count = d.pop("stale_count", UNSET)
+
         converted_30d_count = d.pop("converted_30d_count", UNSET)
 
         output_lead_team_rollup_row = cls(
@@ -102,6 +110,7 @@ class OutputLeadTeamRollupRow:
             today_count=today_count,
             untriaged_count=untriaged_count,
             scheduled_count=scheduled_count,
+            stale_count=stale_count,
             converted_30d_count=converted_30d_count,
         )
 

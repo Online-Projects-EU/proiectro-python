@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -27,8 +27,8 @@ class ProposalListItem:
         stage (str):
         created_at (datetime.datetime):
         updated_at (datetime.datetime):
-        internal_costs (float | str):
-        external_value (float | str):
+        internal_costs (str):
+        external_value (str):
         currency (str):
         currency_symbol (str):
         tenant_path (str):
@@ -41,8 +41,8 @@ class ProposalListItem:
     stage: str
     created_at: datetime.datetime
     updated_at: datetime.datetime
-    internal_costs: float | str
-    external_value: float | str
+    internal_costs: str
+    external_value: str
     currency: str
     currency_symbol: str
     tenant_path: str
@@ -62,10 +62,8 @@ class ProposalListItem:
 
         updated_at = self.updated_at.isoformat()
 
-        internal_costs: float | str
         internal_costs = self.internal_costs
 
-        external_value: float | str
         external_value = self.external_value
 
         currency = self.currency
@@ -120,15 +118,9 @@ class ProposalListItem:
 
         updated_at = isoparse(d.pop("updated_at"))
 
-        def _parse_internal_costs(data: object) -> float | str:
-            return cast(float | str, data)
+        internal_costs = d.pop("internal_costs")
 
-        internal_costs = _parse_internal_costs(d.pop("internal_costs"))
-
-        def _parse_external_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        external_value = _parse_external_value(d.pop("external_value"))
+        external_value = d.pop("external_value")
 
         currency = d.pop("currency")
 

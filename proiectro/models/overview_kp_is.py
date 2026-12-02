@@ -65,11 +65,11 @@ class OverviewKPIs:
             filter_category_label (None | str | Unset):
             filter_type (None | str | Unset):
             filter_type_label (None | str | Unset):
-            new_customers_change_percent (float | None | str | Unset):
-            won_revenue (float | None | str | Unset):
-            won_revenue_previous (float | None | str | Unset):
-            won_revenue_change_percent (float | None | str | Unset):
-            projects_started_change_percent (float | None | str | Unset):
+            new_customers_change_percent (None | str | Unset):
+            won_revenue (None | str | Unset):
+            won_revenue_previous (None | str | Unset):
+            won_revenue_change_percent (None | str | Unset):
+            projects_started_change_percent (None | str | Unset):
     """
 
     currency: str
@@ -106,11 +106,11 @@ class OverviewKPIs:
     filter_category_label: None | str | Unset = UNSET
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
-    new_customers_change_percent: float | None | str | Unset = UNSET
-    won_revenue: float | None | str | Unset = UNSET
-    won_revenue_previous: float | None | str | Unset = UNSET
-    won_revenue_change_percent: float | None | str | Unset = UNSET
-    projects_started_change_percent: float | None | str | Unset = UNSET
+    new_customers_change_percent: None | str | Unset = UNSET
+    won_revenue: None | str | Unset = UNSET
+    won_revenue_previous: None | str | Unset = UNSET
+    won_revenue_change_percent: None | str | Unset = UNSET
+    projects_started_change_percent: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -252,31 +252,31 @@ class OverviewKPIs:
         else:
             filter_type_label = self.filter_type_label
 
-        new_customers_change_percent: float | None | str | Unset
+        new_customers_change_percent: None | str | Unset
         if isinstance(self.new_customers_change_percent, Unset):
             new_customers_change_percent = UNSET
         else:
             new_customers_change_percent = self.new_customers_change_percent
 
-        won_revenue: float | None | str | Unset
+        won_revenue: None | str | Unset
         if isinstance(self.won_revenue, Unset):
             won_revenue = UNSET
         else:
             won_revenue = self.won_revenue
 
-        won_revenue_previous: float | None | str | Unset
+        won_revenue_previous: None | str | Unset
         if isinstance(self.won_revenue_previous, Unset):
             won_revenue_previous = UNSET
         else:
             won_revenue_previous = self.won_revenue_previous
 
-        won_revenue_change_percent: float | None | str | Unset
+        won_revenue_change_percent: None | str | Unset
         if isinstance(self.won_revenue_change_percent, Unset):
             won_revenue_change_percent = UNSET
         else:
             won_revenue_change_percent = self.won_revenue_change_percent
 
-        projects_started_change_percent: float | None | str | Unset
+        projects_started_change_percent: None | str | Unset
         if isinstance(self.projects_started_change_percent, Unset):
             projects_started_change_percent = UNSET
         else:
@@ -567,60 +567,54 @@ class OverviewKPIs:
 
         filter_type_label = _parse_filter_type_label(d.pop("filter_type_label", UNSET))
 
-        def _parse_new_customers_change_percent(
-            data: object,
-        ) -> float | None | str | Unset:
+        def _parse_new_customers_change_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         new_customers_change_percent = _parse_new_customers_change_percent(
             d.pop("new_customers_change_percent", UNSET)
         )
 
-        def _parse_won_revenue(data: object) -> float | None | str | Unset:
+        def _parse_won_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         won_revenue = _parse_won_revenue(d.pop("won_revenue", UNSET))
 
-        def _parse_won_revenue_previous(data: object) -> float | None | str | Unset:
+        def _parse_won_revenue_previous(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         won_revenue_previous = _parse_won_revenue_previous(
             d.pop("won_revenue_previous", UNSET)
         )
 
-        def _parse_won_revenue_change_percent(
-            data: object,
-        ) -> float | None | str | Unset:
+        def _parse_won_revenue_change_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         won_revenue_change_percent = _parse_won_revenue_change_percent(
             d.pop("won_revenue_change_percent", UNSET)
         )
 
-        def _parse_projects_started_change_percent(
-            data: object,
-        ) -> float | None | str | Unset:
+        def _parse_projects_started_change_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         projects_started_change_percent = _parse_projects_started_change_percent(
             d.pop("projects_started_change_percent", UNSET)

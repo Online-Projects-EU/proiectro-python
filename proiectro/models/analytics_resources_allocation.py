@@ -43,7 +43,7 @@ class AnalyticsResourcesAllocation:
         filter_category_label (None | str | Unset):
         filter_type (None | str | Unset):
         filter_type_label (None | str | Unset):
-        allocation_efficiency (float | None | str | Unset):
+        allocation_efficiency (None | str | Unset):
         allocation_by_project (list[AnalyticsAllocationItem] | Unset):
         allocation_by_client (list[AnalyticsAllocationItem] | Unset):
     """
@@ -67,7 +67,7 @@ class AnalyticsResourcesAllocation:
     filter_category_label: None | str | Unset = UNSET
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
-    allocation_efficiency: float | None | str | Unset = UNSET
+    allocation_efficiency: None | str | Unset = UNSET
     allocation_by_project: list[AnalyticsAllocationItem] | Unset = UNSET
     allocation_by_client: list[AnalyticsAllocationItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -181,7 +181,7 @@ class AnalyticsResourcesAllocation:
         else:
             filter_type_label = self.filter_type_label
 
-        allocation_efficiency: float | None | str | Unset
+        allocation_efficiency: None | str | Unset
         if isinstance(self.allocation_efficiency, Unset):
             allocation_efficiency = UNSET
         else:
@@ -436,12 +436,12 @@ class AnalyticsResourcesAllocation:
 
         filter_type_label = _parse_filter_type_label(d.pop("filter_type_label", UNSET))
 
-        def _parse_allocation_efficiency(data: object) -> float | None | str | Unset:
+        def _parse_allocation_efficiency(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         allocation_efficiency = _parse_allocation_efficiency(
             d.pop("allocation_efficiency", UNSET)

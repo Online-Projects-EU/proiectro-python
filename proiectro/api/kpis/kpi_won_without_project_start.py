@@ -15,13 +15,18 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     tenant_path: str,
     *,
-    days_since_won_gte: int | Unset = 7,
+    idle_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    params["days_since_won_gte"] = days_since_won_gte
+    json_idle_days: int | None | Unset
+    if isinstance(idle_days, Unset):
+        json_idle_days = UNSET
+    else:
+        json_idle_days = idle_days
+    params["idle_days"] = json_idle_days
 
     params["include_items"] = include_items
 
@@ -67,14 +72,14 @@ def sync_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_since_won_gte: int | Unset = 7,
+    idle_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIWonWithoutProjectStart]:
     """Kpi Won Without Project Start
 
     Args:
         tenant_path (str):
-        days_since_won_gte (int | Unset):  Default: 7.
+        idle_days (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -87,7 +92,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        days_since_won_gte=days_since_won_gte,
+        idle_days=idle_days,
         include_items=include_items,
     )
 
@@ -102,14 +107,14 @@ def sync(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_since_won_gte: int | Unset = 7,
+    idle_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIWonWithoutProjectStart | None:
     """Kpi Won Without Project Start
 
     Args:
         tenant_path (str):
-        days_since_won_gte (int | Unset):  Default: 7.
+        idle_days (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -123,7 +128,7 @@ def sync(
     return sync_detailed(
         tenant_path=tenant_path,
         client=client,
-        days_since_won_gte=days_since_won_gte,
+        idle_days=idle_days,
         include_items=include_items,
     ).parsed
 
@@ -132,14 +137,14 @@ async def asyncio_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_since_won_gte: int | Unset = 7,
+    idle_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIWonWithoutProjectStart]:
     """Kpi Won Without Project Start
 
     Args:
         tenant_path (str):
-        days_since_won_gte (int | Unset):  Default: 7.
+        idle_days (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -152,7 +157,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        days_since_won_gte=days_since_won_gte,
+        idle_days=idle_days,
         include_items=include_items,
     )
 
@@ -165,14 +170,14 @@ async def asyncio(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_since_won_gte: int | Unset = 7,
+    idle_days: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIWonWithoutProjectStart | None:
     """Kpi Won Without Project Start
 
     Args:
         tenant_path (str):
-        days_since_won_gte (int | Unset):  Default: 7.
+        idle_days (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -187,7 +192,7 @@ async def asyncio(
         await asyncio_detailed(
             tenant_path=tenant_path,
             client=client,
-            days_since_won_gte=days_since_won_gte,
+            idle_days=idle_days,
             include_items=include_items,
         )
     ).parsed

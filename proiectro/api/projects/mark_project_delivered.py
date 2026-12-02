@@ -16,7 +16,7 @@ def _get_kwargs(
     tenant_path: str,
     project_id: str,
     *,
-    body: MarkProjectDelivered | Unset = UNSET,
+    body: MarkProjectDelivered | None | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -28,8 +28,10 @@ def _get_kwargs(
         ),
     }
 
-    if not isinstance(body, Unset):
+    if isinstance(body, MarkProjectDelivered):
         _kwargs["json"] = body.to_dict()
+    else:
+        _kwargs["json"] = body
 
     headers["Content-Type"] = "application/json"
 
@@ -92,7 +94,7 @@ def sync_detailed(
     project_id: str,
     *,
     client: AuthenticatedClient,
-    body: MarkProjectDelivered | Unset = UNSET,
+    body: MarkProjectDelivered | None | Unset = UNSET,
 ) -> Response[APIResponse | PydanticDetail]:
     """Mark Project Delivered
 
@@ -102,7 +104,7 @@ def sync_detailed(
     Args:
         tenant_path (str):
         project_id (str):
-        body (MarkProjectDelivered | Unset): Input schema for marking a project delivered
+        body (MarkProjectDelivered | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -130,7 +132,7 @@ def sync(
     project_id: str,
     *,
     client: AuthenticatedClient,
-    body: MarkProjectDelivered | Unset = UNSET,
+    body: MarkProjectDelivered | None | Unset = UNSET,
 ) -> APIResponse | PydanticDetail | None:
     """Mark Project Delivered
 
@@ -140,7 +142,7 @@ def sync(
     Args:
         tenant_path (str):
         project_id (str):
-        body (MarkProjectDelivered | Unset): Input schema for marking a project delivered
+        body (MarkProjectDelivered | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -163,7 +165,7 @@ async def asyncio_detailed(
     project_id: str,
     *,
     client: AuthenticatedClient,
-    body: MarkProjectDelivered | Unset = UNSET,
+    body: MarkProjectDelivered | None | Unset = UNSET,
 ) -> Response[APIResponse | PydanticDetail]:
     """Mark Project Delivered
 
@@ -173,7 +175,7 @@ async def asyncio_detailed(
     Args:
         tenant_path (str):
         project_id (str):
-        body (MarkProjectDelivered | Unset): Input schema for marking a project delivered
+        body (MarkProjectDelivered | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -199,7 +201,7 @@ async def asyncio(
     project_id: str,
     *,
     client: AuthenticatedClient,
-    body: MarkProjectDelivered | Unset = UNSET,
+    body: MarkProjectDelivered | None | Unset = UNSET,
 ) -> APIResponse | PydanticDetail | None:
     """Mark Project Delivered
 
@@ -209,7 +211,7 @@ async def asyncio(
     Args:
         tenant_path (str):
         project_id (str):
-        body (MarkProjectDelivered | Unset): Input schema for marking a project delivered
+        body (MarkProjectDelivered | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

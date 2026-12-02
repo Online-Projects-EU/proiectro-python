@@ -42,23 +42,23 @@ class AnalyticsFinancialRevenue:
         filter_category_label (None | str | Unset):
         filter_type (None | str | Unset):
         filter_type_label (None | str | Unset):
-        total_revenue (float | None | str | Unset):
-        recurring_revenue (float | None | str | Unset):
-        one_time_revenue (float | None | str | Unset):
-        recurring_percent (float | None | str | Unset):
-        one_time_percent (float | None | str | Unset):
+        total_revenue (None | str | Unset):
+        recurring_revenue (None | str | Unset):
+        one_time_revenue (None | str | Unset):
+        recurring_percent (None | str | Unset):
+        one_time_percent (None | str | Unset):
         uncovered_currencies (list[str] | Unset):
         revenue_by_category (list[AnalyticsRevenueCategoryItem] | Unset):
         monthly_trend (list[AnalyticsRevenueMonthItem] | Unset):
-        prev_total_revenue (float | None | str | Unset):
-        prev_recurring_revenue (float | None | str | Unset):
-        prev_one_time_revenue (float | None | str | Unset):
-        total_change_pct (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-            compare against.
-        recurring_change_pct (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-            compare against.
-        one_time_change_pct (float | None | str | Unset): A percentage, or "new" when the prior period had nothing to
-            compare against.
+        prev_total_revenue (None | str | Unset):
+        prev_recurring_revenue (None | str | Unset):
+        prev_one_time_revenue (None | str | Unset):
+        total_change_pct (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+            against.
+        recurring_change_pct (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+            against.
+        one_time_change_pct (None | str | Unset): A percentage, or "new" when the prior period had nothing to compare
+            against.
     """
 
     currency: str
@@ -78,20 +78,20 @@ class AnalyticsFinancialRevenue:
     filter_category_label: None | str | Unset = UNSET
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
-    total_revenue: float | None | str | Unset = UNSET
-    recurring_revenue: float | None | str | Unset = UNSET
-    one_time_revenue: float | None | str | Unset = UNSET
-    recurring_percent: float | None | str | Unset = UNSET
-    one_time_percent: float | None | str | Unset = UNSET
+    total_revenue: None | str | Unset = UNSET
+    recurring_revenue: None | str | Unset = UNSET
+    one_time_revenue: None | str | Unset = UNSET
+    recurring_percent: None | str | Unset = UNSET
+    one_time_percent: None | str | Unset = UNSET
     uncovered_currencies: list[str] | Unset = UNSET
     revenue_by_category: list[AnalyticsRevenueCategoryItem] | Unset = UNSET
     monthly_trend: list[AnalyticsRevenueMonthItem] | Unset = UNSET
-    prev_total_revenue: float | None | str | Unset = UNSET
-    prev_recurring_revenue: float | None | str | Unset = UNSET
-    prev_one_time_revenue: float | None | str | Unset = UNSET
-    total_change_pct: float | None | str | Unset = UNSET
-    recurring_change_pct: float | None | str | Unset = UNSET
-    one_time_change_pct: float | None | str | Unset = UNSET
+    prev_total_revenue: None | str | Unset = UNSET
+    prev_recurring_revenue: None | str | Unset = UNSET
+    prev_one_time_revenue: None | str | Unset = UNSET
+    total_change_pct: None | str | Unset = UNSET
+    recurring_change_pct: None | str | Unset = UNSET
+    one_time_change_pct: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -199,31 +199,31 @@ class AnalyticsFinancialRevenue:
         else:
             filter_type_label = self.filter_type_label
 
-        total_revenue: float | None | str | Unset
+        total_revenue: None | str | Unset
         if isinstance(self.total_revenue, Unset):
             total_revenue = UNSET
         else:
             total_revenue = self.total_revenue
 
-        recurring_revenue: float | None | str | Unset
+        recurring_revenue: None | str | Unset
         if isinstance(self.recurring_revenue, Unset):
             recurring_revenue = UNSET
         else:
             recurring_revenue = self.recurring_revenue
 
-        one_time_revenue: float | None | str | Unset
+        one_time_revenue: None | str | Unset
         if isinstance(self.one_time_revenue, Unset):
             one_time_revenue = UNSET
         else:
             one_time_revenue = self.one_time_revenue
 
-        recurring_percent: float | None | str | Unset
+        recurring_percent: None | str | Unset
         if isinstance(self.recurring_percent, Unset):
             recurring_percent = UNSET
         else:
             recurring_percent = self.recurring_percent
 
-        one_time_percent: float | None | str | Unset
+        one_time_percent: None | str | Unset
         if isinstance(self.one_time_percent, Unset):
             one_time_percent = UNSET
         else:
@@ -247,37 +247,37 @@ class AnalyticsFinancialRevenue:
                 monthly_trend_item = monthly_trend_item_data.to_dict()
                 monthly_trend.append(monthly_trend_item)
 
-        prev_total_revenue: float | None | str | Unset
+        prev_total_revenue: None | str | Unset
         if isinstance(self.prev_total_revenue, Unset):
             prev_total_revenue = UNSET
         else:
             prev_total_revenue = self.prev_total_revenue
 
-        prev_recurring_revenue: float | None | str | Unset
+        prev_recurring_revenue: None | str | Unset
         if isinstance(self.prev_recurring_revenue, Unset):
             prev_recurring_revenue = UNSET
         else:
             prev_recurring_revenue = self.prev_recurring_revenue
 
-        prev_one_time_revenue: float | None | str | Unset
+        prev_one_time_revenue: None | str | Unset
         if isinstance(self.prev_one_time_revenue, Unset):
             prev_one_time_revenue = UNSET
         else:
             prev_one_time_revenue = self.prev_one_time_revenue
 
-        total_change_pct: float | None | str | Unset
+        total_change_pct: None | str | Unset
         if isinstance(self.total_change_pct, Unset):
             total_change_pct = UNSET
         else:
             total_change_pct = self.total_change_pct
 
-        recurring_change_pct: float | None | str | Unset
+        recurring_change_pct: None | str | Unset
         if isinstance(self.recurring_change_pct, Unset):
             recurring_change_pct = UNSET
         else:
             recurring_change_pct = self.recurring_change_pct
 
-        one_time_change_pct: float | None | str | Unset
+        one_time_change_pct: None | str | Unset
         if isinstance(self.one_time_change_pct, Unset):
             one_time_change_pct = UNSET
         else:
@@ -537,48 +537,48 @@ class AnalyticsFinancialRevenue:
 
         filter_type_label = _parse_filter_type_label(d.pop("filter_type_label", UNSET))
 
-        def _parse_total_revenue(data: object) -> float | None | str | Unset:
+        def _parse_total_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_revenue = _parse_total_revenue(d.pop("total_revenue", UNSET))
 
-        def _parse_recurring_revenue(data: object) -> float | None | str | Unset:
+        def _parse_recurring_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         recurring_revenue = _parse_recurring_revenue(d.pop("recurring_revenue", UNSET))
 
-        def _parse_one_time_revenue(data: object) -> float | None | str | Unset:
+        def _parse_one_time_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         one_time_revenue = _parse_one_time_revenue(d.pop("one_time_revenue", UNSET))
 
-        def _parse_recurring_percent(data: object) -> float | None | str | Unset:
+        def _parse_recurring_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         recurring_percent = _parse_recurring_percent(d.pop("recurring_percent", UNSET))
 
-        def _parse_one_time_percent(data: object) -> float | None | str | Unset:
+        def _parse_one_time_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         one_time_percent = _parse_one_time_percent(d.pop("one_time_percent", UNSET))
 
@@ -606,65 +606,65 @@ class AnalyticsFinancialRevenue:
 
                 monthly_trend.append(monthly_trend_item)
 
-        def _parse_prev_total_revenue(data: object) -> float | None | str | Unset:
+        def _parse_prev_total_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         prev_total_revenue = _parse_prev_total_revenue(
             d.pop("prev_total_revenue", UNSET)
         )
 
-        def _parse_prev_recurring_revenue(data: object) -> float | None | str | Unset:
+        def _parse_prev_recurring_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         prev_recurring_revenue = _parse_prev_recurring_revenue(
             d.pop("prev_recurring_revenue", UNSET)
         )
 
-        def _parse_prev_one_time_revenue(data: object) -> float | None | str | Unset:
+        def _parse_prev_one_time_revenue(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         prev_one_time_revenue = _parse_prev_one_time_revenue(
             d.pop("prev_one_time_revenue", UNSET)
         )
 
-        def _parse_total_change_pct(data: object) -> float | None | str | Unset:
+        def _parse_total_change_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_change_pct = _parse_total_change_pct(d.pop("total_change_pct", UNSET))
 
-        def _parse_recurring_change_pct(data: object) -> float | None | str | Unset:
+        def _parse_recurring_change_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         recurring_change_pct = _parse_recurring_change_pct(
             d.pop("recurring_change_pct", UNSET)
         )
 
-        def _parse_one_time_change_pct(data: object) -> float | None | str | Unset:
+        def _parse_one_time_change_pct(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         one_time_change_pct = _parse_one_time_change_pct(
             d.pop("one_time_change_pct", UNSET)

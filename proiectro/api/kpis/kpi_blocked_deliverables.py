@@ -13,14 +13,19 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     tenant_path: str,
     *,
-    stuck_days_gte: int | Unset = 3,
+    stuck_days_gte: int | None | Unset = UNSET,
     project_id: None | str | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    params["stuck_days_gte"] = stuck_days_gte
+    json_stuck_days_gte: int | None | Unset
+    if isinstance(stuck_days_gte, Unset):
+        json_stuck_days_gte = UNSET
+    else:
+        json_stuck_days_gte = stuck_days_gte
+    params["stuck_days_gte"] = json_stuck_days_gte
 
     json_project_id: None | str | Unset
     if isinstance(project_id, Unset):
@@ -73,7 +78,7 @@ def sync_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    stuck_days_gte: int | Unset = 3,
+    stuck_days_gte: int | None | Unset = UNSET,
     project_id: None | str | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIBlockedDeliverables]:
@@ -81,7 +86,7 @@ def sync_detailed(
 
     Args:
         tenant_path (str):
-        stuck_days_gte (int | Unset):  Default: 3.
+        stuck_days_gte (int | None | Unset):
         project_id (None | str | Unset):
         include_items (bool | Unset):  Default: False.
 
@@ -111,7 +116,7 @@ def sync(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    stuck_days_gte: int | Unset = 3,
+    stuck_days_gte: int | None | Unset = UNSET,
     project_id: None | str | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIBlockedDeliverables | None:
@@ -119,7 +124,7 @@ def sync(
 
     Args:
         tenant_path (str):
-        stuck_days_gte (int | Unset):  Default: 3.
+        stuck_days_gte (int | None | Unset):
         project_id (None | str | Unset):
         include_items (bool | Unset):  Default: False.
 
@@ -144,7 +149,7 @@ async def asyncio_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    stuck_days_gte: int | Unset = 3,
+    stuck_days_gte: int | None | Unset = UNSET,
     project_id: None | str | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIBlockedDeliverables]:
@@ -152,7 +157,7 @@ async def asyncio_detailed(
 
     Args:
         tenant_path (str):
-        stuck_days_gte (int | Unset):  Default: 3.
+        stuck_days_gte (int | None | Unset):
         project_id (None | str | Unset):
         include_items (bool | Unset):  Default: False.
 
@@ -180,7 +185,7 @@ async def asyncio(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    stuck_days_gte: int | Unset = 3,
+    stuck_days_gte: int | None | Unset = UNSET,
     project_id: None | str | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIBlockedDeliverables | None:
@@ -188,7 +193,7 @@ async def asyncio(
 
     Args:
         tenant_path (str):
-        stuck_days_gte (int | Unset):  Default: 3.
+        stuck_days_gte (int | None | Unset):
         project_id (None | str | Unset):
         include_items (bool | Unset):  Default: False.
 

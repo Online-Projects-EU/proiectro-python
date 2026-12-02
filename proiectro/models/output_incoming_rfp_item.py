@@ -20,8 +20,8 @@ class OutputIncomingRFPItem:
         name (str):
         category_display (str):
         currency_code (str):
-        budget_min (float | None | str):
-        budget_max (float | None | str):
+        budget_min (None | str):
+        budget_max (None | str):
         submission_deadline (datetime.date):
         status_display (str):
         issuer_name (str):
@@ -33,8 +33,8 @@ class OutputIncomingRFPItem:
     name: str
     category_display: str
     currency_code: str
-    budget_min: float | None | str
-    budget_max: float | None | str
+    budget_min: None | str
+    budget_max: None | str
     submission_deadline: datetime.date
     status_display: str
     issuer_name: str
@@ -51,10 +51,10 @@ class OutputIncomingRFPItem:
 
         currency_code = self.currency_code
 
-        budget_min: float | None | str
+        budget_min: None | str
         budget_min = self.budget_min
 
-        budget_max: float | None | str
+        budget_max: None | str
         budget_max = self.budget_max
 
         submission_deadline = self.submission_deadline.isoformat()
@@ -98,17 +98,17 @@ class OutputIncomingRFPItem:
 
         currency_code = d.pop("currency_code")
 
-        def _parse_budget_min(data: object) -> float | None | str:
+        def _parse_budget_min(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(float | None | str, data)
+            return cast(None | str, data)
 
         budget_min = _parse_budget_min(d.pop("budget_min"))
 
-        def _parse_budget_max(data: object) -> float | None | str:
+        def _parse_budget_max(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(float | None | str, data)
+            return cast(None | str, data)
 
         budget_max = _parse_budget_max(d.pop("budget_max"))
 

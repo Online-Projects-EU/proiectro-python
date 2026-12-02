@@ -13,18 +13,26 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     tenant_path: str,
     *,
-    days_since_update_gte: int | None | Unset = UNSET,
+    stale_days: int | None | Unset = UNSET,
+    min_value: None | str | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    json_days_since_update_gte: int | None | Unset
-    if isinstance(days_since_update_gte, Unset):
-        json_days_since_update_gte = UNSET
+    json_stale_days: int | None | Unset
+    if isinstance(stale_days, Unset):
+        json_stale_days = UNSET
     else:
-        json_days_since_update_gte = days_since_update_gte
-    params["days_since_update_gte"] = json_days_since_update_gte
+        json_stale_days = stale_days
+    params["stale_days"] = json_stale_days
+
+    json_min_value: None | str | Unset
+    if isinstance(min_value, Unset):
+        json_min_value = UNSET
+    else:
+        json_min_value = min_value
+    params["min_value"] = json_min_value
 
     params["include_items"] = include_items
 
@@ -70,14 +78,16 @@ def sync_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_since_update_gte: int | None | Unset = UNSET,
+    stale_days: int | None | Unset = UNSET,
+    min_value: None | str | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIStaleProposals]:
     """Kpi Stale Proposals
 
     Args:
         tenant_path (str):
-        days_since_update_gte (int | None | Unset):
+        stale_days (int | None | Unset):
+        min_value (None | str | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -90,7 +100,8 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        days_since_update_gte=days_since_update_gte,
+        stale_days=stale_days,
+        min_value=min_value,
         include_items=include_items,
     )
 
@@ -105,14 +116,16 @@ def sync(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_since_update_gte: int | None | Unset = UNSET,
+    stale_days: int | None | Unset = UNSET,
+    min_value: None | str | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIStaleProposals | None:
     """Kpi Stale Proposals
 
     Args:
         tenant_path (str):
-        days_since_update_gte (int | None | Unset):
+        stale_days (int | None | Unset):
+        min_value (None | str | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -126,7 +139,8 @@ def sync(
     return sync_detailed(
         tenant_path=tenant_path,
         client=client,
-        days_since_update_gte=days_since_update_gte,
+        stale_days=stale_days,
+        min_value=min_value,
         include_items=include_items,
     ).parsed
 
@@ -135,14 +149,16 @@ async def asyncio_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_since_update_gte: int | None | Unset = UNSET,
+    stale_days: int | None | Unset = UNSET,
+    min_value: None | str | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIStaleProposals]:
     """Kpi Stale Proposals
 
     Args:
         tenant_path (str):
-        days_since_update_gte (int | None | Unset):
+        stale_days (int | None | Unset):
+        min_value (None | str | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -155,7 +171,8 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        days_since_update_gte=days_since_update_gte,
+        stale_days=stale_days,
+        min_value=min_value,
         include_items=include_items,
     )
 
@@ -168,14 +185,16 @@ async def asyncio(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_since_update_gte: int | None | Unset = UNSET,
+    stale_days: int | None | Unset = UNSET,
+    min_value: None | str | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIStaleProposals | None:
     """Kpi Stale Proposals
 
     Args:
         tenant_path (str):
-        days_since_update_gte (int | None | Unset):
+        stale_days (int | None | Unset):
+        min_value (None | str | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -190,7 +209,8 @@ async def asyncio(
         await asyncio_detailed(
             tenant_path=tenant_path,
             client=client,
-            days_since_update_gte=days_since_update_gte,
+            stale_days=stale_days,
+            min_value=min_value,
             include_items=include_items,
         )
     ).parsed

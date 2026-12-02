@@ -31,13 +31,13 @@ class ResourcesKPIs:
 
         Attributes:
             horizon_days (int):
-            utilization_target_low (float | str):
-            utilization_target_high (float | str):
-            utilization_target_band (float | str):
+            utilization_target_low (str):
+            utilization_target_high (str):
+            utilization_target_band (str):
             utilization_status (str):
-            total_capacity_hours (float | str):
-            allocated_hours (float | str):
-            available_hours (float | str):
+            total_capacity_hours (str):
+            allocated_hours (str):
+            available_hours (str):
             capacity_status (str):
             total_resources (int):
             resources_overallocated (int):
@@ -62,18 +62,18 @@ class ResourcesKPIs:
             filter_category_label (None | str | Unset):
             filter_type (None | str | Unset):
             filter_type_label (None | str | Unset):
-            utilization_percent (float | None | str | Unset):
-            weeks_of_capacity (float | None | str | Unset):
+            utilization_percent (None | str | Unset):
+            weeks_of_capacity (None | str | Unset):
     """
 
     horizon_days: int
-    utilization_target_low: float | str
-    utilization_target_high: float | str
-    utilization_target_band: float | str
+    utilization_target_low: str
+    utilization_target_high: str
+    utilization_target_band: str
     utilization_status: str
-    total_capacity_hours: float | str
-    allocated_hours: float | str
-    available_hours: float | str
+    total_capacity_hours: str
+    allocated_hours: str
+    available_hours: str
     capacity_status: str
     total_resources: int
     resources_overallocated: int
@@ -98,31 +98,25 @@ class ResourcesKPIs:
     filter_category_label: None | str | Unset = UNSET
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
-    utilization_percent: float | None | str | Unset = UNSET
-    weeks_of_capacity: float | None | str | Unset = UNSET
+    utilization_percent: None | str | Unset = UNSET
+    weeks_of_capacity: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         horizon_days = self.horizon_days
 
-        utilization_target_low: float | str
         utilization_target_low = self.utilization_target_low
 
-        utilization_target_high: float | str
         utilization_target_high = self.utilization_target_high
 
-        utilization_target_band: float | str
         utilization_target_band = self.utilization_target_band
 
         utilization_status = self.utilization_status
 
-        total_capacity_hours: float | str
         total_capacity_hours = self.total_capacity_hours
 
-        allocated_hours: float | str
         allocated_hours = self.allocated_hours
 
-        available_hours: float | str
         available_hours = self.available_hours
 
         capacity_status = self.capacity_status
@@ -243,13 +237,13 @@ class ResourcesKPIs:
         else:
             filter_type_label = self.filter_type_label
 
-        utilization_percent: float | None | str | Unset
+        utilization_percent: None | str | Unset
         if isinstance(self.utilization_percent, Unset):
             utilization_percent = UNSET
         else:
             utilization_percent = self.utilization_percent
 
-        weeks_of_capacity: float | None | str | Unset
+        weeks_of_capacity: None | str | Unset
         if isinstance(self.weeks_of_capacity, Unset):
             weeks_of_capacity = UNSET
         else:
@@ -324,45 +318,19 @@ class ResourcesKPIs:
         d = dict(src_dict)
         horizon_days = d.pop("horizon_days")
 
-        def _parse_utilization_target_low(data: object) -> float | str:
-            return cast(float | str, data)
+        utilization_target_low = d.pop("utilization_target_low")
 
-        utilization_target_low = _parse_utilization_target_low(
-            d.pop("utilization_target_low")
-        )
+        utilization_target_high = d.pop("utilization_target_high")
 
-        def _parse_utilization_target_high(data: object) -> float | str:
-            return cast(float | str, data)
-
-        utilization_target_high = _parse_utilization_target_high(
-            d.pop("utilization_target_high")
-        )
-
-        def _parse_utilization_target_band(data: object) -> float | str:
-            return cast(float | str, data)
-
-        utilization_target_band = _parse_utilization_target_band(
-            d.pop("utilization_target_band")
-        )
+        utilization_target_band = d.pop("utilization_target_band")
 
         utilization_status = d.pop("utilization_status")
 
-        def _parse_total_capacity_hours(data: object) -> float | str:
-            return cast(float | str, data)
+        total_capacity_hours = d.pop("total_capacity_hours")
 
-        total_capacity_hours = _parse_total_capacity_hours(
-            d.pop("total_capacity_hours")
-        )
+        allocated_hours = d.pop("allocated_hours")
 
-        def _parse_allocated_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        allocated_hours = _parse_allocated_hours(d.pop("allocated_hours"))
-
-        def _parse_available_hours(data: object) -> float | str:
-            return cast(float | str, data)
-
-        available_hours = _parse_available_hours(d.pop("available_hours"))
+        available_hours = d.pop("available_hours")
 
         capacity_status = d.pop("capacity_status")
 
@@ -552,23 +520,23 @@ class ResourcesKPIs:
 
         filter_type_label = _parse_filter_type_label(d.pop("filter_type_label", UNSET))
 
-        def _parse_utilization_percent(data: object) -> float | None | str | Unset:
+        def _parse_utilization_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         utilization_percent = _parse_utilization_percent(
             d.pop("utilization_percent", UNSET)
         )
 
-        def _parse_weeks_of_capacity(data: object) -> float | None | str | Unset:
+        def _parse_weeks_of_capacity(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         weeks_of_capacity = _parse_weeks_of_capacity(d.pop("weeks_of_capacity", UNSET))
 

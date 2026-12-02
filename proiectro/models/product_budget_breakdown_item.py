@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -27,7 +27,7 @@ class ProductBudgetBreakdownItem:
             Use lifecycle_type with templatetags for styling (status_bg, status_text, status_icon, etc.)
         is_active (bool):
         cost_types (list[ProductCostTypeBreakdown]):
-        total_cost (float | str):
+        total_cost (str):
     """
 
     product_id: str
@@ -36,7 +36,7 @@ class ProductBudgetBreakdownItem:
     current_status: ProductStatusDetail
     is_active: bool
     cost_types: list[ProductCostTypeBreakdown]
-    total_cost: float | str
+    total_cost: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -55,7 +55,6 @@ class ProductBudgetBreakdownItem:
             cost_types_item = cost_types_item_data.to_dict()
             cost_types.append(cost_types_item)
 
-        total_cost: float | str
         total_cost = self.total_cost
 
         field_dict: dict[str, Any] = {}
@@ -97,10 +96,7 @@ class ProductBudgetBreakdownItem:
 
             cost_types.append(cost_types_item)
 
-        def _parse_total_cost(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_cost = _parse_total_cost(d.pop("total_cost"))
+        total_cost = d.pop("total_cost")
 
         product_budget_breakdown_item = cls(
             product_id=product_id,

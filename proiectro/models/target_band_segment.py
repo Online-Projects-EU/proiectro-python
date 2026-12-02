@@ -19,18 +19,17 @@ class TargetBandSegment:
     and on whether the person went past it, and a template cannot divide.
 
         Attributes:
-            width_pct (float | str):
+            width_pct (str):
             achieved (bool):
             name (None | str | Unset):
     """
 
-    width_pct: float | str
+    width_pct: str
     achieved: bool
     name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        width_pct: float | str
         width_pct = self.width_pct
 
         achieved = self.achieved
@@ -57,11 +56,7 @@ class TargetBandSegment:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-
-        def _parse_width_pct(data: object) -> float | str:
-            return cast(float | str, data)
-
-        width_pct = _parse_width_pct(d.pop("width_pct"))
+        width_pct = d.pop("width_pct")
 
         achieved = d.pop("achieved")
 

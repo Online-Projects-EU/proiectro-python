@@ -13,16 +13,26 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     tenant_path: str,
     *,
-    days_to_deadline_lte: int | Unset = 30,
-    max_completion_pct: int | Unset = 80,
+    days_to_deadline_lte: int | None | Unset = UNSET,
+    max_completion_pct: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    params["days_to_deadline_lte"] = days_to_deadline_lte
+    json_days_to_deadline_lte: int | None | Unset
+    if isinstance(days_to_deadline_lte, Unset):
+        json_days_to_deadline_lte = UNSET
+    else:
+        json_days_to_deadline_lte = days_to_deadline_lte
+    params["days_to_deadline_lte"] = json_days_to_deadline_lte
 
-    params["max_completion_pct"] = max_completion_pct
+    json_max_completion_pct: int | None | Unset
+    if isinstance(max_completion_pct, Unset):
+        json_max_completion_pct = UNSET
+    else:
+        json_max_completion_pct = max_completion_pct
+    params["max_completion_pct"] = json_max_completion_pct
 
     params["include_items"] = include_items
 
@@ -68,16 +78,16 @@ def sync_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_to_deadline_lte: int | Unset = 30,
-    max_completion_pct: int | Unset = 80,
+    days_to_deadline_lte: int | None | Unset = UNSET,
+    max_completion_pct: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIProjectsAtRisk]:
     """Kpi Projects At Risk
 
     Args:
         tenant_path (str):
-        days_to_deadline_lte (int | Unset):  Default: 30.
-        max_completion_pct (int | Unset):  Default: 80.
+        days_to_deadline_lte (int | None | Unset):
+        max_completion_pct (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -106,16 +116,16 @@ def sync(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_to_deadline_lte: int | Unset = 30,
-    max_completion_pct: int | Unset = 80,
+    days_to_deadline_lte: int | None | Unset = UNSET,
+    max_completion_pct: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIProjectsAtRisk | None:
     """Kpi Projects At Risk
 
     Args:
         tenant_path (str):
-        days_to_deadline_lte (int | Unset):  Default: 30.
-        max_completion_pct (int | Unset):  Default: 80.
+        days_to_deadline_lte (int | None | Unset):
+        max_completion_pct (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -139,16 +149,16 @@ async def asyncio_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_to_deadline_lte: int | Unset = 30,
-    max_completion_pct: int | Unset = 80,
+    days_to_deadline_lte: int | None | Unset = UNSET,
+    max_completion_pct: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> Response[OutputKPIProjectsAtRisk]:
     """Kpi Projects At Risk
 
     Args:
         tenant_path (str):
-        days_to_deadline_lte (int | Unset):  Default: 30.
-        max_completion_pct (int | Unset):  Default: 80.
+        days_to_deadline_lte (int | None | Unset):
+        max_completion_pct (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:
@@ -175,16 +185,16 @@ async def asyncio(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    days_to_deadline_lte: int | Unset = 30,
-    max_completion_pct: int | Unset = 80,
+    days_to_deadline_lte: int | None | Unset = UNSET,
+    max_completion_pct: int | None | Unset = UNSET,
     include_items: bool | Unset = False,
 ) -> OutputKPIProjectsAtRisk | None:
     """Kpi Projects At Risk
 
     Args:
         tenant_path (str):
-        days_to_deadline_lte (int | Unset):  Default: 30.
-        max_completion_pct (int | Unset):  Default: 80.
+        days_to_deadline_lte (int | None | Unset):
+        max_completion_pct (int | None | Unset):
         include_items (bool | Unset):  Default: False.
 
     Raises:

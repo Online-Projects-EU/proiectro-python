@@ -18,11 +18,13 @@ class KPIExpiringApiKeysSummary:
         description (str | Unset):  Default: ''.
         count (str | Unset):  Default: '0'.
         expiring_today (str | Unset):  Default: '0'.
+        expiring_days (str | Unset):  Default: '0'.
     """
 
     description: str | Unset = ""
     count: str | Unset = "0"
     expiring_today: str | Unset = "0"
+    expiring_days: str | Unset = "0"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,6 +33,8 @@ class KPIExpiringApiKeysSummary:
         count = self.count
 
         expiring_today = self.expiring_today
+
+        expiring_days = self.expiring_days
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,6 +45,8 @@ class KPIExpiringApiKeysSummary:
             field_dict["count"] = count
         if expiring_today is not UNSET:
             field_dict["expiringToday"] = expiring_today
+        if expiring_days is not UNSET:
+            field_dict["expiringDays"] = expiring_days
 
         return field_dict
 
@@ -53,10 +59,13 @@ class KPIExpiringApiKeysSummary:
 
         expiring_today = d.pop("expiringToday", UNSET)
 
+        expiring_days = d.pop("expiringDays", UNSET)
+
         kpi_expiring_api_keys_summary = cls(
             description=description,
             count=count,
             expiring_today=expiring_today,
+            expiring_days=expiring_days,
         )
 
         kpi_expiring_api_keys_summary.additional_properties = d

@@ -24,6 +24,8 @@ class ImportLeadsPreviewMultiPartBodyParams:
         assign_to_list_id (None | str | Unset):
         default_next_action (ImportLeadsPreviewMultiPartBodyParamsDefaultNextAction | Unset):  Default:
             ImportLeadsPreviewMultiPartBodyParamsDefaultNextAction.TRIAGE_LATER.
+        assign_to_me (bool | None | Unset): Whether you own the imported leads. False leaves them with no owner, waiting
+            to be claimed. Left out, you own them.
         upload_token (None | str | Unset):
     """
 
@@ -32,6 +34,7 @@ class ImportLeadsPreviewMultiPartBodyParams:
     default_next_action: (
         ImportLeadsPreviewMultiPartBodyParamsDefaultNextAction | Unset
     ) = ImportLeadsPreviewMultiPartBodyParamsDefaultNextAction.TRIAGE_LATER
+    assign_to_me: bool | None | Unset = UNSET
     upload_token: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -47,6 +50,12 @@ class ImportLeadsPreviewMultiPartBodyParams:
         default_next_action: str | Unset = UNSET
         if not isinstance(self.default_next_action, Unset):
             default_next_action = self.default_next_action.value
+
+        assign_to_me: bool | None | Unset
+        if isinstance(self.assign_to_me, Unset):
+            assign_to_me = UNSET
+        else:
+            assign_to_me = self.assign_to_me
 
         upload_token: None | str | Unset
         if isinstance(self.upload_token, Unset):
@@ -65,6 +74,8 @@ class ImportLeadsPreviewMultiPartBodyParams:
             field_dict["assign_to_list_id"] = assign_to_list_id
         if default_next_action is not UNSET:
             field_dict["default_next_action"] = default_next_action
+        if assign_to_me is not UNSET:
+            field_dict["assign_to_me"] = assign_to_me
         if upload_token is not UNSET:
             field_dict["upload_token"] = upload_token
 
@@ -98,6 +109,22 @@ class ImportLeadsPreviewMultiPartBodyParams:
                     (None, str(self.default_next_action.value).encode(), "text/plain"),
                 )
             )
+
+        if not isinstance(self.assign_to_me, Unset):
+            if isinstance(self.assign_to_me, bool):
+                files.append(
+                    (
+                        "assign_to_me",
+                        (None, str(self.assign_to_me).encode(), "text/plain"),
+                    )
+                )
+            else:
+                files.append(
+                    (
+                        "assign_to_me",
+                        (None, str(self.assign_to_me).encode(), "text/plain"),
+                    )
+                )
 
         if not isinstance(self.upload_token, Unset):
             if isinstance(self.upload_token, str):
@@ -147,6 +174,15 @@ class ImportLeadsPreviewMultiPartBodyParams:
                 )
             )
 
+        def _parse_assign_to_me(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        assign_to_me = _parse_assign_to_me(d.pop("assign_to_me", UNSET))
+
         def _parse_upload_token(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -160,6 +196,7 @@ class ImportLeadsPreviewMultiPartBodyParams:
             file=file,
             assign_to_list_id=assign_to_list_id,
             default_next_action=default_next_action,
+            assign_to_me=assign_to_me,
             upload_token=upload_token,
         )
 

@@ -29,7 +29,7 @@ class TemplateNode:
         item_type_name (str):
         scheduling_behaviour (str):
         is_active (bool):
-        estimated_work_hours (float | None | str | Unset):
+        estimated_work_hours (None | str | Unset):
         estimated_duration_days (int | None | Unset):
         children (TemplateNodeChildren | Unset):
         add_children (list[TemplateNodeAddChildrenItem] | Unset):
@@ -43,7 +43,7 @@ class TemplateNode:
     item_type_name: str
     scheduling_behaviour: str
     is_active: bool
-    estimated_work_hours: float | None | str | Unset = UNSET
+    estimated_work_hours: None | str | Unset = UNSET
     estimated_duration_days: int | None | Unset = UNSET
     children: TemplateNodeChildren | Unset = UNSET
     add_children: list[TemplateNodeAddChildrenItem] | Unset = UNSET
@@ -66,7 +66,7 @@ class TemplateNode:
 
         is_active = self.is_active
 
-        estimated_work_hours: float | None | str | Unset
+        estimated_work_hours: None | str | Unset
         if isinstance(self.estimated_work_hours, Unset):
             estimated_work_hours = UNSET
         else:
@@ -136,12 +136,12 @@ class TemplateNode:
 
         is_active = d.pop("is_active")
 
-        def _parse_estimated_work_hours(data: object) -> float | None | str | Unset:
+        def _parse_estimated_work_hours(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         estimated_work_hours = _parse_estimated_work_hours(
             d.pop("estimated_work_hours", UNSET)

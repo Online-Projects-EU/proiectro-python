@@ -13,15 +13,25 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     tenant_path: str,
     *,
-    member_id: str | Unset = UNSET,
-    period: str | Unset = UNSET,
+    member_id: None | str | Unset = UNSET,
+    period: None | str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    params["member_id"] = member_id
+    json_member_id: None | str | Unset
+    if isinstance(member_id, Unset):
+        json_member_id = UNSET
+    else:
+        json_member_id = member_id
+    params["member_id"] = json_member_id
 
-    params["period"] = period
+    json_period: None | str | Unset
+    if isinstance(period, Unset):
+        json_period = UNSET
+    else:
+        json_period = period
+    params["period"] = json_period
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -65,8 +75,8 @@ def sync_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    member_id: str | Unset = UNSET,
-    period: str | Unset = UNSET,
+    member_id: None | str | Unset = UNSET,
+    period: None | str | Unset = UNSET,
 ) -> Response[OutputSalesTargets]:
     """Tenant Sales Targets
 
@@ -76,8 +86,8 @@ def sync_detailed(
 
     Args:
         tenant_path (str):
-        member_id (str | Unset):
-        period (str | Unset):
+        member_id (None | str | Unset):
+        period (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -104,8 +114,8 @@ def sync(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    member_id: str | Unset = UNSET,
-    period: str | Unset = UNSET,
+    member_id: None | str | Unset = UNSET,
+    period: None | str | Unset = UNSET,
 ) -> OutputSalesTargets | None:
     """Tenant Sales Targets
 
@@ -115,8 +125,8 @@ def sync(
 
     Args:
         tenant_path (str):
-        member_id (str | Unset):
-        period (str | Unset):
+        member_id (None | str | Unset):
+        period (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -138,8 +148,8 @@ async def asyncio_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    member_id: str | Unset = UNSET,
-    period: str | Unset = UNSET,
+    member_id: None | str | Unset = UNSET,
+    period: None | str | Unset = UNSET,
 ) -> Response[OutputSalesTargets]:
     """Tenant Sales Targets
 
@@ -149,8 +159,8 @@ async def asyncio_detailed(
 
     Args:
         tenant_path (str):
-        member_id (str | Unset):
-        period (str | Unset):
+        member_id (None | str | Unset):
+        period (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -175,8 +185,8 @@ async def asyncio(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    member_id: str | Unset = UNSET,
-    period: str | Unset = UNSET,
+    member_id: None | str | Unset = UNSET,
+    period: None | str | Unset = UNSET,
 ) -> OutputSalesTargets | None:
     """Tenant Sales Targets
 
@@ -186,8 +196,8 @@ async def asyncio(
 
     Args:
         tenant_path (str):
-        member_id (str | Unset):
-        period (str | Unset):
+        member_id (None | str | Unset):
+        period (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

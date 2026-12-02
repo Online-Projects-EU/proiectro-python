@@ -25,6 +25,7 @@ class OutputLeadImportPreview:
         company_matches (int | Unset):  Default: 0.
         assigned_list_name (str | Unset):  Default: ''.
         default_next_action (str | Unset):  Default: 'triage_later'.
+        assign_to_me (bool | Unset):  Default: True.
     """
 
     mapped_columns: list[str]
@@ -36,6 +37,7 @@ class OutputLeadImportPreview:
     company_matches: int | Unset = 0
     assigned_list_name: str | Unset = ""
     default_next_action: str | Unset = "triage_later"
+    assign_to_me: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -57,6 +59,8 @@ class OutputLeadImportPreview:
 
         default_next_action = self.default_next_action
 
+        assign_to_me = self.assign_to_me
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -76,6 +80,8 @@ class OutputLeadImportPreview:
             field_dict["assigned_list_name"] = assigned_list_name
         if default_next_action is not UNSET:
             field_dict["default_next_action"] = default_next_action
+        if assign_to_me is not UNSET:
+            field_dict["assign_to_me"] = assign_to_me
 
         return field_dict
 
@@ -100,6 +106,8 @@ class OutputLeadImportPreview:
 
         default_next_action = d.pop("default_next_action", UNSET)
 
+        assign_to_me = d.pop("assign_to_me", UNSET)
+
         output_lead_import_preview = cls(
             mapped_columns=mapped_columns,
             unmapped_columns=unmapped_columns,
@@ -110,6 +118,7 @@ class OutputLeadImportPreview:
             company_matches=company_matches,
             assigned_list_name=assigned_list_name,
             default_next_action=default_next_action,
+            assign_to_me=assign_to_me,
         )
 
         output_lead_import_preview.additional_properties = d

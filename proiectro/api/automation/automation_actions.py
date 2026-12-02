@@ -13,12 +13,17 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     tenant_path: str,
     *,
-    event: str | Unset = UNSET,
+    event: None | str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    params["event"] = event
+    json_event: None | str | Unset
+    if isinstance(event, Unset):
+        json_event = UNSET
+    else:
+        json_event = event
+    params["event"] = json_event
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -62,7 +67,7 @@ def sync_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    event: str | Unset = UNSET,
+    event: None | str | Unset = UNSET,
 ) -> Response[AutomationActionsResponse]:
     """Automation Actions
 
@@ -71,7 +76,7 @@ def sync_detailed(
 
     Args:
         tenant_path (str):
-        event (str | Unset):
+        event (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -97,7 +102,7 @@ def sync(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    event: str | Unset = UNSET,
+    event: None | str | Unset = UNSET,
 ) -> AutomationActionsResponse | None:
     """Automation Actions
 
@@ -106,7 +111,7 @@ def sync(
 
     Args:
         tenant_path (str):
-        event (str | Unset):
+        event (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -127,7 +132,7 @@ async def asyncio_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    event: str | Unset = UNSET,
+    event: None | str | Unset = UNSET,
 ) -> Response[AutomationActionsResponse]:
     """Automation Actions
 
@@ -136,7 +141,7 @@ async def asyncio_detailed(
 
     Args:
         tenant_path (str):
-        event (str | Unset):
+        event (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -160,7 +165,7 @@ async def asyncio(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    event: str | Unset = UNSET,
+    event: None | str | Unset = UNSET,
 ) -> AutomationActionsResponse | None:
     """Automation Actions
 
@@ -169,7 +174,7 @@ async def asyncio(
 
     Args:
         tenant_path (str):
-        event (str | Unset):
+        event (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

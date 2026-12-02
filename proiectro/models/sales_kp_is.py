@@ -32,7 +32,7 @@ class SalesKPIs:
     Plus supporting pipeline and deal breakdown data.
 
         Attributes:
-            win_rate_benchmark (float | str):
+            win_rate_benchmark (str):
             win_rate_status (str):
             deals_won_period (int):
             deals_lost_period (int):
@@ -66,22 +66,22 @@ class SalesKPIs:
             filter_category_label (None | str | Unset):
             filter_type (None | str | Unset):
             filter_type_label (None | str | Unset):
-            win_rate_percent (float | None | str | Unset):
-            avg_deal_size (float | None | str | Unset):
-            largest_deal_value (float | None | str | Unset):
-            smallest_deal_value (float | None | str | Unset):
-            sales_velocity (float | None | str | Unset):
-            revenue_won_period (float | None | str | Unset):
-            revenue_won_previous (float | None | str | Unset):
+            win_rate_percent (None | str | Unset):
+            avg_deal_size (None | str | Unset):
+            largest_deal_value (None | str | Unset):
+            smallest_deal_value (None | str | Unset):
+            sales_velocity (None | str | Unset):
+            revenue_won_period (None | str | Unset):
+            revenue_won_previous (None | str | Unset):
             uncovered_currencies (list[str] | Unset):
-            pipeline_total_value (float | None | str | Unset):
-            pipeline_weighted_value (float | None | str | Unset):
+            pipeline_total_value (None | str | Unset):
+            pipeline_weighted_value (None | str | Unset):
             pipeline_weighted_waiting_on (list[StageNotMeasuredYet] | Unset):
             pipeline_deals_slower_than_usual (int | Unset):  Default: 0.
-            pipeline_value_slower_than_usual (float | None | str | Unset):
+            pipeline_value_slower_than_usual (None | str | Unset):
     """
 
-    win_rate_benchmark: float | str
+    win_rate_benchmark: str
     win_rate_status: str
     deals_won_period: int
     deals_lost_period: int
@@ -115,23 +115,22 @@ class SalesKPIs:
     filter_category_label: None | str | Unset = UNSET
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
-    win_rate_percent: float | None | str | Unset = UNSET
-    avg_deal_size: float | None | str | Unset = UNSET
-    largest_deal_value: float | None | str | Unset = UNSET
-    smallest_deal_value: float | None | str | Unset = UNSET
-    sales_velocity: float | None | str | Unset = UNSET
-    revenue_won_period: float | None | str | Unset = UNSET
-    revenue_won_previous: float | None | str | Unset = UNSET
+    win_rate_percent: None | str | Unset = UNSET
+    avg_deal_size: None | str | Unset = UNSET
+    largest_deal_value: None | str | Unset = UNSET
+    smallest_deal_value: None | str | Unset = UNSET
+    sales_velocity: None | str | Unset = UNSET
+    revenue_won_period: None | str | Unset = UNSET
+    revenue_won_previous: None | str | Unset = UNSET
     uncovered_currencies: list[str] | Unset = UNSET
-    pipeline_total_value: float | None | str | Unset = UNSET
-    pipeline_weighted_value: float | None | str | Unset = UNSET
+    pipeline_total_value: None | str | Unset = UNSET
+    pipeline_weighted_value: None | str | Unset = UNSET
     pipeline_weighted_waiting_on: list[StageNotMeasuredYet] | Unset = UNSET
     pipeline_deals_slower_than_usual: int | Unset = 0
-    pipeline_value_slower_than_usual: float | None | str | Unset = UNSET
+    pipeline_value_slower_than_usual: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        win_rate_benchmark: float | str
         win_rate_benchmark = self.win_rate_benchmark
 
         win_rate_status = self.win_rate_status
@@ -270,43 +269,43 @@ class SalesKPIs:
         else:
             filter_type_label = self.filter_type_label
 
-        win_rate_percent: float | None | str | Unset
+        win_rate_percent: None | str | Unset
         if isinstance(self.win_rate_percent, Unset):
             win_rate_percent = UNSET
         else:
             win_rate_percent = self.win_rate_percent
 
-        avg_deal_size: float | None | str | Unset
+        avg_deal_size: None | str | Unset
         if isinstance(self.avg_deal_size, Unset):
             avg_deal_size = UNSET
         else:
             avg_deal_size = self.avg_deal_size
 
-        largest_deal_value: float | None | str | Unset
+        largest_deal_value: None | str | Unset
         if isinstance(self.largest_deal_value, Unset):
             largest_deal_value = UNSET
         else:
             largest_deal_value = self.largest_deal_value
 
-        smallest_deal_value: float | None | str | Unset
+        smallest_deal_value: None | str | Unset
         if isinstance(self.smallest_deal_value, Unset):
             smallest_deal_value = UNSET
         else:
             smallest_deal_value = self.smallest_deal_value
 
-        sales_velocity: float | None | str | Unset
+        sales_velocity: None | str | Unset
         if isinstance(self.sales_velocity, Unset):
             sales_velocity = UNSET
         else:
             sales_velocity = self.sales_velocity
 
-        revenue_won_period: float | None | str | Unset
+        revenue_won_period: None | str | Unset
         if isinstance(self.revenue_won_period, Unset):
             revenue_won_period = UNSET
         else:
             revenue_won_period = self.revenue_won_period
 
-        revenue_won_previous: float | None | str | Unset
+        revenue_won_previous: None | str | Unset
         if isinstance(self.revenue_won_previous, Unset):
             revenue_won_previous = UNSET
         else:
@@ -316,13 +315,13 @@ class SalesKPIs:
         if not isinstance(self.uncovered_currencies, Unset):
             uncovered_currencies = self.uncovered_currencies
 
-        pipeline_total_value: float | None | str | Unset
+        pipeline_total_value: None | str | Unset
         if isinstance(self.pipeline_total_value, Unset):
             pipeline_total_value = UNSET
         else:
             pipeline_total_value = self.pipeline_total_value
 
-        pipeline_weighted_value: float | None | str | Unset
+        pipeline_weighted_value: None | str | Unset
         if isinstance(self.pipeline_weighted_value, Unset):
             pipeline_weighted_value = UNSET
         else:
@@ -341,7 +340,7 @@ class SalesKPIs:
 
         pipeline_deals_slower_than_usual = self.pipeline_deals_slower_than_usual
 
-        pipeline_value_slower_than_usual: float | None | str | Unset
+        pipeline_value_slower_than_usual: None | str | Unset
         if isinstance(self.pipeline_value_slower_than_usual, Unset):
             pipeline_value_slower_than_usual = UNSET
         else:
@@ -443,11 +442,7 @@ class SalesKPIs:
         from ..models.stage_not_measured_yet import StageNotMeasuredYet
 
         d = dict(src_dict)
-
-        def _parse_win_rate_benchmark(data: object) -> float | str:
-            return cast(float | str, data)
-
-        win_rate_benchmark = _parse_win_rate_benchmark(d.pop("win_rate_benchmark"))
+        win_rate_benchmark = d.pop("win_rate_benchmark")
 
         win_rate_status = d.pop("win_rate_status")
 
@@ -655,72 +650,72 @@ class SalesKPIs:
 
         filter_type_label = _parse_filter_type_label(d.pop("filter_type_label", UNSET))
 
-        def _parse_win_rate_percent(data: object) -> float | None | str | Unset:
+        def _parse_win_rate_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         win_rate_percent = _parse_win_rate_percent(d.pop("win_rate_percent", UNSET))
 
-        def _parse_avg_deal_size(data: object) -> float | None | str | Unset:
+        def _parse_avg_deal_size(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         avg_deal_size = _parse_avg_deal_size(d.pop("avg_deal_size", UNSET))
 
-        def _parse_largest_deal_value(data: object) -> float | None | str | Unset:
+        def _parse_largest_deal_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         largest_deal_value = _parse_largest_deal_value(
             d.pop("largest_deal_value", UNSET)
         )
 
-        def _parse_smallest_deal_value(data: object) -> float | None | str | Unset:
+        def _parse_smallest_deal_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         smallest_deal_value = _parse_smallest_deal_value(
             d.pop("smallest_deal_value", UNSET)
         )
 
-        def _parse_sales_velocity(data: object) -> float | None | str | Unset:
+        def _parse_sales_velocity(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         sales_velocity = _parse_sales_velocity(d.pop("sales_velocity", UNSET))
 
-        def _parse_revenue_won_period(data: object) -> float | None | str | Unset:
+        def _parse_revenue_won_period(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         revenue_won_period = _parse_revenue_won_period(
             d.pop("revenue_won_period", UNSET)
         )
 
-        def _parse_revenue_won_previous(data: object) -> float | None | str | Unset:
+        def _parse_revenue_won_previous(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         revenue_won_previous = _parse_revenue_won_previous(
             d.pop("revenue_won_previous", UNSET)
@@ -728,23 +723,23 @@ class SalesKPIs:
 
         uncovered_currencies = cast(list[str], d.pop("uncovered_currencies", UNSET))
 
-        def _parse_pipeline_total_value(data: object) -> float | None | str | Unset:
+        def _parse_pipeline_total_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         pipeline_total_value = _parse_pipeline_total_value(
             d.pop("pipeline_total_value", UNSET)
         )
 
-        def _parse_pipeline_weighted_value(data: object) -> float | None | str | Unset:
+        def _parse_pipeline_weighted_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         pipeline_weighted_value = _parse_pipeline_weighted_value(
             d.pop("pipeline_weighted_value", UNSET)
@@ -765,14 +760,12 @@ class SalesKPIs:
             "pipeline_deals_slower_than_usual", UNSET
         )
 
-        def _parse_pipeline_value_slower_than_usual(
-            data: object,
-        ) -> float | None | str | Unset:
+        def _parse_pipeline_value_slower_than_usual(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         pipeline_value_slower_than_usual = _parse_pipeline_value_slower_than_usual(
             d.pop("pipeline_value_slower_than_usual", UNSET)

@@ -27,14 +27,14 @@ class ProposalProduct:
         product_type (str):
         pricing_type (str):
         pricing_type_display (str):
-        pricing_value (float | str):
+        pricing_value (str):
         pricing_currency (str):
         pricing_currency_symbol (str):
         product_count (int):
-        total_price (float | str):
+        total_price (str):
         is_active (bool):
         created_at (datetime.datetime):
-        original_value (float | str):
+        original_value (str):
         original_currency (str):
         is_converted (bool):
         current_status (ProductStatusDetail): Product status for lifecycle display.
@@ -54,14 +54,14 @@ class ProposalProduct:
         margin_currency_symbol (None | str | Unset):
         proposal_currency (str | Unset):  Default: ''.
         margin_currency (None | str | Unset):
-        cost_percentage (float | None | str | Unset):
-        exchange_rate (float | None | str | Unset):
-        cost_value (float | None | str | Unset):
+        cost_percentage (None | str | Unset):
+        exchange_rate (None | str | Unset):
+        cost_value (None | str | Unset):
         cost_currency (None | str | Unset):
-        proposal_cost (float | None | str | Unset):
-        margin_percent (float | None | str | Unset):
-        total_margin (float | None | str | Unset):
-        total_cost (float | None | str | Unset):
+        proposal_cost (None | str | Unset):
+        margin_percent (None | str | Unset):
+        total_margin (None | str | Unset):
+        total_cost (None | str | Unset):
     """
 
     id: str
@@ -70,14 +70,14 @@ class ProposalProduct:
     product_type: str
     pricing_type: str
     pricing_type_display: str
-    pricing_value: float | str
+    pricing_value: str
     pricing_currency: str
     pricing_currency_symbol: str
     product_count: int
-    total_price: float | str
+    total_price: str
     is_active: bool
     created_at: datetime.datetime
-    original_value: float | str
+    original_value: str
     original_currency: str
     is_converted: bool
     current_status: ProductStatusDetail
@@ -95,14 +95,14 @@ class ProposalProduct:
     margin_currency_symbol: None | str | Unset = UNSET
     proposal_currency: str | Unset = ""
     margin_currency: None | str | Unset = UNSET
-    cost_percentage: float | None | str | Unset = UNSET
-    exchange_rate: float | None | str | Unset = UNSET
-    cost_value: float | None | str | Unset = UNSET
+    cost_percentage: None | str | Unset = UNSET
+    exchange_rate: None | str | Unset = UNSET
+    cost_value: None | str | Unset = UNSET
     cost_currency: None | str | Unset = UNSET
-    proposal_cost: float | None | str | Unset = UNSET
-    margin_percent: float | None | str | Unset = UNSET
-    total_margin: float | None | str | Unset = UNSET
-    total_cost: float | None | str | Unset = UNSET
+    proposal_cost: None | str | Unset = UNSET
+    margin_percent: None | str | Unset = UNSET
+    total_margin: None | str | Unset = UNSET
+    total_cost: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -118,7 +118,6 @@ class ProposalProduct:
 
         pricing_type_display = self.pricing_type_display
 
-        pricing_value: float | str
         pricing_value = self.pricing_value
 
         pricing_currency = self.pricing_currency
@@ -127,14 +126,12 @@ class ProposalProduct:
 
         product_count = self.product_count
 
-        total_price: float | str
         total_price = self.total_price
 
         is_active = self.is_active
 
         created_at = self.created_at.isoformat()
 
-        original_value: float | str
         original_value = self.original_value
 
         original_currency = self.original_currency
@@ -206,19 +203,19 @@ class ProposalProduct:
         else:
             margin_currency = self.margin_currency
 
-        cost_percentage: float | None | str | Unset
+        cost_percentage: None | str | Unset
         if isinstance(self.cost_percentage, Unset):
             cost_percentage = UNSET
         else:
             cost_percentage = self.cost_percentage
 
-        exchange_rate: float | None | str | Unset
+        exchange_rate: None | str | Unset
         if isinstance(self.exchange_rate, Unset):
             exchange_rate = UNSET
         else:
             exchange_rate = self.exchange_rate
 
-        cost_value: float | None | str | Unset
+        cost_value: None | str | Unset
         if isinstance(self.cost_value, Unset):
             cost_value = UNSET
         else:
@@ -230,25 +227,25 @@ class ProposalProduct:
         else:
             cost_currency = self.cost_currency
 
-        proposal_cost: float | None | str | Unset
+        proposal_cost: None | str | Unset
         if isinstance(self.proposal_cost, Unset):
             proposal_cost = UNSET
         else:
             proposal_cost = self.proposal_cost
 
-        margin_percent: float | None | str | Unset
+        margin_percent: None | str | Unset
         if isinstance(self.margin_percent, Unset):
             margin_percent = UNSET
         else:
             margin_percent = self.margin_percent
 
-        total_margin: float | None | str | Unset
+        total_margin: None | str | Unset
         if isinstance(self.total_margin, Unset):
             total_margin = UNSET
         else:
             total_margin = self.total_margin
 
-        total_cost: float | None | str | Unset
+        total_cost: None | str | Unset
         if isinstance(self.total_cost, Unset):
             total_cost = UNSET
         else:
@@ -340,10 +337,7 @@ class ProposalProduct:
 
         pricing_type_display = d.pop("pricing_type_display")
 
-        def _parse_pricing_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        pricing_value = _parse_pricing_value(d.pop("pricing_value"))
+        pricing_value = d.pop("pricing_value")
 
         pricing_currency = d.pop("pricing_currency")
 
@@ -351,19 +345,13 @@ class ProposalProduct:
 
         product_count = d.pop("product_count")
 
-        def _parse_total_price(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_price = _parse_total_price(d.pop("total_price"))
+        total_price = d.pop("total_price")
 
         is_active = d.pop("is_active")
 
         created_at = isoparse(d.pop("created_at"))
 
-        def _parse_original_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        original_value = _parse_original_value(d.pop("original_value"))
+        original_value = d.pop("original_value")
 
         original_currency = d.pop("original_currency")
 
@@ -475,30 +463,30 @@ class ProposalProduct:
 
         margin_currency = _parse_margin_currency(d.pop("margin_currency", UNSET))
 
-        def _parse_cost_percentage(data: object) -> float | None | str | Unset:
+        def _parse_cost_percentage(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         cost_percentage = _parse_cost_percentage(d.pop("cost_percentage", UNSET))
 
-        def _parse_exchange_rate(data: object) -> float | None | str | Unset:
+        def _parse_exchange_rate(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         exchange_rate = _parse_exchange_rate(d.pop("exchange_rate", UNSET))
 
-        def _parse_cost_value(data: object) -> float | None | str | Unset:
+        def _parse_cost_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         cost_value = _parse_cost_value(d.pop("cost_value", UNSET))
 
@@ -511,39 +499,39 @@ class ProposalProduct:
 
         cost_currency = _parse_cost_currency(d.pop("cost_currency", UNSET))
 
-        def _parse_proposal_cost(data: object) -> float | None | str | Unset:
+        def _parse_proposal_cost(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         proposal_cost = _parse_proposal_cost(d.pop("proposal_cost", UNSET))
 
-        def _parse_margin_percent(data: object) -> float | None | str | Unset:
+        def _parse_margin_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         margin_percent = _parse_margin_percent(d.pop("margin_percent", UNSET))
 
-        def _parse_total_margin(data: object) -> float | None | str | Unset:
+        def _parse_total_margin(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_margin = _parse_total_margin(d.pop("total_margin", UNSET))
 
-        def _parse_total_cost(data: object) -> float | None | str | Unset:
+        def _parse_total_cost(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_cost = _parse_total_cost(d.pop("total_cost", UNSET))
 

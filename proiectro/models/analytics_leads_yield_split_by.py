@@ -1,7 +1,8 @@
 from enum import Enum
 
 
-class AnalyticsSalesLeadsSplitBy(str, Enum):
+class AnalyticsLeadsYieldSplitBy(str, Enum):
+    FIRST_LIST = "first_list"
     LIST = "list"
     SOURCE = "source"
 

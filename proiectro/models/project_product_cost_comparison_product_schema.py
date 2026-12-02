@@ -18,8 +18,8 @@ class ProjectProductCostComparisonProductSchema:
     Attributes:
         product_id (str):
         product_name (str):
-        proposal_cost (float | str):
-        project_cost (float | str):
+        proposal_cost (str):
+        project_cost (str):
         currency_symbol (str):
         has_work_items (bool):
         product_code (None | str | Unset):
@@ -27,8 +27,8 @@ class ProjectProductCostComparisonProductSchema:
 
     product_id: str
     product_name: str
-    proposal_cost: float | str
-    project_cost: float | str
+    proposal_cost: str
+    project_cost: str
     currency_symbol: str
     has_work_items: bool
     product_code: None | str | Unset = UNSET
@@ -39,10 +39,8 @@ class ProjectProductCostComparisonProductSchema:
 
         product_name = self.product_name
 
-        proposal_cost: float | str
         proposal_cost = self.proposal_cost
 
-        project_cost: float | str
         project_cost = self.project_cost
 
         currency_symbol = self.currency_symbol
@@ -79,15 +77,9 @@ class ProjectProductCostComparisonProductSchema:
 
         product_name = d.pop("product_name")
 
-        def _parse_proposal_cost(data: object) -> float | str:
-            return cast(float | str, data)
+        proposal_cost = d.pop("proposal_cost")
 
-        proposal_cost = _parse_proposal_cost(d.pop("proposal_cost"))
-
-        def _parse_project_cost(data: object) -> float | str:
-            return cast(float | str, data)
-
-        project_cost = _parse_project_cost(d.pop("project_cost"))
+        project_cost = d.pop("project_cost")
 
         currency_symbol = d.pop("currency_symbol")
 

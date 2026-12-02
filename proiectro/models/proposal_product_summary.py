@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,63 +19,57 @@ T = TypeVar("T", bound="ProposalProductSummary")
 class ProposalProductSummary:
     """
     Attributes:
-        total_value (float | str):
-        total_cost (float | str):
-        total_customer_price (float | str):
-        total_profit (float | str):
-        total_margin_amount (float | str):
-        total_margin_percent (float | str):
+        total_value (str):
+        total_cost (str):
+        total_customer_price (str):
+        total_profit (str):
+        total_margin_amount (str):
+        total_margin_percent (str):
         total_value_symbol (str):
         total_currency (str):
         product_count (int):
         active_product_count (int):
         total_items (int):
-        avg_product_value (float | str):
+        avg_product_value (str):
         pricing_types_count (int):
         products_by_cost (list[ProposalProduct]):
         all_converted (bool):
         has_mixed_currencies (bool):
         warning_message (str):
-        avg_product_cost (float | str | Unset):  Default: 0.0.
+        avg_product_cost (str | Unset):  Default: '0.00'.
     """
 
-    total_value: float | str
-    total_cost: float | str
-    total_customer_price: float | str
-    total_profit: float | str
-    total_margin_amount: float | str
-    total_margin_percent: float | str
+    total_value: str
+    total_cost: str
+    total_customer_price: str
+    total_profit: str
+    total_margin_amount: str
+    total_margin_percent: str
     total_value_symbol: str
     total_currency: str
     product_count: int
     active_product_count: int
     total_items: int
-    avg_product_value: float | str
+    avg_product_value: str
     pricing_types_count: int
     products_by_cost: list[ProposalProduct]
     all_converted: bool
     has_mixed_currencies: bool
     warning_message: str
-    avg_product_cost: float | str | Unset = 0.0
+    avg_product_cost: str | Unset = "0.00"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        total_value: float | str
         total_value = self.total_value
 
-        total_cost: float | str
         total_cost = self.total_cost
 
-        total_customer_price: float | str
         total_customer_price = self.total_customer_price
 
-        total_profit: float | str
         total_profit = self.total_profit
 
-        total_margin_amount: float | str
         total_margin_amount = self.total_margin_amount
 
-        total_margin_percent: float | str
         total_margin_percent = self.total_margin_percent
 
         total_value_symbol = self.total_value_symbol
@@ -88,7 +82,6 @@ class ProposalProductSummary:
 
         total_items = self.total_items
 
-        avg_product_value: float | str
         avg_product_value = self.avg_product_value
 
         pricing_types_count = self.pricing_types_count
@@ -104,11 +97,7 @@ class ProposalProductSummary:
 
         warning_message = self.warning_message
 
-        avg_product_cost: float | str | Unset
-        if isinstance(self.avg_product_cost, Unset):
-            avg_product_cost = UNSET
-        else:
-            avg_product_cost = self.avg_product_cost
+        avg_product_cost = self.avg_product_cost
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -143,40 +132,17 @@ class ProposalProductSummary:
         from ..models.proposal_product import ProposalProduct
 
         d = dict(src_dict)
+        total_value = d.pop("total_value")
 
-        def _parse_total_value(data: object) -> float | str:
-            return cast(float | str, data)
+        total_cost = d.pop("total_cost")
 
-        total_value = _parse_total_value(d.pop("total_value"))
+        total_customer_price = d.pop("total_customer_price")
 
-        def _parse_total_cost(data: object) -> float | str:
-            return cast(float | str, data)
+        total_profit = d.pop("total_profit")
 
-        total_cost = _parse_total_cost(d.pop("total_cost"))
+        total_margin_amount = d.pop("total_margin_amount")
 
-        def _parse_total_customer_price(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_customer_price = _parse_total_customer_price(
-            d.pop("total_customer_price")
-        )
-
-        def _parse_total_profit(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_profit = _parse_total_profit(d.pop("total_profit"))
-
-        def _parse_total_margin_amount(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_margin_amount = _parse_total_margin_amount(d.pop("total_margin_amount"))
-
-        def _parse_total_margin_percent(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_margin_percent = _parse_total_margin_percent(
-            d.pop("total_margin_percent")
-        )
+        total_margin_percent = d.pop("total_margin_percent")
 
         total_value_symbol = d.pop("total_value_symbol")
 
@@ -188,10 +154,7 @@ class ProposalProductSummary:
 
         total_items = d.pop("total_items")
 
-        def _parse_avg_product_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        avg_product_value = _parse_avg_product_value(d.pop("avg_product_value"))
+        avg_product_value = d.pop("avg_product_value")
 
         pricing_types_count = d.pop("pricing_types_count")
 
@@ -210,12 +173,7 @@ class ProposalProductSummary:
 
         warning_message = d.pop("warning_message")
 
-        def _parse_avg_product_cost(data: object) -> float | str | Unset:
-            if isinstance(data, Unset):
-                return data
-            return cast(float | str | Unset, data)
-
-        avg_product_cost = _parse_avg_product_cost(d.pop("avg_product_cost", UNSET))
+        avg_product_cost = d.pop("avg_product_cost", UNSET)
 
         proposal_product_summary = cls(
             total_value=total_value,

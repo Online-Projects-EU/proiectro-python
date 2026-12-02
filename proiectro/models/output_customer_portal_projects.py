@@ -31,7 +31,7 @@ class OutputCustomerPortalProjects:
         projects (list[OutputCustomerPortalProjectsProjectsItem]):
         currency_symbol (str):
         org (OutputCustomerPortalProjectsOrg):
-        total_accepted_amount (float | None | str | Unset):
+        total_accepted_amount (None | str | Unset):
         total_by_currency (list[PortalCurrencyTotal] | Unset):
         next_payment_date (datetime.date | None | Unset):
     """
@@ -39,7 +39,7 @@ class OutputCustomerPortalProjects:
     projects: list[OutputCustomerPortalProjectsProjectsItem]
     currency_symbol: str
     org: OutputCustomerPortalProjectsOrg
-    total_accepted_amount: float | None | str | Unset = UNSET
+    total_accepted_amount: None | str | Unset = UNSET
     total_by_currency: list[PortalCurrencyTotal] | Unset = UNSET
     next_payment_date: datetime.date | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -54,7 +54,7 @@ class OutputCustomerPortalProjects:
 
         org = self.org.to_dict()
 
-        total_accepted_amount: float | None | str | Unset
+        total_accepted_amount: None | str | Unset
         if isinstance(self.total_accepted_amount, Unset):
             total_accepted_amount = UNSET
         else:
@@ -117,12 +117,12 @@ class OutputCustomerPortalProjects:
 
         org = OutputCustomerPortalProjectsOrg.from_dict(d.pop("org"))
 
-        def _parse_total_accepted_amount(data: object) -> float | None | str | Unset:
+        def _parse_total_accepted_amount(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_accepted_amount = _parse_total_accepted_amount(
             d.pop("total_accepted_amount", UNSET)

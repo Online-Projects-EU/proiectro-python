@@ -19,19 +19,19 @@ class AnalyticsSalesForecastBucket:
         label (str):
         sublabel (str):
         deal_count (int):
-        pipeline_value (float | None | str | Unset):
-        weighted_value (float | None | str | Unset):
-        best_case (float | None | str | Unset):
-        worst_case (float | None | str | Unset):
+        pipeline_value (None | str | Unset):
+        weighted_value (None | str | Unset):
+        best_case (None | str | Unset):
+        worst_case (None | str | Unset):
     """
 
     label: str
     sublabel: str
     deal_count: int
-    pipeline_value: float | None | str | Unset = UNSET
-    weighted_value: float | None | str | Unset = UNSET
-    best_case: float | None | str | Unset = UNSET
-    worst_case: float | None | str | Unset = UNSET
+    pipeline_value: None | str | Unset = UNSET
+    weighted_value: None | str | Unset = UNSET
+    best_case: None | str | Unset = UNSET
+    worst_case: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,25 +41,25 @@ class AnalyticsSalesForecastBucket:
 
         deal_count = self.deal_count
 
-        pipeline_value: float | None | str | Unset
+        pipeline_value: None | str | Unset
         if isinstance(self.pipeline_value, Unset):
             pipeline_value = UNSET
         else:
             pipeline_value = self.pipeline_value
 
-        weighted_value: float | None | str | Unset
+        weighted_value: None | str | Unset
         if isinstance(self.weighted_value, Unset):
             weighted_value = UNSET
         else:
             weighted_value = self.weighted_value
 
-        best_case: float | None | str | Unset
+        best_case: None | str | Unset
         if isinstance(self.best_case, Unset):
             best_case = UNSET
         else:
             best_case = self.best_case
 
-        worst_case: float | None | str | Unset
+        worst_case: None | str | Unset
         if isinstance(self.worst_case, Unset):
             worst_case = UNSET
         else:
@@ -94,39 +94,39 @@ class AnalyticsSalesForecastBucket:
 
         deal_count = d.pop("deal_count")
 
-        def _parse_pipeline_value(data: object) -> float | None | str | Unset:
+        def _parse_pipeline_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         pipeline_value = _parse_pipeline_value(d.pop("pipeline_value", UNSET))
 
-        def _parse_weighted_value(data: object) -> float | None | str | Unset:
+        def _parse_weighted_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         weighted_value = _parse_weighted_value(d.pop("weighted_value", UNSET))
 
-        def _parse_best_case(data: object) -> float | None | str | Unset:
+        def _parse_best_case(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         best_case = _parse_best_case(d.pop("best_case", UNSET))
 
-        def _parse_worst_case(data: object) -> float | None | str | Unset:
+        def _parse_worst_case(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         worst_case = _parse_worst_case(d.pop("worst_case", UNSET))
 

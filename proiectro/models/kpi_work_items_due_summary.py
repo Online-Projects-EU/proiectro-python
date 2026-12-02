@@ -18,11 +18,13 @@ class KPIWorkItemsDueSummary:
         description (str | Unset):  Default: ''.
         count (str | Unset):  Default: '0'.
         overdue_count (str | Unset):  Default: '0'.
+        due_days (str | Unset):  Default: '0'.
     """
 
     description: str | Unset = ""
     count: str | Unset = "0"
     overdue_count: str | Unset = "0"
+    due_days: str | Unset = "0"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,6 +33,8 @@ class KPIWorkItemsDueSummary:
         count = self.count
 
         overdue_count = self.overdue_count
+
+        due_days = self.due_days
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,6 +45,8 @@ class KPIWorkItemsDueSummary:
             field_dict["count"] = count
         if overdue_count is not UNSET:
             field_dict["overdueCount"] = overdue_count
+        if due_days is not UNSET:
+            field_dict["dueDays"] = due_days
 
         return field_dict
 
@@ -53,10 +59,13 @@ class KPIWorkItemsDueSummary:
 
         overdue_count = d.pop("overdueCount", UNSET)
 
+        due_days = d.pop("dueDays", UNSET)
+
         kpi_work_items_due_summary = cls(
             description=description,
             count=count,
             overdue_count=overdue_count,
+            due_days=due_days,
         )
 
         kpi_work_items_due_summary.additional_properties = d

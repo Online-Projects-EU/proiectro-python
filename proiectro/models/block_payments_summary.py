@@ -17,9 +17,9 @@ T = TypeVar("T", bound="BlockPaymentsSummary")
 class BlockPaymentsSummary:
     """
     Attributes:
-        total_amount (float | str):
-        paid_amount (float | str):
-        unpaid_amount (float | str):
+        total_amount (str):
+        paid_amount (str):
+        unpaid_amount (str):
         currency_symbol (str):
         payment_count (int):
         paid_count (int):
@@ -28,9 +28,9 @@ class BlockPaymentsSummary:
         next_due_date (datetime.date | None | Unset):
     """
 
-    total_amount: float | str
-    paid_amount: float | str
-    unpaid_amount: float | str
+    total_amount: str
+    paid_amount: str
+    unpaid_amount: str
     currency_symbol: str
     payment_count: int
     paid_count: int
@@ -40,13 +40,10 @@ class BlockPaymentsSummary:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        total_amount: float | str
         total_amount = self.total_amount
 
-        paid_amount: float | str
         paid_amount = self.paid_amount
 
-        unpaid_amount: float | str
         unpaid_amount = self.unpaid_amount
 
         currency_symbol = self.currency_symbol
@@ -94,21 +91,11 @@ class BlockPaymentsSummary:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        total_amount = d.pop("total_amount")
 
-        def _parse_total_amount(data: object) -> float | str:
-            return cast(float | str, data)
+        paid_amount = d.pop("paid_amount")
 
-        total_amount = _parse_total_amount(d.pop("total_amount"))
-
-        def _parse_paid_amount(data: object) -> float | str:
-            return cast(float | str, data)
-
-        paid_amount = _parse_paid_amount(d.pop("paid_amount"))
-
-        def _parse_unpaid_amount(data: object) -> float | str:
-            return cast(float | str, data)
-
-        unpaid_amount = _parse_unpaid_amount(d.pop("unpaid_amount"))
+        unpaid_amount = d.pop("unpaid_amount")
 
         currency_symbol = d.pop("currency_symbol")
 

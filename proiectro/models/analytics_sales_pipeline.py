@@ -57,13 +57,13 @@ class AnalyticsSalesPipeline:
             filter_type (None | str | Unset):
             filter_type_label (None | str | Unset):
             available_funnels (list[AnalyticsSalesFunnel] | Unset):
-            total_pipeline_value (float | None | str | Unset):
-            weighted_pipeline_value (float | None | str | Unset):
+            total_pipeline_value (None | str | Unset):
+            weighted_pipeline_value (None | str | Unset):
             weighted_waiting_on (list[StageNotMeasuredYet] | Unset):
             deals_slower_than_usual (int | Unset):  Default: 0.
-            value_slower_than_usual (float | None | str | Unset):
+            value_slower_than_usual (None | str | Unset):
             uncovered_currencies (list[str] | Unset):
-            coverage_percent (float | None | str | Unset):
+            coverage_percent (None | str | Unset):
             stages (list[AnalyticsSalesPipelineStage] | Unset):
             weighted_value_explanation (str | Unset):  Default: ''.
     """
@@ -89,13 +89,13 @@ class AnalyticsSalesPipeline:
     filter_type: None | str | Unset = UNSET
     filter_type_label: None | str | Unset = UNSET
     available_funnels: list[AnalyticsSalesFunnel] | Unset = UNSET
-    total_pipeline_value: float | None | str | Unset = UNSET
-    weighted_pipeline_value: float | None | str | Unset = UNSET
+    total_pipeline_value: None | str | Unset = UNSET
+    weighted_pipeline_value: None | str | Unset = UNSET
     weighted_waiting_on: list[StageNotMeasuredYet] | Unset = UNSET
     deals_slower_than_usual: int | Unset = 0
-    value_slower_than_usual: float | None | str | Unset = UNSET
+    value_slower_than_usual: None | str | Unset = UNSET
     uncovered_currencies: list[str] | Unset = UNSET
-    coverage_percent: float | None | str | Unset = UNSET
+    coverage_percent: None | str | Unset = UNSET
     stages: list[AnalyticsSalesPipelineStage] | Unset = UNSET
     weighted_value_explanation: str | Unset = ""
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -218,13 +218,13 @@ class AnalyticsSalesPipeline:
                 available_funnels_item = available_funnels_item_data.to_dict()
                 available_funnels.append(available_funnels_item)
 
-        total_pipeline_value: float | None | str | Unset
+        total_pipeline_value: None | str | Unset
         if isinstance(self.total_pipeline_value, Unset):
             total_pipeline_value = UNSET
         else:
             total_pipeline_value = self.total_pipeline_value
 
-        weighted_pipeline_value: float | None | str | Unset
+        weighted_pipeline_value: None | str | Unset
         if isinstance(self.weighted_pipeline_value, Unset):
             weighted_pipeline_value = UNSET
         else:
@@ -239,7 +239,7 @@ class AnalyticsSalesPipeline:
 
         deals_slower_than_usual = self.deals_slower_than_usual
 
-        value_slower_than_usual: float | None | str | Unset
+        value_slower_than_usual: None | str | Unset
         if isinstance(self.value_slower_than_usual, Unset):
             value_slower_than_usual = UNSET
         else:
@@ -249,7 +249,7 @@ class AnalyticsSalesPipeline:
         if not isinstance(self.uncovered_currencies, Unset):
             uncovered_currencies = self.uncovered_currencies
 
-        coverage_percent: float | None | str | Unset
+        coverage_percent: None | str | Unset
         if isinstance(self.coverage_percent, Unset):
             coverage_percent = UNSET
         else:
@@ -529,23 +529,23 @@ class AnalyticsSalesPipeline:
 
                 available_funnels.append(available_funnels_item)
 
-        def _parse_total_pipeline_value(data: object) -> float | None | str | Unset:
+        def _parse_total_pipeline_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         total_pipeline_value = _parse_total_pipeline_value(
             d.pop("total_pipeline_value", UNSET)
         )
 
-        def _parse_weighted_pipeline_value(data: object) -> float | None | str | Unset:
+        def _parse_weighted_pipeline_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         weighted_pipeline_value = _parse_weighted_pipeline_value(
             d.pop("weighted_pipeline_value", UNSET)
@@ -564,12 +564,12 @@ class AnalyticsSalesPipeline:
 
         deals_slower_than_usual = d.pop("deals_slower_than_usual", UNSET)
 
-        def _parse_value_slower_than_usual(data: object) -> float | None | str | Unset:
+        def _parse_value_slower_than_usual(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         value_slower_than_usual = _parse_value_slower_than_usual(
             d.pop("value_slower_than_usual", UNSET)
@@ -577,12 +577,12 @@ class AnalyticsSalesPipeline:
 
         uncovered_currencies = cast(list[str], d.pop("uncovered_currencies", UNSET))
 
-        def _parse_coverage_percent(data: object) -> float | None | str | Unset:
+        def _parse_coverage_percent(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         coverage_percent = _parse_coverage_percent(d.pop("coverage_percent", UNSET))
 

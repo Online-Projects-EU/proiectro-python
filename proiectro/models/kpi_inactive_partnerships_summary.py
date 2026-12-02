@@ -18,11 +18,13 @@ class KPIInactivePartnershipsSummary:
         description (str | Unset):  Default: ''.
         count (str | Unset):  Default: '0'.
         longest_inactive_days (str | Unset):  Default: '0'.
+        inactive_days (str | Unset):  Default: '0'.
     """
 
     description: str | Unset = ""
     count: str | Unset = "0"
     longest_inactive_days: str | Unset = "0"
+    inactive_days: str | Unset = "0"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,6 +33,8 @@ class KPIInactivePartnershipsSummary:
         count = self.count
 
         longest_inactive_days = self.longest_inactive_days
+
+        inactive_days = self.inactive_days
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,6 +45,8 @@ class KPIInactivePartnershipsSummary:
             field_dict["count"] = count
         if longest_inactive_days is not UNSET:
             field_dict["longestInactiveDays"] = longest_inactive_days
+        if inactive_days is not UNSET:
+            field_dict["inactiveDays"] = inactive_days
 
         return field_dict
 
@@ -53,10 +59,13 @@ class KPIInactivePartnershipsSummary:
 
         longest_inactive_days = d.pop("longestInactiveDays", UNSET)
 
+        inactive_days = d.pop("inactiveDays", UNSET)
+
         kpi_inactive_partnerships_summary = cls(
             description=description,
             count=count,
             longest_inactive_days=longest_inactive_days,
+            inactive_days=inactive_days,
         )
 
         kpi_inactive_partnerships_summary.additional_properties = d

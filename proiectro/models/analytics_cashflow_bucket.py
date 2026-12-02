@@ -18,22 +18,22 @@ class AnalyticsCashflowBucket:
     Attributes:
         label (str):
         sublabel (str):
-        income_projected (float | None | str | Unset):
-        income_realized (float | None | str | Unset):
-        payments_projected (float | None | str | Unset):
-        payments_realized (float | None | str | Unset):
-        net_projected (float | None | str | Unset):
-        net_realized (float | None | str | Unset):
+        income_projected (None | str | Unset):
+        income_realized (None | str | Unset):
+        payments_projected (None | str | Unset):
+        payments_realized (None | str | Unset):
+        net_projected (None | str | Unset):
+        net_realized (None | str | Unset):
     """
 
     label: str
     sublabel: str
-    income_projected: float | None | str | Unset = UNSET
-    income_realized: float | None | str | Unset = UNSET
-    payments_projected: float | None | str | Unset = UNSET
-    payments_realized: float | None | str | Unset = UNSET
-    net_projected: float | None | str | Unset = UNSET
-    net_realized: float | None | str | Unset = UNSET
+    income_projected: None | str | Unset = UNSET
+    income_realized: None | str | Unset = UNSET
+    payments_projected: None | str | Unset = UNSET
+    payments_realized: None | str | Unset = UNSET
+    net_projected: None | str | Unset = UNSET
+    net_realized: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,37 +41,37 @@ class AnalyticsCashflowBucket:
 
         sublabel = self.sublabel
 
-        income_projected: float | None | str | Unset
+        income_projected: None | str | Unset
         if isinstance(self.income_projected, Unset):
             income_projected = UNSET
         else:
             income_projected = self.income_projected
 
-        income_realized: float | None | str | Unset
+        income_realized: None | str | Unset
         if isinstance(self.income_realized, Unset):
             income_realized = UNSET
         else:
             income_realized = self.income_realized
 
-        payments_projected: float | None | str | Unset
+        payments_projected: None | str | Unset
         if isinstance(self.payments_projected, Unset):
             payments_projected = UNSET
         else:
             payments_projected = self.payments_projected
 
-        payments_realized: float | None | str | Unset
+        payments_realized: None | str | Unset
         if isinstance(self.payments_realized, Unset):
             payments_realized = UNSET
         else:
             payments_realized = self.payments_realized
 
-        net_projected: float | None | str | Unset
+        net_projected: None | str | Unset
         if isinstance(self.net_projected, Unset):
             net_projected = UNSET
         else:
             net_projected = self.net_projected
 
-        net_realized: float | None | str | Unset
+        net_realized: None | str | Unset
         if isinstance(self.net_realized, Unset):
             net_realized = UNSET
         else:
@@ -107,59 +107,59 @@ class AnalyticsCashflowBucket:
 
         sublabel = d.pop("sublabel")
 
-        def _parse_income_projected(data: object) -> float | None | str | Unset:
+        def _parse_income_projected(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         income_projected = _parse_income_projected(d.pop("income_projected", UNSET))
 
-        def _parse_income_realized(data: object) -> float | None | str | Unset:
+        def _parse_income_realized(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         income_realized = _parse_income_realized(d.pop("income_realized", UNSET))
 
-        def _parse_payments_projected(data: object) -> float | None | str | Unset:
+        def _parse_payments_projected(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         payments_projected = _parse_payments_projected(
             d.pop("payments_projected", UNSET)
         )
 
-        def _parse_payments_realized(data: object) -> float | None | str | Unset:
+        def _parse_payments_realized(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         payments_realized = _parse_payments_realized(d.pop("payments_realized", UNSET))
 
-        def _parse_net_projected(data: object) -> float | None | str | Unset:
+        def _parse_net_projected(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         net_projected = _parse_net_projected(d.pop("net_projected", UNSET))
 
-        def _parse_net_realized(data: object) -> float | None | str | Unset:
+        def _parse_net_realized(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | str | Unset, data)
+            return cast(None | str | Unset, data)
 
         net_realized = _parse_net_realized(d.pop("net_realized", UNSET))
 

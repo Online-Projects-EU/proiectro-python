@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,8 +21,8 @@ class OutputProposalList:
         node_type (str):
         node_id (str):
         node_name (str):
-        total_internal_cost (float | str):
-        total_external_value (float | str):
+        total_internal_cost (str):
+        total_external_value (str):
         currency (str):
         currency_symbol (str):
         empty_message (str):
@@ -33,8 +33,8 @@ class OutputProposalList:
     node_type: str
     node_id: str
     node_name: str
-    total_internal_cost: float | str
-    total_external_value: float | str
+    total_internal_cost: str
+    total_external_value: str
     currency: str
     currency_symbol: str
     empty_message: str
@@ -53,10 +53,8 @@ class OutputProposalList:
 
         node_name = self.node_name
 
-        total_internal_cost: float | str
         total_internal_cost = self.total_internal_cost
 
-        total_external_value: float | str
         total_external_value = self.total_external_value
 
         currency = self.currency
@@ -104,17 +102,9 @@ class OutputProposalList:
 
         node_name = d.pop("node_name")
 
-        def _parse_total_internal_cost(data: object) -> float | str:
-            return cast(float | str, data)
+        total_internal_cost = d.pop("total_internal_cost")
 
-        total_internal_cost = _parse_total_internal_cost(d.pop("total_internal_cost"))
-
-        def _parse_total_external_value(data: object) -> float | str:
-            return cast(float | str, data)
-
-        total_external_value = _parse_total_external_value(
-            d.pop("total_external_value")
-        )
+        total_external_value = d.pop("total_external_value")
 
         currency = d.pop("currency")
 

@@ -22,6 +22,7 @@ class KPIUpcomingPaymentsSummary:
         count (str | Unset):  Default: '0'.
         total_amount (str | Unset):  Default: '0'.
         due_this_week (str | Unset):  Default: '0'.
+        upcoming_days (str | Unset):  Default: '0'.
     """
 
     currency: str
@@ -31,6 +32,7 @@ class KPIUpcomingPaymentsSummary:
     count: str | Unset = "0"
     total_amount: str | Unset = "0"
     due_this_week: str | Unset = "0"
+    upcoming_days: str | Unset = "0"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -47,6 +49,8 @@ class KPIUpcomingPaymentsSummary:
         total_amount = self.total_amount
 
         due_this_week = self.due_this_week
+
+        upcoming_days = self.upcoming_days
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -65,6 +69,8 @@ class KPIUpcomingPaymentsSummary:
             field_dict["totalAmount"] = total_amount
         if due_this_week is not UNSET:
             field_dict["dueThisWeek"] = due_this_week
+        if upcoming_days is not UNSET:
+            field_dict["upcomingDays"] = upcoming_days
 
         return field_dict
 
@@ -85,6 +91,8 @@ class KPIUpcomingPaymentsSummary:
 
         due_this_week = d.pop("dueThisWeek", UNSET)
 
+        upcoming_days = d.pop("upcomingDays", UNSET)
+
         kpi_upcoming_payments_summary = cls(
             currency=currency,
             amounts_available=amounts_available,
@@ -93,6 +101,7 @@ class KPIUpcomingPaymentsSummary:
             count=count,
             total_amount=total_amount,
             due_this_week=due_this_week,
+            upcoming_days=upcoming_days,
         )
 
         kpi_upcoming_payments_summary.additional_properties = d
