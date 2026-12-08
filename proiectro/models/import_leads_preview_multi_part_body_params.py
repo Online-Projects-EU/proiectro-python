@@ -25,7 +25,8 @@ class ImportLeadsPreviewMultiPartBodyParams:
         default_next_action (ImportLeadsPreviewMultiPartBodyParamsDefaultNextAction | Unset):  Default:
             ImportLeadsPreviewMultiPartBodyParamsDefaultNextAction.TRIAGE_LATER.
         assign_to_me (bool | None | Unset): Whether you own the imported leads. False leaves them with no owner, waiting
-            to be claimed. Left out, you own them.
+            to be claimed. Left out, you own them, unless the list is shared: a shared list's leads never start with an
+            owner, and true is refused for one.
         upload_token (None | str | Unset):
     """
 
