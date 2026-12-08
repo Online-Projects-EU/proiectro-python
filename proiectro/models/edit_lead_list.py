@@ -19,16 +19,16 @@ class EditLeadList:
     Attributes:
         name (str):
         updated_at (datetime.datetime):
-        description (None | str | Unset):  Default: ''.
-        instructions (None | str | Unset):  Default: ''.
+        description (None | str | Unset):
+        instructions (None | str | Unset):
         owner (None | str | Unset):
         is_active (bool | None | Unset):
     """
 
     name: str
     updated_at: datetime.datetime
-    description: None | str | Unset = ""
-    instructions: None | str | Unset = ""
+    description: None | str | Unset = UNSET
+    instructions: None | str | Unset = UNSET
     owner: None | str | Unset = UNSET
     is_active: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

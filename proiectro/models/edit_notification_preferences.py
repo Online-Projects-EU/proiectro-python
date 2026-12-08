@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,8 +12,8 @@ from ..models.edit_notification_preferences_scope import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.edit_notification_preferences_preferences import (
-        EditNotificationPreferencesPreferences,
+    from ..models.edit_notification_preferences_preferences_type_0 import (
+        EditNotificationPreferencesPreferencesType0,
     )
 
 
@@ -34,23 +34,31 @@ class EditNotificationPreferences:
 
         Attributes:
             scope (EditNotificationPreferencesScope | Unset):  Default: EditNotificationPreferencesScope.USER.
-            preferences (EditNotificationPreferencesPreferences | Unset):
+            preferences (EditNotificationPreferencesPreferencesType0 | None | Unset):
     """
 
     scope: EditNotificationPreferencesScope | Unset = (
         EditNotificationPreferencesScope.USER
     )
-    preferences: EditNotificationPreferencesPreferences | Unset = UNSET
+    preferences: EditNotificationPreferencesPreferencesType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.edit_notification_preferences_preferences_type_0 import (
+            EditNotificationPreferencesPreferencesType0,
+        )
+
         scope: str | Unset = UNSET
         if not isinstance(self.scope, Unset):
             scope = self.scope.value
 
-        preferences: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.preferences, Unset):
+        preferences: dict[str, Any] | None | Unset
+        if isinstance(self.preferences, Unset):
+            preferences = UNSET
+        elif isinstance(self.preferences, EditNotificationPreferencesPreferencesType0):
             preferences = self.preferences.to_dict()
+        else:
+            preferences = self.preferences
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -64,8 +72,8 @@ class EditNotificationPreferences:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.edit_notification_preferences_preferences import (
-            EditNotificationPreferencesPreferences,
+        from ..models.edit_notification_preferences_preferences_type_0 import (
+            EditNotificationPreferencesPreferencesType0,
         )
 
         d = dict(src_dict)
@@ -76,12 +84,28 @@ class EditNotificationPreferences:
         else:
             scope = EditNotificationPreferencesScope(_scope)
 
-        _preferences = d.pop("preferences", UNSET)
-        preferences: EditNotificationPreferencesPreferences | Unset
-        if isinstance(_preferences, Unset):
-            preferences = UNSET
-        else:
-            preferences = EditNotificationPreferencesPreferences.from_dict(_preferences)
+        def _parse_preferences(
+            data: object,
+        ) -> EditNotificationPreferencesPreferencesType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                preferences_type_0 = (
+                    EditNotificationPreferencesPreferencesType0.from_dict(data)
+                )
+
+                return preferences_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                EditNotificationPreferencesPreferencesType0 | None | Unset, data
+            )
+
+        preferences = _parse_preferences(d.pop("preferences", UNSET))
 
         edit_notification_preferences = cls(
             scope=scope,

@@ -23,6 +23,7 @@ class TenantProductLifecycleStage:
         visible_to_customer (bool):
         is_active (bool):
         transitions (list[str] | None | Unset):
+        transitions_display (list[str] | Unset):
     """
 
     id: str
@@ -33,6 +34,7 @@ class TenantProductLifecycleStage:
     visible_to_customer: bool
     is_active: bool
     transitions: list[str] | None | Unset = UNSET
+    transitions_display: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -59,6 +61,10 @@ class TenantProductLifecycleStage:
         else:
             transitions = self.transitions
 
+        transitions_display: list[str] | Unset = UNSET
+        if not isinstance(self.transitions_display, Unset):
+            transitions_display = self.transitions_display
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -74,6 +80,8 @@ class TenantProductLifecycleStage:
         )
         if transitions is not UNSET:
             field_dict["transitions"] = transitions
+        if transitions_display is not UNSET:
+            field_dict["transitions_display"] = transitions_display
 
         return field_dict
 
@@ -111,6 +119,8 @@ class TenantProductLifecycleStage:
 
         transitions = _parse_transitions(d.pop("transitions", UNSET))
 
+        transitions_display = cast(list[str], d.pop("transitions_display", UNSET))
+
         tenant_product_lifecycle_stage = cls(
             id=id,
             sequence_no=sequence_no,
@@ -120,6 +130,7 @@ class TenantProductLifecycleStage:
             visible_to_customer=visible_to_customer,
             is_active=is_active,
             transitions=transitions,
+            transitions_display=transitions_display,
         )
 
         tenant_product_lifecycle_stage.additional_properties = d

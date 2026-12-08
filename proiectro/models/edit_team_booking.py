@@ -21,7 +21,7 @@ class EditTeamBooking:
         end_date (str):
         name (str):
         product (None | str | Unset):
-        hours_per_day (int | None | Unset):  Default: 0.
+        hours_per_day (int | None | Unset):
         only_working_days (bool | None | Unset):
     """
 
@@ -30,7 +30,7 @@ class EditTeamBooking:
     end_date: str
     name: str
     product: None | str | Unset = UNSET
-    hours_per_day: int | None | Unset = 0
+    hours_per_day: int | None | Unset = UNSET
     only_working_days: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

@@ -26,7 +26,7 @@ class EditProduct:
         pricing_value (float | None | str | Unset):
         cost_value (float | None | str | Unset):
         cost_currency (None | str | Unset):
-        product_count (int | Unset):  Default: 1.
+        product_count (int | None | Unset):
         planned_start (None | str | Unset):
         planned_end (None | str | Unset):
         tracks_project (None | str | Unset):
@@ -41,7 +41,7 @@ class EditProduct:
     pricing_value: float | None | str | Unset = UNSET
     cost_value: float | None | str | Unset = UNSET
     cost_currency: None | str | Unset = UNSET
-    product_count: int | Unset = 1
+    product_count: int | None | Unset = UNSET
     planned_start: None | str | Unset = UNSET
     planned_end: None | str | Unset = UNSET
     tracks_project: None | str | Unset = UNSET
@@ -78,7 +78,11 @@ class EditProduct:
         else:
             cost_currency = self.cost_currency
 
-        product_count = self.product_count
+        product_count: int | None | Unset
+        if isinstance(self.product_count, Unset):
+            product_count = UNSET
+        else:
+            product_count = self.product_count
 
         planned_start: None | str | Unset
         if isinstance(self.planned_start, Unset):
@@ -169,7 +173,14 @@ class EditProduct:
 
         cost_currency = _parse_cost_currency(d.pop("cost_currency", UNSET))
 
-        product_count = d.pop("product_count", UNSET)
+        def _parse_product_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        product_count = _parse_product_count(d.pop("product_count", UNSET))
 
         def _parse_planned_start(data: object) -> None | str | Unset:
             if data is None:

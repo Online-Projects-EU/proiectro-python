@@ -19,13 +19,13 @@ class EditSupportRequestType:
         name (str):
         internal (bool | None | Unset):
         active (bool | None | Unset):
-        sequence_no (int | None | Unset):  Default: 1.
+        sequence_no (int | None | Unset):
     """
 
     name: str
     internal: bool | None | Unset = UNSET
     active: bool | None | Unset = UNSET
-    sequence_no: int | None | Unset = 1
+    sequence_no: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

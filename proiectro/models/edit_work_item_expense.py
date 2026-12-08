@@ -21,7 +21,7 @@ class EditWorkItemExpense:
         cost_type (None | str | Unset):
         resource_cost (None | str | Unset):
         resource_booking (None | str | Unset):
-        units (int | None | Unset):  Default: 1.
+        units (int | None | Unset):
         note (None | str | Unset):
     """
 
@@ -31,7 +31,7 @@ class EditWorkItemExpense:
     cost_type: None | str | Unset = UNSET
     resource_cost: None | str | Unset = UNSET
     resource_booking: None | str | Unset = UNSET
-    units: int | None | Unset = 1
+    units: int | None | Unset = UNSET
     note: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

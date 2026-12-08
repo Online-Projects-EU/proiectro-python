@@ -24,7 +24,7 @@ class EditCustomerAsset:
         description (None | str | Unset):
         internal_code (None | str | Unset):
         serial_number_or_uri (None | str | Unset):
-        status (str | Unset):  Default: 'active'.
+        status (None | str | Unset):
         installation_date (None | str | Unset):
         warranty_expiration (None | str | Unset):
         next_service_date (None | str | Unset):
@@ -40,7 +40,7 @@ class EditCustomerAsset:
     description: None | str | Unset = UNSET
     internal_code: None | str | Unset = UNSET
     serial_number_or_uri: None | str | Unset = UNSET
-    status: str | Unset = "active"
+    status: None | str | Unset = UNSET
     installation_date: None | str | Unset = UNSET
     warranty_expiration: None | str | Unset = UNSET
     next_service_date: None | str | Unset = UNSET
@@ -94,7 +94,11 @@ class EditCustomerAsset:
         else:
             serial_number_or_uri = self.serial_number_or_uri
 
-        status = self.status
+        status: None | str | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        else:
+            status = self.status
 
         installation_date: None | str | Unset
         if isinstance(self.installation_date, Unset):
@@ -227,7 +231,14 @@ class EditCustomerAsset:
             d.pop("serial_number_or_uri", UNSET)
         )
 
-        status = d.pop("status", UNSET)
+        def _parse_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status = _parse_status(d.pop("status", UNSET))
 
         def _parse_installation_date(data: object) -> None | str | Unset:
             if data is None:

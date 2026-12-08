@@ -7,16 +7,12 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.api_response import APIResponse
-from ...models.create_calendar_token import CreateCalendarToken
 from ...types import Response
 
 
 def _get_kwargs(
     tenant_path: str,
-    *,
-    body: CreateCalendarToken,
 ) -> dict[str, Any]:
-    headers: dict[str, Any] = {}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -25,11 +21,6 @@ def _get_kwargs(
         ),
     }
 
-    _kwargs["json"] = body.to_dict()
-
-    headers["Content-Type"] = "application/json"
-
-    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -67,17 +58,14 @@ def sync_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    body: CreateCalendarToken,
 ) -> Response[APIResponse]:
     """Create Calendar Token
 
-     Create a subscription link for an external calendar app, for a team member, a resource, a
-    project or a customer. Anyone with the link can read that calendar without signing in, so share
-    it only with apps you trust.
+     Create a subscription link to your own calendar, for an external calendar app. Anyone with the
+    link can read the calendar without signing in, so share it only with apps you trust.
 
     Args:
         tenant_path (str):
-        body (CreateCalendarToken): Input schema for creating a calendar subscription token
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -89,7 +77,6 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        body=body,
     )
 
     response = client.get_httpx_client().request(
@@ -103,17 +90,14 @@ def sync(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    body: CreateCalendarToken,
 ) -> APIResponse | None:
     """Create Calendar Token
 
-     Create a subscription link for an external calendar app, for a team member, a resource, a
-    project or a customer. Anyone with the link can read that calendar without signing in, so share
-    it only with apps you trust.
+     Create a subscription link to your own calendar, for an external calendar app. Anyone with the
+    link can read the calendar without signing in, so share it only with apps you trust.
 
     Args:
         tenant_path (str):
-        body (CreateCalendarToken): Input schema for creating a calendar subscription token
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -126,7 +110,6 @@ def sync(
     return sync_detailed(
         tenant_path=tenant_path,
         client=client,
-        body=body,
     ).parsed
 
 
@@ -134,17 +117,14 @@ async def asyncio_detailed(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    body: CreateCalendarToken,
 ) -> Response[APIResponse]:
     """Create Calendar Token
 
-     Create a subscription link for an external calendar app, for a team member, a resource, a
-    project or a customer. Anyone with the link can read that calendar without signing in, so share
-    it only with apps you trust.
+     Create a subscription link to your own calendar, for an external calendar app. Anyone with the
+    link can read the calendar without signing in, so share it only with apps you trust.
 
     Args:
         tenant_path (str):
-        body (CreateCalendarToken): Input schema for creating a calendar subscription token
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,7 +136,6 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        body=body,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -168,17 +147,14 @@ async def asyncio(
     tenant_path: str,
     *,
     client: AuthenticatedClient,
-    body: CreateCalendarToken,
 ) -> APIResponse | None:
     """Create Calendar Token
 
-     Create a subscription link for an external calendar app, for a team member, a resource, a
-    project or a customer. Anyone with the link can read that calendar without signing in, so share
-    it only with apps you trust.
+     Create a subscription link to your own calendar, for an external calendar app. Anyone with the
+    link can read the calendar without signing in, so share it only with apps you trust.
 
     Args:
         tenant_path (str):
-        body (CreateCalendarToken): Input schema for creating a calendar subscription token
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -192,6 +168,5 @@ async def asyncio(
         await asyncio_detailed(
             tenant_path=tenant_path,
             client=client,
-            body=body,
         )
     ).parsed

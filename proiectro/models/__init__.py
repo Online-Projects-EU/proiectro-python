@@ -373,7 +373,6 @@ from .compare_option import CompareOption
 from .contact_invitation import ContactInvitation
 from .cost_item import CostItem
 from .create_bridge import CreateBridge
-from .create_calendar_token import CreateCalendarToken
 from .customer_asset_ticket_item import CustomerAssetTicketItem
 from .customer_portal_project_product_item import CustomerPortalProjectProductItem
 from .daily_availability import DailyAvailability
@@ -398,7 +397,9 @@ from .edit_comment import EditComment
 from .edit_contact import EditContact
 from .edit_cost_type import EditCostType
 from .edit_custom_form import EditCustomForm
-from .edit_custom_form_data_classification import EditCustomFormDataClassification
+from .edit_custom_form_data_classification_type_0 import (
+    EditCustomFormDataClassificationType0,
+)
 from .edit_customer_asset import EditCustomerAsset
 from .edit_customer_location import EditCustomerLocation
 from .edit_document import EditDocument
@@ -426,7 +427,7 @@ from .edit_internal_support_request_comment import EditInternalSupportRequestCom
 from .edit_label import EditLabel
 from .edit_lead import EditLead
 from .edit_lead_list import EditLeadList
-from .edit_lead_source import EditLeadSource
+from .edit_lead_source_type_0 import EditLeadSourceType0
 from .edit_location import EditLocation
 from .edit_member_misc_preferences import EditMemberMiscPreferences
 from .edit_member_preferences import EditMemberPreferences
@@ -434,8 +435,8 @@ from .edit_my_meeting_page import EditMyMeetingPage
 from .edit_my_profile import EditMyProfile
 from .edit_my_time_off import EditMyTimeOff
 from .edit_notification_preferences import EditNotificationPreferences
-from .edit_notification_preferences_preferences import (
-    EditNotificationPreferencesPreferences,
+from .edit_notification_preferences_preferences_type_0 import (
+    EditNotificationPreferencesPreferencesType0,
 )
 from .edit_notification_preferences_scope import EditNotificationPreferencesScope
 from .edit_operational_item import EditOperationalItem
@@ -1848,7 +1849,6 @@ __all__ = (
     "ContactInvitation",
     "CostItem",
     "CreateBridge",
-    "CreateCalendarToken",
     "CustomerAssetTicketItem",
     "CustomerPortalProjectProductItem",
     "DailyAvailability",
@@ -1875,7 +1875,7 @@ __all__ = (
     "EditCustomerAsset",
     "EditCustomerLocation",
     "EditCustomForm",
-    "EditCustomFormDataClassification",
+    "EditCustomFormDataClassificationType0",
     "EditDocument",
     "EditDocumentDataClassificationType0",
     "EditDocumentSeries",
@@ -1897,7 +1897,7 @@ __all__ = (
     "EditLabel",
     "EditLead",
     "EditLeadList",
-    "EditLeadSource",
+    "EditLeadSourceType0",
     "EditLocation",
     "EditMemberMiscPreferences",
     "EditMemberPreferences",
@@ -1905,7 +1905,7 @@ __all__ = (
     "EditMyProfile",
     "EditMyTimeOff",
     "EditNotificationPreferences",
-    "EditNotificationPreferencesPreferences",
+    "EditNotificationPreferencesPreferencesType0",
     "EditNotificationPreferencesScope",
     "EditOperationalItem",
     "EditOperationalItemPriorityType0",

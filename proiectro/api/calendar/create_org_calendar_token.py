@@ -6,68 +6,38 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.add_external_support_request_comment import (
-    AddExternalSupportRequestComment,
-)
 from ...models.api_response import APIResponse
-from ...models.pydantic_detail import PydanticDetail
 from ...types import Response
 
 
 def _get_kwargs(
     tenant_path: str,
-    *,
-    body: AddExternalSupportRequestComment,
+    org_id: str,
 ) -> dict[str, Any]:
-    headers: dict[str, Any] = {}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": "/api/v1/{tenant_path}/add_own_external_support_request_comment".format(
+        "url": "/api/v1/{tenant_path}/calendar/org/{org_id}/token".format(
             tenant_path=quote(str(tenant_path), safe=""),
+            org_id=quote(str(org_id), safe=""),
         ),
     }
 
-    _kwargs["json"] = body.to_dict()
-
-    headers["Content-Type"] = "application/json"
-
-    _kwargs["headers"] = headers
     return _kwargs
 
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> APIResponse | PydanticDetail | None:
+) -> APIResponse | None:
     if response.status_code == 200:
         response_200 = APIResponse.from_dict(response.json())
 
         return response_200
 
-    if response.status_code == 403:
-        response_403 = APIResponse.from_dict(response.json())
+    if response.status_code == 400:
+        response_400 = APIResponse.from_dict(response.json())
 
-        return response_403
-
-    if response.status_code == 404:
-        response_404 = APIResponse.from_dict(response.json())
-
-        return response_404
-
-    if response.status_code == 409:
-        response_409 = APIResponse.from_dict(response.json())
-
-        return response_409
-
-    if response.status_code == 422:
-        response_422 = PydanticDetail.from_dict(response.json())
-
-        return response_422
-
-    if response.status_code == 500:
-        response_500 = APIResponse.from_dict(response.json())
-
-        return response_500
+        return response_400
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -77,7 +47,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[APIResponse | PydanticDetail]:
+) -> Response[APIResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -88,29 +58,30 @@ def _build_response(
 
 def sync_detailed(
     tenant_path: str,
+    org_id: str,
     *,
     client: AuthenticatedClient,
-    body: AddExternalSupportRequestComment,
-) -> Response[APIResponse | PydanticDetail]:
-    """Add Own External Support Request Comment
+) -> Response[APIResponse]:
+    """Create Org Calendar Token
 
-     Add a comment to a support request you opened. The assignee is notified.
+     Create a subscription link to a customer's calendar, for an external calendar app. Anyone with
+    the link can read the calendar without signing in, for as long as you may open it yourself.
 
     Args:
         tenant_path (str):
-        body (AddExternalSupportRequestComment):
+        org_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[APIResponse | PydanticDetail]
+        Response[APIResponse]
     """
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        body=body,
+        org_id=org_id,
     )
 
     response = client.get_httpx_client().request(
@@ -122,58 +93,60 @@ def sync_detailed(
 
 def sync(
     tenant_path: str,
+    org_id: str,
     *,
     client: AuthenticatedClient,
-    body: AddExternalSupportRequestComment,
-) -> APIResponse | PydanticDetail | None:
-    """Add Own External Support Request Comment
+) -> APIResponse | None:
+    """Create Org Calendar Token
 
-     Add a comment to a support request you opened. The assignee is notified.
+     Create a subscription link to a customer's calendar, for an external calendar app. Anyone with
+    the link can read the calendar without signing in, for as long as you may open it yourself.
 
     Args:
         tenant_path (str):
-        body (AddExternalSupportRequestComment):
+        org_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        APIResponse | PydanticDetail
+        APIResponse
     """
 
     return sync_detailed(
         tenant_path=tenant_path,
+        org_id=org_id,
         client=client,
-        body=body,
     ).parsed
 
 
 async def asyncio_detailed(
     tenant_path: str,
+    org_id: str,
     *,
     client: AuthenticatedClient,
-    body: AddExternalSupportRequestComment,
-) -> Response[APIResponse | PydanticDetail]:
-    """Add Own External Support Request Comment
+) -> Response[APIResponse]:
+    """Create Org Calendar Token
 
-     Add a comment to a support request you opened. The assignee is notified.
+     Create a subscription link to a customer's calendar, for an external calendar app. Anyone with
+    the link can read the calendar without signing in, for as long as you may open it yourself.
 
     Args:
         tenant_path (str):
-        body (AddExternalSupportRequestComment):
+        org_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[APIResponse | PydanticDetail]
+        Response[APIResponse]
     """
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        body=body,
+        org_id=org_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -183,30 +156,31 @@ async def asyncio_detailed(
 
 async def asyncio(
     tenant_path: str,
+    org_id: str,
     *,
     client: AuthenticatedClient,
-    body: AddExternalSupportRequestComment,
-) -> APIResponse | PydanticDetail | None:
-    """Add Own External Support Request Comment
+) -> APIResponse | None:
+    """Create Org Calendar Token
 
-     Add a comment to a support request you opened. The assignee is notified.
+     Create a subscription link to a customer's calendar, for an external calendar app. Anyone with
+    the link can read the calendar without signing in, for as long as you may open it yourself.
 
     Args:
         tenant_path (str):
-        body (AddExternalSupportRequestComment):
+        org_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        APIResponse | PydanticDetail
+        APIResponse
     """
 
     return (
         await asyncio_detailed(
             tenant_path=tenant_path,
+            org_id=org_id,
             client=client,
-            body=body,
         )
     ).parsed

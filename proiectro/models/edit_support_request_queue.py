@@ -19,7 +19,7 @@ class EditSupportRequestQueue:
         name (str):
         internal (bool | None | Unset):
         active (bool | None | Unset):
-        sequence_no (int | None | Unset):  Default: 1.
+        sequence_no (int | None | Unset):
         owner_role_id (None | str | Unset):
         automatically_assign (bool | None | Unset):
         expire_after_days (int | None | Unset):
@@ -28,7 +28,7 @@ class EditSupportRequestQueue:
     name: str
     internal: bool | None | Unset = UNSET
     active: bool | None | Unset = UNSET
-    sequence_no: int | None | Unset = 1
+    sequence_no: int | None | Unset = UNSET
     owner_role_id: None | str | Unset = UNSET
     automatically_assign: bool | None | Unset = UNSET
     expire_after_days: int | None | Unset = UNSET

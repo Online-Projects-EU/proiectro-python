@@ -18,8 +18,8 @@ class EditQueueRule:
     Attributes:
         name (str):
         target_queue (str):
-        description (None | str | Unset):  Default: ''.
-        priority (int | Unset):  Default: 100.
+        description (None | str | Unset):
+        priority (int | None | Unset):
         active (bool | None | Unset):
         request_type (None | str | Unset):
         request_severity (None | str | Unset):
@@ -27,8 +27,8 @@ class EditQueueRule:
 
     name: str
     target_queue: str
-    description: None | str | Unset = ""
-    priority: int | Unset = 100
+    description: None | str | Unset = UNSET
+    priority: int | None | Unset = UNSET
     active: bool | None | Unset = UNSET
     request_type: None | str | Unset = UNSET
     request_severity: None | str | Unset = UNSET
@@ -45,7 +45,11 @@ class EditQueueRule:
         else:
             description = self.description
 
-        priority = self.priority
+        priority: int | None | Unset
+        if isinstance(self.priority, Unset):
+            priority = UNSET
+        else:
+            priority = self.priority
 
         active: bool | None | Unset
         if isinstance(self.active, Unset):
@@ -102,7 +106,14 @@ class EditQueueRule:
 
         description = _parse_description(d.pop("description", UNSET))
 
-        priority = d.pop("priority", UNSET)
+        def _parse_priority(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        priority = _parse_priority(d.pop("priority", UNSET))
 
         def _parse_active(data: object) -> bool | None | Unset:
             if data is None:

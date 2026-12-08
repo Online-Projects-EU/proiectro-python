@@ -27,12 +27,11 @@ class EditProposal:
         rfp_publication (None | str | Unset):
         customer_location (None | str | Unset):
         customer_asset (None | str | Unset):
-        pricing_strategy (EditProposalPricingStrategyType0 | None | Unset):  Default:
-            EditProposalPricingStrategyType0.PRODUCT_PRICES.
-        pricing_adjustment_percent (float | str | Unset):  Default: 0.0.
-        pricing_adjustment_amount (float | str | Unset):  Default: 0.0.
-        target_margin_percent (float | str | Unset):  Default: 30.0.
-        minimum_margin_percent (float | str | Unset):  Default: 20.0.
+        pricing_strategy (EditProposalPricingStrategyType0 | None | Unset):
+        pricing_adjustment_percent (float | None | str | Unset):
+        pricing_adjustment_amount (float | None | str | Unset):
+        target_margin_percent (float | None | str | Unset):
+        minimum_margin_percent (float | None | str | Unset):
         proposal_valid_since (None | str | Unset):
         proposal_valid_until (None | str | Unset):
         project_start_date (None | str | Unset):
@@ -55,13 +54,11 @@ class EditProposal:
     rfp_publication: None | str | Unset = UNSET
     customer_location: None | str | Unset = UNSET
     customer_asset: None | str | Unset = UNSET
-    pricing_strategy: EditProposalPricingStrategyType0 | None | Unset = (
-        EditProposalPricingStrategyType0.PRODUCT_PRICES
-    )
-    pricing_adjustment_percent: float | str | Unset = 0.0
-    pricing_adjustment_amount: float | str | Unset = 0.0
-    target_margin_percent: float | str | Unset = 30.0
-    minimum_margin_percent: float | str | Unset = 20.0
+    pricing_strategy: EditProposalPricingStrategyType0 | None | Unset = UNSET
+    pricing_adjustment_percent: float | None | str | Unset = UNSET
+    pricing_adjustment_amount: float | None | str | Unset = UNSET
+    target_margin_percent: float | None | str | Unset = UNSET
+    minimum_margin_percent: float | None | str | Unset = UNSET
     proposal_valid_since: None | str | Unset = UNSET
     proposal_valid_until: None | str | Unset = UNSET
     project_start_date: None | str | Unset = UNSET
@@ -118,25 +115,25 @@ class EditProposal:
         else:
             pricing_strategy = self.pricing_strategy
 
-        pricing_adjustment_percent: float | str | Unset
+        pricing_adjustment_percent: float | None | str | Unset
         if isinstance(self.pricing_adjustment_percent, Unset):
             pricing_adjustment_percent = UNSET
         else:
             pricing_adjustment_percent = self.pricing_adjustment_percent
 
-        pricing_adjustment_amount: float | str | Unset
+        pricing_adjustment_amount: float | None | str | Unset
         if isinstance(self.pricing_adjustment_amount, Unset):
             pricing_adjustment_amount = UNSET
         else:
             pricing_adjustment_amount = self.pricing_adjustment_amount
 
-        target_margin_percent: float | str | Unset
+        target_margin_percent: float | None | str | Unset
         if isinstance(self.target_margin_percent, Unset):
             target_margin_percent = UNSET
         else:
             target_margin_percent = self.target_margin_percent
 
-        minimum_margin_percent: float | str | Unset
+        minimum_margin_percent: float | None | str | Unset
         if isinstance(self.minimum_margin_percent, Unset):
             minimum_margin_percent = UNSET
         else:
@@ -346,37 +343,49 @@ class EditProposal:
 
         pricing_strategy = _parse_pricing_strategy(d.pop("pricing_strategy", UNSET))
 
-        def _parse_pricing_adjustment_percent(data: object) -> float | str | Unset:
+        def _parse_pricing_adjustment_percent(
+            data: object,
+        ) -> float | None | str | Unset:
+            if data is None:
+                return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | str | Unset, data)
+            return cast(float | None | str | Unset, data)
 
         pricing_adjustment_percent = _parse_pricing_adjustment_percent(
             d.pop("pricing_adjustment_percent", UNSET)
         )
 
-        def _parse_pricing_adjustment_amount(data: object) -> float | str | Unset:
+        def _parse_pricing_adjustment_amount(
+            data: object,
+        ) -> float | None | str | Unset:
+            if data is None:
+                return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | str | Unset, data)
+            return cast(float | None | str | Unset, data)
 
         pricing_adjustment_amount = _parse_pricing_adjustment_amount(
             d.pop("pricing_adjustment_amount", UNSET)
         )
 
-        def _parse_target_margin_percent(data: object) -> float | str | Unset:
+        def _parse_target_margin_percent(data: object) -> float | None | str | Unset:
+            if data is None:
+                return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | str | Unset, data)
+            return cast(float | None | str | Unset, data)
 
         target_margin_percent = _parse_target_margin_percent(
             d.pop("target_margin_percent", UNSET)
         )
 
-        def _parse_minimum_margin_percent(data: object) -> float | str | Unset:
+        def _parse_minimum_margin_percent(data: object) -> float | None | str | Unset:
+            if data is None:
+                return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | str | Unset, data)
+            return cast(float | None | str | Unset, data)
 
         minimum_margin_percent = _parse_minimum_margin_percent(
             d.pop("minimum_margin_percent", UNSET)

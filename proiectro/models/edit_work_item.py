@@ -18,7 +18,7 @@ class EditWorkItem:
     Attributes:
         name (str):
         parent (str):
-        description (None | str | Unset):  Default: ''.
+        description (None | str | Unset):
         estimated_work_hours (int | None | Unset):
         planned_start_date (None | str | Unset):
         planned_finish_date (None | str | Unset):
@@ -32,7 +32,7 @@ class EditWorkItem:
 
     name: str
     parent: str
-    description: None | str | Unset = ""
+    description: None | str | Unset = UNSET
     estimated_work_hours: int | None | Unset = UNSET
     planned_start_date: None | str | Unset = UNSET
     planned_finish_date: None | str | Unset = UNSET

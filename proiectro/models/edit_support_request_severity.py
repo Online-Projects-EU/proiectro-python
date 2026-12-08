@@ -19,15 +19,15 @@ class EditSupportRequestSeverity:
         name (str):
         internal (bool | None | Unset):
         active (bool | None | Unset):
-        sequence_no (int | None | Unset):  Default: 1.
-        score (int | Unset):  Default: 1.
+        sequence_no (int | None | Unset):
+        score (int | None | Unset):
     """
 
     name: str
     internal: bool | None | Unset = UNSET
     active: bool | None | Unset = UNSET
-    sequence_no: int | None | Unset = 1
-    score: int | Unset = 1
+    sequence_no: int | None | Unset = UNSET
+    score: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,7 +51,11 @@ class EditSupportRequestSeverity:
         else:
             sequence_no = self.sequence_no
 
-        score = self.score
+        score: int | None | Unset
+        if isinstance(self.score, Unset):
+            score = UNSET
+        else:
+            score = self.score
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -103,7 +107,14 @@ class EditSupportRequestSeverity:
 
         sequence_no = _parse_sequence_no(d.pop("sequence_no", UNSET))
 
-        score = d.pop("score", UNSET)
+        def _parse_score(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        score = _parse_score(d.pop("score", UNSET))
 
         edit_support_request_severity = cls(
             name=name,

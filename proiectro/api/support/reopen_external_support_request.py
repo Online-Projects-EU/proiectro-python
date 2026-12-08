@@ -79,7 +79,8 @@ def sync_detailed(
 ) -> Response[APIResponse]:
     """Reopen External Support Request
 
-     Reopen a closed external support request within the allowed time window.
+     Reopen a closed external support request within the allowed time window,
+    for example when the customer calls back to say the problem returned.
 
     Args:
         tenant_path (str):
@@ -113,7 +114,8 @@ def sync(
 ) -> APIResponse | None:
     """Reopen External Support Request
 
-     Reopen a closed external support request within the allowed time window.
+     Reopen a closed external support request within the allowed time window,
+    for example when the customer calls back to say the problem returned.
 
     Args:
         tenant_path (str):
@@ -142,7 +144,8 @@ async def asyncio_detailed(
 ) -> Response[APIResponse]:
     """Reopen External Support Request
 
-     Reopen a closed external support request within the allowed time window.
+     Reopen a closed external support request within the allowed time window,
+    for example when the customer calls back to say the problem returned.
 
     Args:
         tenant_path (str):
@@ -174,7 +177,8 @@ async def asyncio(
 ) -> APIResponse | None:
     """Reopen External Support Request
 
-     Reopen a closed external support request within the allowed time window.
+     Reopen a closed external support request within the allowed time window,
+    for example when the customer calls back to say the problem returned.
 
     Args:
         tenant_path (str):

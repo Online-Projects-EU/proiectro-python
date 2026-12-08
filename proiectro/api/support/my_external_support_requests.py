@@ -206,9 +206,9 @@ def sync_detailed(
 ) -> Response[OutputMySupportRequests]:
     """My External Support Requests
 
-     View your submitted external support requests currently being processed.
+     View the open external support requests you opened on a customer's behalf.
     Track customer-facing tickets, monitor resolutions, and manage escalations.
-    Shows all external tickets you've created across queues and teams.
+    Opening one from the list needs permission to view external requests.
     Essential for coordinating customer support and tracking issue status.
 
     Args:
@@ -288,9 +288,9 @@ def sync(
 ) -> OutputMySupportRequests | None:
     """My External Support Requests
 
-     View your submitted external support requests currently being processed.
+     View the open external support requests you opened on a customer's behalf.
     Track customer-facing tickets, monitor resolutions, and manage escalations.
-    Shows all external tickets you've created across queues and teams.
+    Opening one from the list needs permission to view external requests.
     Essential for coordinating customer support and tracking issue status.
 
     Args:
@@ -365,9 +365,9 @@ async def asyncio_detailed(
 ) -> Response[OutputMySupportRequests]:
     """My External Support Requests
 
-     View your submitted external support requests currently being processed.
+     View the open external support requests you opened on a customer's behalf.
     Track customer-facing tickets, monitor resolutions, and manage escalations.
-    Shows all external tickets you've created across queues and teams.
+    Opening one from the list needs permission to view external requests.
     Essential for coordinating customer support and tracking issue status.
 
     Args:
@@ -445,9 +445,9 @@ async def asyncio(
 ) -> OutputMySupportRequests | None:
     """My External Support Requests
 
-     View your submitted external support requests currently being processed.
+     View the open external support requests you opened on a customer's behalf.
     Track customer-facing tickets, monitor resolutions, and manage escalations.
-    Shows all external tickets you've created across queues and teams.
+    Opening one from the list needs permission to view external requests.
     Essential for coordinating customer support and tracking issue status.
 
     Args:

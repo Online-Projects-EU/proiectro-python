@@ -6,8 +6,8 @@ from typing import Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.edit_custom_form_data_classification import (
-    EditCustomFormDataClassification,
+from ..models.edit_custom_form_data_classification_type_0 import (
+    EditCustomFormDataClassificationType0,
 )
 from ..types import UNSET, Unset
 
@@ -19,26 +19,23 @@ class EditCustomForm:
     """
     Attributes:
         name (str):
-        description (None | str | Unset):  Default: ''.
+        description (None | str | Unset):
         slug (None | str | Unset):
-        submit_button_text (None | str | Unset):  Default: 'Submit'.
-        success_message (None | str | Unset):  Default: ''.
-        is_active (bool | Unset):  Default: True.
-        data_classification (EditCustomFormDataClassification | Unset):  Default:
-            EditCustomFormDataClassification.INTERNAL.
+        submit_button_text (None | str | Unset):
+        success_message (None | str | Unset):
+        is_active (bool | None | Unset):
+        data_classification (EditCustomFormDataClassificationType0 | None | Unset):
         retention_days (int | None | Unset):
         notify_on_submit (list[str] | None | Unset):
     """
 
     name: str
-    description: None | str | Unset = ""
+    description: None | str | Unset = UNSET
     slug: None | str | Unset = UNSET
-    submit_button_text: None | str | Unset = "Submit"
-    success_message: None | str | Unset = ""
-    is_active: bool | Unset = True
-    data_classification: EditCustomFormDataClassification | Unset = (
-        EditCustomFormDataClassification.INTERNAL
-    )
+    submit_button_text: None | str | Unset = UNSET
+    success_message: None | str | Unset = UNSET
+    is_active: bool | None | Unset = UNSET
+    data_classification: EditCustomFormDataClassificationType0 | None | Unset = UNSET
     retention_days: int | None | Unset = UNSET
     notify_on_submit: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -70,11 +67,21 @@ class EditCustomForm:
         else:
             success_message = self.success_message
 
-        is_active = self.is_active
+        is_active: bool | None | Unset
+        if isinstance(self.is_active, Unset):
+            is_active = UNSET
+        else:
+            is_active = self.is_active
 
-        data_classification: str | Unset = UNSET
-        if not isinstance(self.data_classification, Unset):
+        data_classification: None | str | Unset
+        if isinstance(self.data_classification, Unset):
+            data_classification = UNSET
+        elif isinstance(
+            self.data_classification, EditCustomFormDataClassificationType0
+        ):
             data_classification = self.data_classification.value
+        else:
+            data_classification = self.data_classification
 
         retention_days: int | None | Unset
         if isinstance(self.retention_days, Unset):
@@ -160,14 +167,35 @@ class EditCustomForm:
 
         success_message = _parse_success_message(d.pop("success_message", UNSET))
 
-        is_active = d.pop("is_active", UNSET)
+        def _parse_is_active(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
 
-        _data_classification = d.pop("data_classification", UNSET)
-        data_classification: EditCustomFormDataClassification | Unset
-        if isinstance(_data_classification, Unset):
-            data_classification = UNSET
-        else:
-            data_classification = EditCustomFormDataClassification(_data_classification)
+        is_active = _parse_is_active(d.pop("is_active", UNSET))
+
+        def _parse_data_classification(
+            data: object,
+        ) -> EditCustomFormDataClassificationType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                data_classification_type_0 = EditCustomFormDataClassificationType0(data)
+
+                return data_classification_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EditCustomFormDataClassificationType0 | None | Unset, data)
+
+        data_classification = _parse_data_classification(
+            d.pop("data_classification", UNSET)
+        )
 
         def _parse_retention_days(data: object) -> int | None | Unset:
             if data is None:

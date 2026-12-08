@@ -7,22 +7,19 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.api_response import APIResponse
-from ...models.output_external_support_request_timeline import (
-    OutputExternalSupportRequestTimeline,
-)
 from ...types import Response
 
 
 def _get_kwargs(
     tenant_path: str,
-    support_request_id: str,
+    resource_id: str,
 ) -> dict[str, Any]:
 
     _kwargs: dict[str, Any] = {
-        "method": "get",
-        "url": "/api/v1/{tenant_path}/external_support_request_timeline_own/{support_request_id}".format(
+        "method": "post",
+        "url": "/api/v1/{tenant_path}/calendar/resource/{resource_id}/token".format(
             tenant_path=quote(str(tenant_path), safe=""),
-            support_request_id=quote(str(support_request_id), safe=""),
+            resource_id=quote(str(resource_id), safe=""),
         ),
     }
 
@@ -31,16 +28,16 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> APIResponse | OutputExternalSupportRequestTimeline | None:
+) -> APIResponse | None:
     if response.status_code == 200:
-        response_200 = OutputExternalSupportRequestTimeline.from_dict(response.json())
+        response_200 = APIResponse.from_dict(response.json())
 
         return response_200
 
-    if response.status_code == 404:
-        response_404 = APIResponse.from_dict(response.json())
+    if response.status_code == 400:
+        response_400 = APIResponse.from_dict(response.json())
 
-        return response_404
+        return response_400
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -50,7 +47,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[APIResponse | OutputExternalSupportRequestTimeline]:
+) -> Response[APIResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -61,32 +58,30 @@ def _build_response(
 
 def sync_detailed(
     tenant_path: str,
-    support_request_id: str,
+    resource_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[APIResponse | OutputExternalSupportRequestTimeline]:
-    """External Support Request Timeline Own
+) -> Response[APIResponse]:
+    """Create Resource Calendar Token
 
-     Track progress timeline for customer portal submitted requests transparently.
-    See when actions were taken and by whom for accountability. Only shows
-    comments marked as visible to requester. Useful for customers following
-    up on delayed responses and understanding current status.
+     Create a subscription link to a resource's calendar, for an external calendar app. Anyone with
+    the link can read the calendar without signing in, for as long as you may open it yourself.
 
     Args:
         tenant_path (str):
-        support_request_id (str):
+        resource_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[APIResponse | OutputExternalSupportRequestTimeline]
+        Response[APIResponse]
     """
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        support_request_id=support_request_id,
+        resource_id=resource_id,
     )
 
     response = client.get_httpx_client().request(
@@ -98,64 +93,60 @@ def sync_detailed(
 
 def sync(
     tenant_path: str,
-    support_request_id: str,
+    resource_id: str,
     *,
     client: AuthenticatedClient,
-) -> APIResponse | OutputExternalSupportRequestTimeline | None:
-    """External Support Request Timeline Own
+) -> APIResponse | None:
+    """Create Resource Calendar Token
 
-     Track progress timeline for customer portal submitted requests transparently.
-    See when actions were taken and by whom for accountability. Only shows
-    comments marked as visible to requester. Useful for customers following
-    up on delayed responses and understanding current status.
+     Create a subscription link to a resource's calendar, for an external calendar app. Anyone with
+    the link can read the calendar without signing in, for as long as you may open it yourself.
 
     Args:
         tenant_path (str):
-        support_request_id (str):
+        resource_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        APIResponse | OutputExternalSupportRequestTimeline
+        APIResponse
     """
 
     return sync_detailed(
         tenant_path=tenant_path,
-        support_request_id=support_request_id,
+        resource_id=resource_id,
         client=client,
     ).parsed
 
 
 async def asyncio_detailed(
     tenant_path: str,
-    support_request_id: str,
+    resource_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[APIResponse | OutputExternalSupportRequestTimeline]:
-    """External Support Request Timeline Own
+) -> Response[APIResponse]:
+    """Create Resource Calendar Token
 
-     Track progress timeline for customer portal submitted requests transparently.
-    See when actions were taken and by whom for accountability. Only shows
-    comments marked as visible to requester. Useful for customers following
-    up on delayed responses and understanding current status.
+     Create a subscription link to a resource's calendar, for an external calendar app. Anyone with
+    the link can read the calendar without signing in, for as long as you may open it yourself.
 
     Args:
         tenant_path (str):
-        support_request_id (str):
+        resource_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[APIResponse | OutputExternalSupportRequestTimeline]
+        Response[APIResponse]
     """
 
     kwargs = _get_kwargs(
         tenant_path=tenant_path,
-        support_request_id=support_request_id,
+        resource_id=resource_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -165,33 +156,31 @@ async def asyncio_detailed(
 
 async def asyncio(
     tenant_path: str,
-    support_request_id: str,
+    resource_id: str,
     *,
     client: AuthenticatedClient,
-) -> APIResponse | OutputExternalSupportRequestTimeline | None:
-    """External Support Request Timeline Own
+) -> APIResponse | None:
+    """Create Resource Calendar Token
 
-     Track progress timeline for customer portal submitted requests transparently.
-    See when actions were taken and by whom for accountability. Only shows
-    comments marked as visible to requester. Useful for customers following
-    up on delayed responses and understanding current status.
+     Create a subscription link to a resource's calendar, for an external calendar app. Anyone with
+    the link can read the calendar without signing in, for as long as you may open it yourself.
 
     Args:
         tenant_path (str):
-        support_request_id (str):
+        resource_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        APIResponse | OutputExternalSupportRequestTimeline
+        APIResponse
     """
 
     return (
         await asyncio_detailed(
             tenant_path=tenant_path,
-            support_request_id=support_request_id,
+            resource_id=resource_id,
             client=client,
         )
     ).parsed

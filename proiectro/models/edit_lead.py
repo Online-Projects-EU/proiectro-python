@@ -8,7 +8,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
-from ..models.edit_lead_source import EditLeadSource
+from ..models.edit_lead_source_type_0 import EditLeadSourceType0
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="EditLead")
@@ -20,42 +20,42 @@ class EditLead:
     Attributes:
         name (str):
         updated_at (datetime.datetime):
-        company_name (None | str | Unset):  Default: ''.
+        company_name (None | str | Unset):
         email (None | str | Unset):
-        phone (None | str | Unset):  Default: ''.
-        job_title (None | str | Unset):  Default: ''.
-        source (EditLeadSource | Unset):  Default: EditLeadSource.OTHER.
-        source_note (None | str | Unset):  Default: ''.
+        phone (None | str | Unset):
+        job_title (None | str | Unset):
+        source (EditLeadSourceType0 | None | Unset):
+        source_note (None | str | Unset):
         status (None | str | Unset): Read-only here: a lead changes status through the status actions, never by editing.
         owner (None | str | Unset):
         lead_list (None | str | Unset):
         next_action_at (None | str | Unset):
-        next_action_channel (None | str | Unset):  Default: ''.
-        next_action_note (None | str | Unset):  Default: ''.
-        notes (None | str | Unset):  Default: ''.
-        profile_url (None | str | Unset):  Default: ''.
-        company_url (None | str | Unset):  Default: ''.
+        next_action_channel (None | str | Unset):
+        next_action_note (None | str | Unset):
+        notes (None | str | Unset):
+        profile_url (None | str | Unset):
+        company_url (None | str | Unset):
         country (None | str | Unset):
         score (int | None | Unset):
     """
 
     name: str
     updated_at: datetime.datetime
-    company_name: None | str | Unset = ""
+    company_name: None | str | Unset = UNSET
     email: None | str | Unset = UNSET
-    phone: None | str | Unset = ""
-    job_title: None | str | Unset = ""
-    source: EditLeadSource | Unset = EditLeadSource.OTHER
-    source_note: None | str | Unset = ""
+    phone: None | str | Unset = UNSET
+    job_title: None | str | Unset = UNSET
+    source: EditLeadSourceType0 | None | Unset = UNSET
+    source_note: None | str | Unset = UNSET
     status: None | str | Unset = UNSET
     owner: None | str | Unset = UNSET
     lead_list: None | str | Unset = UNSET
     next_action_at: None | str | Unset = UNSET
-    next_action_channel: None | str | Unset = ""
-    next_action_note: None | str | Unset = ""
-    notes: None | str | Unset = ""
-    profile_url: None | str | Unset = ""
-    company_url: None | str | Unset = ""
+    next_action_channel: None | str | Unset = UNSET
+    next_action_note: None | str | Unset = UNSET
+    notes: None | str | Unset = UNSET
+    profile_url: None | str | Unset = UNSET
+    company_url: None | str | Unset = UNSET
     country: None | str | Unset = UNSET
     score: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -89,9 +89,13 @@ class EditLead:
         else:
             job_title = self.job_title
 
-        source: str | Unset = UNSET
-        if not isinstance(self.source, Unset):
+        source: None | str | Unset
+        if isinstance(self.source, Unset):
+            source = UNSET
+        elif isinstance(self.source, EditLeadSourceType0):
             source = self.source.value
+        else:
+            source = self.source
 
         source_note: None | str | Unset
         if isinstance(self.source_note, Unset):
@@ -253,12 +257,22 @@ class EditLead:
 
         job_title = _parse_job_title(d.pop("job_title", UNSET))
 
-        _source = d.pop("source", UNSET)
-        source: EditLeadSource | Unset
-        if isinstance(_source, Unset):
-            source = UNSET
-        else:
-            source = EditLeadSource(_source)
+        def _parse_source(data: object) -> EditLeadSourceType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                source_type_0 = EditLeadSourceType0(data)
+
+                return source_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EditLeadSourceType0 | None | Unset, data)
+
+        source = _parse_source(d.pop("source", UNSET))
 
         def _parse_source_note(data: object) -> None | str | Unset:
             if data is None:

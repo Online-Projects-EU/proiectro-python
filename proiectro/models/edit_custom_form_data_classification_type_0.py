@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class EditCustomFormDataClassification(str, Enum):
+class EditCustomFormDataClassificationType0(str, Enum):
     CONFIDENTIAL = "confidential"
     INTERNAL = "internal"
     PERSONAL_DATA = "personal_data"

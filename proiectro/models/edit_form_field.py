@@ -20,12 +20,12 @@ class EditFormField:
         label (str):
         field_type (EditFormFieldFieldType):
         step_id (None | str | Unset):
-        sequence (int | Unset):  Default: 0.
-        required (bool | Unset):  Default: False.
-        is_summary_field (bool | Unset):  Default: False.
-        is_personal_data (bool | Unset):  Default: False.
-        placeholder (None | str | Unset):  Default: ''.
-        help_text (None | str | Unset):  Default: ''.
+        sequence (int | None | Unset):
+        required (bool | None | Unset):
+        is_summary_field (bool | None | Unset):
+        is_personal_data (bool | None | Unset):
+        placeholder (None | str | Unset):
+        help_text (None | str | Unset):
         choices (list[str] | None | Unset):
         min_length (int | None | Unset):
         max_length (int | None | Unset):
@@ -39,12 +39,12 @@ class EditFormField:
     label: str
     field_type: EditFormFieldFieldType
     step_id: None | str | Unset = UNSET
-    sequence: int | Unset = 0
-    required: bool | Unset = False
-    is_summary_field: bool | Unset = False
-    is_personal_data: bool | Unset = False
-    placeholder: None | str | Unset = ""
-    help_text: None | str | Unset = ""
+    sequence: int | None | Unset = UNSET
+    required: bool | None | Unset = UNSET
+    is_summary_field: bool | None | Unset = UNSET
+    is_personal_data: bool | None | Unset = UNSET
+    placeholder: None | str | Unset = UNSET
+    help_text: None | str | Unset = UNSET
     choices: list[str] | None | Unset = UNSET
     min_length: int | None | Unset = UNSET
     max_length: int | None | Unset = UNSET
@@ -67,13 +67,29 @@ class EditFormField:
         else:
             step_id = self.step_id
 
-        sequence = self.sequence
+        sequence: int | None | Unset
+        if isinstance(self.sequence, Unset):
+            sequence = UNSET
+        else:
+            sequence = self.sequence
 
-        required = self.required
+        required: bool | None | Unset
+        if isinstance(self.required, Unset):
+            required = UNSET
+        else:
+            required = self.required
 
-        is_summary_field = self.is_summary_field
+        is_summary_field: bool | None | Unset
+        if isinstance(self.is_summary_field, Unset):
+            is_summary_field = UNSET
+        else:
+            is_summary_field = self.is_summary_field
 
-        is_personal_data = self.is_personal_data
+        is_personal_data: bool | None | Unset
+        if isinstance(self.is_personal_data, Unset):
+            is_personal_data = UNSET
+        else:
+            is_personal_data = self.is_personal_data
 
         placeholder: None | str | Unset
         if isinstance(self.placeholder, Unset):
@@ -190,13 +206,41 @@ class EditFormField:
 
         step_id = _parse_step_id(d.pop("step_id", UNSET))
 
-        sequence = d.pop("sequence", UNSET)
+        def _parse_sequence(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        required = d.pop("required", UNSET)
+        sequence = _parse_sequence(d.pop("sequence", UNSET))
 
-        is_summary_field = d.pop("is_summary_field", UNSET)
+        def _parse_required(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
 
-        is_personal_data = d.pop("is_personal_data", UNSET)
+        required = _parse_required(d.pop("required", UNSET))
+
+        def _parse_is_summary_field(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_summary_field = _parse_is_summary_field(d.pop("is_summary_field", UNSET))
+
+        def _parse_is_personal_data(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_personal_data = _parse_is_personal_data(d.pop("is_personal_data", UNSET))
 
         def _parse_placeholder(data: object) -> None | str | Unset:
             if data is None:

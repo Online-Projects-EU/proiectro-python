@@ -17,16 +17,16 @@ class EditProcessStage:
     Attributes:
         name (str):
         sequence_no (int):
-        description (str | Unset):  Default: ''.
-        instructions (str | Unset):  Default: ''.
+        description (None | str | Unset):
+        instructions (None | str | Unset):
         is_active (bool | None | Unset):
         requires_approval (bool | None | Unset):
     """
 
     name: str
     sequence_no: int
-    description: str | Unset = ""
-    instructions: str | Unset = ""
+    description: None | str | Unset = UNSET
+    instructions: None | str | Unset = UNSET
     is_active: bool | None | Unset = UNSET
     requires_approval: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -36,9 +36,17 @@ class EditProcessStage:
 
         sequence_no = self.sequence_no
 
-        description = self.description
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
-        instructions = self.instructions
+        instructions: None | str | Unset
+        if isinstance(self.instructions, Unset):
+            instructions = UNSET
+        else:
+            instructions = self.instructions
 
         is_active: bool | None | Unset
         if isinstance(self.is_active, Unset):
@@ -78,9 +86,23 @@ class EditProcessStage:
 
         sequence_no = d.pop("sequence_no")
 
-        description = d.pop("description", UNSET)
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        instructions = d.pop("instructions", UNSET)
+        description = _parse_description(d.pop("description", UNSET))
+
+        def _parse_instructions(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        instructions = _parse_instructions(d.pop("instructions", UNSET))
 
         def _parse_is_active(data: object) -> bool | None | Unset:
             if data is None:

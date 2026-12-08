@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class EditLeadSource(str, Enum):
+class EditLeadSourceType0(str, Enum):
     COLD_CALL = "cold_call"
     COLD_EMAIL = "cold_email"
     EMAIL_CAMPAIGN = "email_campaign"

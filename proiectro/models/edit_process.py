@@ -16,7 +16,7 @@ class EditProcess:
     """
     Attributes:
         name (str):
-        description (str | Unset):  Default: ''.
+        description (None | str | Unset):
         is_active (bool | None | Unset):
         allow_backward_move (bool | None | Unset):
         allow_skip_move (bool | None | Unset):
@@ -24,7 +24,7 @@ class EditProcess:
     """
 
     name: str
-    description: str | Unset = ""
+    description: None | str | Unset = UNSET
     is_active: bool | None | Unset = UNSET
     allow_backward_move: bool | None | Unset = UNSET
     allow_skip_move: bool | None | Unset = UNSET
@@ -34,7 +34,11 @@ class EditProcess:
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        description = self.description
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
         is_active: bool | None | Unset
         if isinstance(self.is_active, Unset):
@@ -85,7 +89,14 @@ class EditProcess:
         d = dict(src_dict)
         name = d.pop("name")
 
-        description = d.pop("description", UNSET)
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(d.pop("description", UNSET))
 
         def _parse_is_active(data: object) -> bool | None | Unset:
             if data is None:

@@ -21,7 +21,7 @@ class EditResourceBooking:
         end_date (str):
         name (str):
         product (None | str | Unset):
-        hours_per_day (int | None | Unset):  Default: 0.
+        hours_per_day (int | None | Unset):
     """
 
     resource: str
@@ -29,7 +29,7 @@ class EditResourceBooking:
     end_date: str
     name: str
     product: None | str | Unset = UNSET
-    hours_per_day: int | None | Unset = 0
+    hours_per_day: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

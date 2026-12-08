@@ -206,7 +206,7 @@ def sync_detailed(
 ) -> Response[OutputMySupportRequests]:
     """My Closed External Support Requests
 
-     Access your resolved external support request history and solutions.
+     View the closed external support requests you opened on a customer's behalf.
     Review past customer issues, analyze resolution patterns, and reference
     solutions for similar future cases. Closed tickets can be reopened
     within configured windows if issues resurface.
@@ -288,7 +288,7 @@ def sync(
 ) -> OutputMySupportRequests | None:
     """My Closed External Support Requests
 
-     Access your resolved external support request history and solutions.
+     View the closed external support requests you opened on a customer's behalf.
     Review past customer issues, analyze resolution patterns, and reference
     solutions for similar future cases. Closed tickets can be reopened
     within configured windows if issues resurface.
@@ -365,7 +365,7 @@ async def asyncio_detailed(
 ) -> Response[OutputMySupportRequests]:
     """My Closed External Support Requests
 
-     Access your resolved external support request history and solutions.
+     View the closed external support requests you opened on a customer's behalf.
     Review past customer issues, analyze resolution patterns, and reference
     solutions for similar future cases. Closed tickets can be reopened
     within configured windows if issues resurface.
@@ -445,7 +445,7 @@ async def asyncio(
 ) -> OutputMySupportRequests | None:
     """My Closed External Support Requests
 
-     Access your resolved external support request history and solutions.
+     View the closed external support requests you opened on a customer's behalf.
     Review past customer issues, analyze resolution patterns, and reference
     solutions for similar future cases. Closed tickets can be reopened
     within configured windows if issues resurface.
