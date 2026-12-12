@@ -77,10 +77,9 @@ def sync_detailed(
 ) -> Response[APIResponse]:
     """Revoke Customerportal Invitation
 
-     Cancel pending customer portal invitations before acceptance. Prevents unintended
-    access and removes from pending invitation lists. Cannot revoke after acceptance -
-    use contact deletion to remove portal access. Useful for correcting mistakes or
-    policy changes.
+     Withdraw a pending customer portal invitation, for example one sent to the wrong address.
+    It leaves the pending list and its link then says it was withdrawn. A contact who already
+    has portal access keeps it: revoke their portal access instead.
 
     Args:
         tenant_path (str):
@@ -117,10 +116,9 @@ def sync(
 ) -> APIResponse | None:
     """Revoke Customerportal Invitation
 
-     Cancel pending customer portal invitations before acceptance. Prevents unintended
-    access and removes from pending invitation lists. Cannot revoke after acceptance -
-    use contact deletion to remove portal access. Useful for correcting mistakes or
-    policy changes.
+     Withdraw a pending customer portal invitation, for example one sent to the wrong address.
+    It leaves the pending list and its link then says it was withdrawn. A contact who already
+    has portal access keeps it: revoke their portal access instead.
 
     Args:
         tenant_path (str):
@@ -152,10 +150,9 @@ async def asyncio_detailed(
 ) -> Response[APIResponse]:
     """Revoke Customerportal Invitation
 
-     Cancel pending customer portal invitations before acceptance. Prevents unintended
-    access and removes from pending invitation lists. Cannot revoke after acceptance -
-    use contact deletion to remove portal access. Useful for correcting mistakes or
-    policy changes.
+     Withdraw a pending customer portal invitation, for example one sent to the wrong address.
+    It leaves the pending list and its link then says it was withdrawn. A contact who already
+    has portal access keeps it: revoke their portal access instead.
 
     Args:
         tenant_path (str):
@@ -190,10 +187,9 @@ async def asyncio(
 ) -> APIResponse | None:
     """Revoke Customerportal Invitation
 
-     Cancel pending customer portal invitations before acceptance. Prevents unintended
-    access and removes from pending invitation lists. Cannot revoke after acceptance -
-    use contact deletion to remove portal access. Useful for correcting mistakes or
-    policy changes.
+     Withdraw a pending customer portal invitation, for example one sent to the wrong address.
+    It leaves the pending list and its link then says it was withdrawn. A contact who already
+    has portal access keeps it: revoke their portal access instead.
 
     Args:
         tenant_path (str):

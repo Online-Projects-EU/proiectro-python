@@ -71,10 +71,8 @@ def sync_detailed(
 ) -> Response[APIResponse]:
     """Decline Invitation
 
-     Allow recipients to decline workspace invitations with optional blocking. Users can
-    prevent future invitations from specific workspaces to avoid spam. Declined status
-    is visible to workspace administrators for follow-up. Respects user autonomy in
-    workspace participation decisions.
+     Decline an invitation sent to one of your confirmed addresses. It leaves your pending
+    invitations and its link then says it was answered. The workspace can invite you again.
 
     Args:
         invitation_id (str):
@@ -105,10 +103,8 @@ def sync(
 ) -> APIResponse | None:
     """Decline Invitation
 
-     Allow recipients to decline workspace invitations with optional blocking. Users can
-    prevent future invitations from specific workspaces to avoid spam. Declined status
-    is visible to workspace administrators for follow-up. Respects user autonomy in
-    workspace participation decisions.
+     Decline an invitation sent to one of your confirmed addresses. It leaves your pending
+    invitations and its link then says it was answered. The workspace can invite you again.
 
     Args:
         invitation_id (str):
@@ -134,10 +130,8 @@ async def asyncio_detailed(
 ) -> Response[APIResponse]:
     """Decline Invitation
 
-     Allow recipients to decline workspace invitations with optional blocking. Users can
-    prevent future invitations from specific workspaces to avoid spam. Declined status
-    is visible to workspace administrators for follow-up. Respects user autonomy in
-    workspace participation decisions.
+     Decline an invitation sent to one of your confirmed addresses. It leaves your pending
+    invitations and its link then says it was answered. The workspace can invite you again.
 
     Args:
         invitation_id (str):
@@ -166,10 +160,8 @@ async def asyncio(
 ) -> APIResponse | None:
     """Decline Invitation
 
-     Allow recipients to decline workspace invitations with optional blocking. Users can
-    prevent future invitations from specific workspaces to avoid spam. Declined status
-    is visible to workspace administrators for follow-up. Respects user autonomy in
-    workspace participation decisions.
+     Decline an invitation sent to one of your confirmed addresses. It leaves your pending
+    invitations and its link then says it was answered. The workspace can invite you again.
 
     Args:
         invitation_id (str):

@@ -42,6 +42,16 @@ def _parse_response(
 
         return response_409
 
+    if response.status_code == 429:
+        response_429 = APIResponse.from_dict(response.json())
+
+        return response_429
+
+    if response.status_code == 500:
+        response_500 = APIResponse.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -66,10 +76,9 @@ def sync_detailed(
 ) -> Response[APIResponse]:
     """Accept Invitation
 
-     Process invitation acceptance to grant workspace access immediately. Creates team
-    membership with assigned roles and permissions. For new users, acceptance is
-    remembered and applied upon account creation. Triggers onboarding workflows and
-    notification to workspace administrators.
+     Accept an invitation sent to one of your confirmed addresses: join the workspace with its
+    default role, or take over your contact in a customer's portal. Answers with where to go next.
+    The inviter and whoever may give roles in the workspace are notified.
 
     Args:
         invitation_id (str):
@@ -100,10 +109,9 @@ def sync(
 ) -> APIResponse | None:
     """Accept Invitation
 
-     Process invitation acceptance to grant workspace access immediately. Creates team
-    membership with assigned roles and permissions. For new users, acceptance is
-    remembered and applied upon account creation. Triggers onboarding workflows and
-    notification to workspace administrators.
+     Accept an invitation sent to one of your confirmed addresses: join the workspace with its
+    default role, or take over your contact in a customer's portal. Answers with where to go next.
+    The inviter and whoever may give roles in the workspace are notified.
 
     Args:
         invitation_id (str):
@@ -129,10 +137,9 @@ async def asyncio_detailed(
 ) -> Response[APIResponse]:
     """Accept Invitation
 
-     Process invitation acceptance to grant workspace access immediately. Creates team
-    membership with assigned roles and permissions. For new users, acceptance is
-    remembered and applied upon account creation. Triggers onboarding workflows and
-    notification to workspace administrators.
+     Accept an invitation sent to one of your confirmed addresses: join the workspace with its
+    default role, or take over your contact in a customer's portal. Answers with where to go next.
+    The inviter and whoever may give roles in the workspace are notified.
 
     Args:
         invitation_id (str):
@@ -161,10 +168,9 @@ async def asyncio(
 ) -> APIResponse | None:
     """Accept Invitation
 
-     Process invitation acceptance to grant workspace access immediately. Creates team
-    membership with assigned roles and permissions. For new users, acceptance is
-    remembered and applied upon account creation. Triggers onboarding workflows and
-    notification to workspace administrators.
+     Accept an invitation sent to one of your confirmed addresses: join the workspace with its
+    default role, or take over your contact in a customer's portal. Answers with where to go next.
+    The inviter and whoever may give roles in the workspace are notified.
 
     Args:
         invitation_id (str):

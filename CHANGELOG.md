@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.13.0
+
+1046 operations across 45 namespaces (`proiectro.api.<namespace>`).
+
+### Added
+
+- `tenant_lead_lists`: each list carries `instructions` and `updated_at`. `updated_at` is the value
+  `edit_lead_list` asks for, so you can edit a list without reading it first. The unclaimed group is
+  not a list and has no `updated_at`.
+
+### Changed
+
+- `accept_invitation` returns `APIResponse` for a 429 and a 500 as well, next to 404 and 409.
+- The descriptions of `invite_to_team`, `accept_invitation`, `decline_invitation`,
+  `revoke_invitation`, `resend_customerportal_invitation` and `revoke_customerportal_invitation` say
+  what each one does: an invitation not answered within 30 days expires, an address already invited
+  or already a member is refused, and sending a customer portal invitation again keeps its link and
+  gives it another 30 days.
+
 ## 0.12.0
 
 1046 operations across 45 namespaces (`proiectro.api.<namespace>`).

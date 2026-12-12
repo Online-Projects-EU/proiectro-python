@@ -86,10 +86,10 @@ def sync_detailed(
 ) -> Response[APIResponse]:
     """Invite To Team
 
-     Invite new team members to join your workspace with role-based permissions. Sends email
-    invitations to both existing users and new email addresses. Supports viral growth by
-    allowing non-users to accept before creating accounts. Duplicate invitations are
-    prevented automatically. Consider team capacity and licensing before inviting.
+     Invite someone to your workspace by email, whether they have an account or not. The mail's
+    link opens the invitation, and they join with the workspace's default role. An address already
+    invited or already a member is refused, as is an invitation past the plan's member limit. An
+    invitation not answered within 30 days expires.
 
     Args:
         tenant_path (str):
@@ -123,10 +123,10 @@ def sync(
 ) -> APIResponse | None:
     """Invite To Team
 
-     Invite new team members to join your workspace with role-based permissions. Sends email
-    invitations to both existing users and new email addresses. Supports viral growth by
-    allowing non-users to accept before creating accounts. Duplicate invitations are
-    prevented automatically. Consider team capacity and licensing before inviting.
+     Invite someone to your workspace by email, whether they have an account or not. The mail's
+    link opens the invitation, and they join with the workspace's default role. An address already
+    invited or already a member is refused, as is an invitation past the plan's member limit. An
+    invitation not answered within 30 days expires.
 
     Args:
         tenant_path (str):
@@ -155,10 +155,10 @@ async def asyncio_detailed(
 ) -> Response[APIResponse]:
     """Invite To Team
 
-     Invite new team members to join your workspace with role-based permissions. Sends email
-    invitations to both existing users and new email addresses. Supports viral growth by
-    allowing non-users to accept before creating accounts. Duplicate invitations are
-    prevented automatically. Consider team capacity and licensing before inviting.
+     Invite someone to your workspace by email, whether they have an account or not. The mail's
+    link opens the invitation, and they join with the workspace's default role. An address already
+    invited or already a member is refused, as is an invitation past the plan's member limit. An
+    invitation not answered within 30 days expires.
 
     Args:
         tenant_path (str):
@@ -190,10 +190,10 @@ async def asyncio(
 ) -> APIResponse | None:
     """Invite To Team
 
-     Invite new team members to join your workspace with role-based permissions. Sends email
-    invitations to both existing users and new email addresses. Supports viral growth by
-    allowing non-users to accept before creating accounts. Duplicate invitations are
-    prevented automatically. Consider team capacity and licensing before inviting.
+     Invite someone to your workspace by email, whether they have an account or not. The mail's
+    link opens the invitation, and they join with the workspace's default role. An address already
+    invited or already a member is refused, as is an invitation past the plan's member limit. An
+    invitation not answered within 30 days expires.
 
     Args:
         tenant_path (str):

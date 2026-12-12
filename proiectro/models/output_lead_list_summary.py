@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -13,23 +15,26 @@ T = TypeVar("T", bound="OutputLeadListSummary")
 
 @_attrs_define
 class OutputLeadListSummary:
-    """Compact representation used in the Lists tab.
+    """Compact representation used in the Lists tab. `updated_at` is what editing the list asks for; the
+    Unclaimed group, which is not a list, has none.
 
-    Attributes:
-        id (str):
-        name (str):
-        is_pool (bool):
-        is_active (bool):
-        description (str | Unset):  Default: ''.
-        owner_id (None | str | Unset):
-        owner_name (None | str | Unset):
-        owner_avatar_url (None | str | Unset):
-        overdue_count (int | Unset):  Default: 0.
-        today_count (int | Unset):  Default: 0.
-        untriaged_count (int | Unset):  Default: 0.
-        scheduled_count (int | Unset):  Default: 0.
-        closed_count (int | Unset):  Default: 0.
-        total_count (int | Unset):  Default: 0.
+        Attributes:
+            id (str):
+            name (str):
+            is_pool (bool):
+            is_active (bool):
+            description (str | Unset):  Default: ''.
+            instructions (str | Unset):  Default: ''.
+            updated_at (datetime.datetime | None | Unset):
+            owner_id (None | str | Unset):
+            owner_name (None | str | Unset):
+            owner_avatar_url (None | str | Unset):
+            overdue_count (int | Unset):  Default: 0.
+            today_count (int | Unset):  Default: 0.
+            untriaged_count (int | Unset):  Default: 0.
+            scheduled_count (int | Unset):  Default: 0.
+            closed_count (int | Unset):  Default: 0.
+            total_count (int | Unset):  Default: 0.
     """
 
     id: str
@@ -37,6 +42,8 @@ class OutputLeadListSummary:
     is_pool: bool
     is_active: bool
     description: str | Unset = ""
+    instructions: str | Unset = ""
+    updated_at: datetime.datetime | None | Unset = UNSET
     owner_id: None | str | Unset = UNSET
     owner_name: None | str | Unset = UNSET
     owner_avatar_url: None | str | Unset = UNSET
@@ -58,6 +65,16 @@ class OutputLeadListSummary:
         is_active = self.is_active
 
         description = self.description
+
+        instructions = self.instructions
+
+        updated_at: None | str | Unset
+        if isinstance(self.updated_at, Unset):
+            updated_at = UNSET
+        elif isinstance(self.updated_at, datetime.datetime):
+            updated_at = self.updated_at.isoformat()
+        else:
+            updated_at = self.updated_at
 
         owner_id: None | str | Unset
         if isinstance(self.owner_id, Unset):
@@ -101,6 +118,10 @@ class OutputLeadListSummary:
         )
         if description is not UNSET:
             field_dict["description"] = description
+        if instructions is not UNSET:
+            field_dict["instructions"] = instructions
+        if updated_at is not UNSET:
+            field_dict["updated_at"] = updated_at
         if owner_id is not UNSET:
             field_dict["owner_id"] = owner_id
         if owner_name is not UNSET:
@@ -134,6 +155,25 @@ class OutputLeadListSummary:
         is_active = d.pop("is_active")
 
         description = d.pop("description", UNSET)
+
+        instructions = d.pop("instructions", UNSET)
+
+        def _parse_updated_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                updated_at_type_0 = isoparse(data)
+
+                return updated_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        updated_at = _parse_updated_at(d.pop("updated_at", UNSET))
 
         def _parse_owner_id(data: object) -> None | str | Unset:
             if data is None:
@@ -180,6 +220,8 @@ class OutputLeadListSummary:
             is_pool=is_pool,
             is_active=is_active,
             description=description,
+            instructions=instructions,
+            updated_at=updated_at,
             owner_id=owner_id,
             owner_name=owner_name,
             owner_avatar_url=owner_avatar_url,

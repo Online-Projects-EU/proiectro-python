@@ -74,10 +74,9 @@ def sync_detailed(
 ) -> Response[APIResponse]:
     """Revoke Invitation
 
-     Cancel pending invitations when plans change or errors occur. Prevents access before
-    acceptance and removes from pending lists. Cannot revoke already accepted invitations -
-    use team removal instead. Useful for correcting mistaken invitations or changing
-    team composition plans.
+     Withdraw a pending invitation, for example one sent to the wrong address. It leaves the
+    pending list and its link then says it was withdrawn. Someone who already joined stays a
+    member: remove them from the team instead.
 
     Args:
         tenant_path (str):
@@ -111,10 +110,9 @@ def sync(
 ) -> APIResponse | None:
     """Revoke Invitation
 
-     Cancel pending invitations when plans change or errors occur. Prevents access before
-    acceptance and removes from pending lists. Cannot revoke already accepted invitations -
-    use team removal instead. Useful for correcting mistaken invitations or changing
-    team composition plans.
+     Withdraw a pending invitation, for example one sent to the wrong address. It leaves the
+    pending list and its link then says it was withdrawn. Someone who already joined stays a
+    member: remove them from the team instead.
 
     Args:
         tenant_path (str):
@@ -143,10 +141,9 @@ async def asyncio_detailed(
 ) -> Response[APIResponse]:
     """Revoke Invitation
 
-     Cancel pending invitations when plans change or errors occur. Prevents access before
-    acceptance and removes from pending lists. Cannot revoke already accepted invitations -
-    use team removal instead. Useful for correcting mistaken invitations or changing
-    team composition plans.
+     Withdraw a pending invitation, for example one sent to the wrong address. It leaves the
+    pending list and its link then says it was withdrawn. Someone who already joined stays a
+    member: remove them from the team instead.
 
     Args:
         tenant_path (str):
@@ -178,10 +175,9 @@ async def asyncio(
 ) -> APIResponse | None:
     """Revoke Invitation
 
-     Cancel pending invitations when plans change or errors occur. Prevents access before
-    acceptance and removes from pending lists. Cannot revoke already accepted invitations -
-    use team removal instead. Useful for correcting mistaken invitations or changing
-    team composition plans.
+     Withdraw a pending invitation, for example one sent to the wrong address. It leaves the
+    pending list and its link then says it was withdrawn. Someone who already joined stays a
+    member: remove them from the team instead.
 
     Args:
         tenant_path (str):

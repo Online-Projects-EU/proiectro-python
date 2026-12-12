@@ -77,10 +77,8 @@ def sync_detailed(
 ) -> Response[APIResponse]:
     """Resend Customerportal Invitation
 
-     Resend customer portal invitations when emails are lost or expired. Generates new
-    invitation email with fresh authentication link. Useful for onboarding follow-ups
-    or technical issues. Previous invitation remains valid until accepted or revoked.
-    Track invitation history for engagement metrics.
+     Send a customer portal invitation's mail again, with the same link, for example when the
+    first one was lost. The invitation is then valid for another 30 days.
 
     Args:
         tenant_path (str):
@@ -117,10 +115,8 @@ def sync(
 ) -> APIResponse | None:
     """Resend Customerportal Invitation
 
-     Resend customer portal invitations when emails are lost or expired. Generates new
-    invitation email with fresh authentication link. Useful for onboarding follow-ups
-    or technical issues. Previous invitation remains valid until accepted or revoked.
-    Track invitation history for engagement metrics.
+     Send a customer portal invitation's mail again, with the same link, for example when the
+    first one was lost. The invitation is then valid for another 30 days.
 
     Args:
         tenant_path (str):
@@ -152,10 +148,8 @@ async def asyncio_detailed(
 ) -> Response[APIResponse]:
     """Resend Customerportal Invitation
 
-     Resend customer portal invitations when emails are lost or expired. Generates new
-    invitation email with fresh authentication link. Useful for onboarding follow-ups
-    or technical issues. Previous invitation remains valid until accepted or revoked.
-    Track invitation history for engagement metrics.
+     Send a customer portal invitation's mail again, with the same link, for example when the
+    first one was lost. The invitation is then valid for another 30 days.
 
     Args:
         tenant_path (str):
@@ -190,10 +184,8 @@ async def asyncio(
 ) -> APIResponse | None:
     """Resend Customerportal Invitation
 
-     Resend customer portal invitations when emails are lost or expired. Generates new
-    invitation email with fresh authentication link. Useful for onboarding follow-ups
-    or technical issues. Previous invitation remains valid until accepted or revoked.
-    Track invitation history for engagement metrics.
+     Send a customer portal invitation's mail again, with the same link, for example when the
+    first one was lost. The invitation is then valid for another 30 days.
 
     Args:
         tenant_path (str):
